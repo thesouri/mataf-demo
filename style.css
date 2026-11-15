@@ -58,3 +58,5 @@
 .cms-public-reading{max-width:850px;margin:auto}.cms-public-reading p{white-space:normal;font-size:16px;line-height:2.1}.cms-public-reading h2{font-size:27px;margin:28px 0 13px}.cms-public-reading .cms-byline{color:#979b8e;font-size:11px}.cms-live-index{border-top:1px solid #e5e6dd}.cms-live-index h2{margin-bottom:25px}
 
 .service-depth{max-width:780px;margin:40px 0;padding-top:28px;border-top:1px solid #ddd9cd}.service-depth h2{font-size:clamp(22px,3vw,32px)}.service-depth p{line-height:2;max-width:70ch}
+
+.brand-tagline{font-family:Arial,sans-serif;font-size:11px;letter-spacing:1.2px;line-height:1.6;font-weight:500}.head .brand{display:flex;flex-direction:column;align-items:center;gap:1px}.head .brand-tagline{font-size:9px;white-space:nowrap;color:#262922}.footer .brand-tagline{font-size:13px;color:#f8ce20;margin:15px 0 8px}
