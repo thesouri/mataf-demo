@@ -206,10 +206,10 @@ html{background:#090909}body{background:#090909;color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.hero-scroll i{transition:transform .2s}}
 @media(prefers-reduced-motion:reduce){.mataf-loader{transition:none}}
 
-/* Restore the monochrome client strip and reveal brand colors on hover. */
+/* Transparent brand marks reveal their colors on hover. */
+.client-logos img{mix-blend-mode:normal;filter:grayscale(1) invert(1);opacity:.72}
 @media(hover:hover){
  .client-logos img:hover{
-  mix-blend-mode:normal;filter:none;opacity:1;
-  background:#fff;border-radius:6px;box-sizing:border-box;padding:4px;
+  filter:drop-shadow(0 0 1px #ffffff90);opacity:1;
  }
 }
