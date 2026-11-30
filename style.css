@@ -82,3 +82,26 @@ html{background:#090909}body{background:#090909;color:var(--ink)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}::selection{background:var(--gold);color:#111}#scroll-progress{background:var(--gold)}
 @media(max-width:1050px){.head .links{background:#101010;border-color:#ffffff24}.links a{font-size:16px}.head{box-shadow:none}}
 @media(max-width:600px){.hero{padding-top:28px;padding-bottom:32px}.hero-copy p{font-size:16px}.hero-visual{padding-top:15px}.final-route{padding-block:24px}.final-route h3{font-size:23px}.final-route p{font-size:15px}.final-route .btn{font-size:14px}.final-benefits{padding-block:34px}.final-timeline p,.final-faq summary,.final-faq details p{font-size:14px}.final-convert{padding-block:36px}.footer-top{gap:30px}.footer-bottom{gap:14px;line-height:1.9}}
+
+/* Native noir artwork: retain narrative and subjects at every breakpoint. */
+.final-process figure img,.final-learning figure img,.intro-art img,.service-hero>img,.academy-art img,.about-marine-layout img,.discovery-art img{mix-blend-mode:normal!important;filter:none;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 94%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 94%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in;border:0;box-shadow:none;background:transparent;object-fit:contain}
+.page-inner .with-art .intro-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.page-inner .intro-copy{display:block}
+.page-inner .intro-art{grid-column:2;grid-row:1;width:100%;max-height:none;overflow:visible;align-self:center}
+.page-inner .intro-art img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain}
+.page-inner .service-hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.page-inner .service-hero>div{display:block}
+.page-inner .service-hero>img{grid-column:2;grid-row:1;width:100%;height:auto;max-height:320px;aspect-ratio:auto}
+.page-inner .academy-art{max-height:none;overflow:visible}
+.page-inner .academy-art img{width:100%;height:auto;max-height:360px}
+.final-learning figure{max-height:none;overflow:visible}
+.final-learning figure img{width:100%;max-height:none;height:auto}
+.final-process figure{width:100%;max-width:100%}
+.about-marine-layout img{width:100%;max-width:100%;height:auto}
+@media(max-width:760px){
+ .page-inner .with-art .intro-layout,.page-inner .service-hero{grid-template-columns:minmax(0,1fr);gap:18px}
+ .page-inner .intro-art,.page-inner .service-hero>img{grid-column:1;grid-row:auto;width:100%}
+ .page-inner .intro-art img,.page-inner .service-hero>img{width:100%;height:auto;max-height:240px}
+ .page-inner .academy-art img{max-height:260px}
+ .final-process figure{width:min(100%,340px);align-self:center;margin-top:20px}
+}
