@@ -237,3 +237,22 @@ html{background:#090909}body{background:#090909;color:var(--ink)}
 .demo-contact p{margin:0 0 4px;color:#f6f4ed}.demo-contact a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .project-proof{margin:16px 0 0;display:grid;gap:8px}.project-proof div{border-top:1px solid #ffffff20;padding-top:7px}
 .project-proof dt{color:var(--gold);font-size:12px;font-weight:700}.project-proof dd{margin:0;color:#ddd9cf;font-size:13px;line-height:1.75}
+
+/* Center the remaining portfolio and distribute the nine client marks evenly. */
+.final-home .client-logos,.page-inner .clients .client-logos{
+ grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;
+}
+.project-list:has(>.project:nth-child(2):last-child){
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,34px);
+}
+.project-list:has(>.project:nth-child(2):last-child)>.project{
+ display:flex;flex-direction:column;min-width:0;padding:clamp(18px,3vw,32px);
+ border:1px solid #ffffff24;background:#121212;border-radius:16px;
+}
+.project-list:has(>.project:nth-child(2):last-child)>.project:hover{border-color:#f5ce3570}
+.project-list:has(>.project:nth-child(2):last-child) .project-proof{margin-top:auto;padding-top:12px}
+@media(min-width:1051px){
+ .final-home .client-logos,.page-inner .clients .client-logos{grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+ .final-home .client-logos img,.page-inner .clients .client-logos img{max-width:100%}
+}
+@media(max-width:700px){.project-list:has(>.project:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}}
