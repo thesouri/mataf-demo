@@ -5,16 +5,6 @@ const progress=$('#scroll-progress');document.addEventListener('scroll',()=>{let
 $$('[data-filter]').forEach(b=>b.onclick=()=>{const value=b.dataset.filter;$$('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});$$('[data-khan]').forEach(x=>x.hidden=value!=='all'&&x.dataset.khan!==value);const u=new URL(location.href);if(value==='all')u.searchParams.delete('khan');else u.searchParams.set('khan',value);history.replaceState(null,'',u.pathname+u.search+u.hash);document.querySelectorAll('[data-language]').forEach(a=>{const l=new URL(a.href);if(value==='all')l.searchParams.delete('khan');else l.searchParams.set('khan',value);a.href=l.href})});
 const prismPoster=$('.hero-prism-frame .compass-poster');
 if(prismPoster){
- const loader=$('.mataf-loader');
- const finishLoading=()=>loader?.classList.remove('is-loading');
- if(loader&&!prismPoster.complete){
-  loader.classList.add('is-loading');
-  const timeout=window.setTimeout(finishLoading,1200);
-  prismPoster.decode().catch(()=>{}).finally(()=>{
-   window.clearTimeout(timeout);
-   finishLoading();
-  });
- }
  prismPoster.decode().then(()=>{prismPoster.parentElement.dataset.motion='';}).catch(()=>{});
 }
 const form=$('#project-form');if(form){form.noValidate=true;let stage=0,khan=new Set(),chosen=new Set(),lead=null;const S=window.MATAF_SERVICES;const params=new URLSearchParams(location.search);let seed=params.get('service');if(seed){let s=S.find(a=>a.slug===seed);if(s){khan.add(s.khan);chosen.add(s.code)}}let group=params.get('khan');if(['create','influence','growth'].includes(group))khan.add(group);let mode=params.get('mode')==='meeting'?'initial_meeting':'project';form.dataset.requestType=mode;form.addEventListener('mataf:restore-mode',e=>{mode=e.detail;form.dataset.requestType=mode;if(mode==='initial_meeting'){$('#form-mode').textContent='درخواست جلسهٔ آشنایی';$('#submit-project').textContent='ثبت درخواست جلسه آشنایی'}});if(mode==='initial_meeting'){$('#form-mode').textContent='درخواست جلسهٔ آشنایی';$('#submit-project').textContent='ثبت درخواست جلسه آشنایی'}
