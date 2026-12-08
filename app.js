@@ -20,13 +20,48 @@ function openDetails(isOther){
   show(1);
   if(isOther)$('#goal').focus({preventScroll:true});
 }
+function fieldError(field,message){
+  const id=field.id+'-error';
+  let note=document.getElementById(id);
+  if(!note){
+    note=document.createElement('p');
+    note.id=id;
+    note.className='status error';
+    note.setAttribute('role','alert');
+    field.insertAdjacentElement('afterend',note);
+  }
+  note.textContent=message;
+  field.setAttribute('aria-invalid','true');
+  const descriptions=(field.getAttribute('aria-describedby')||'').split(' ').filter(Boolean);
+  field.setAttribute('aria-describedby',[...new Set([...descriptions,id])].join(' '));
+  field.focus();
+  return false;
+}
+form.addEventListener('input',event=>{
+  const field=event.target;
+  const id=field.id+'-error';
+  const note=document.getElementById(id);
+  if(!note)return;
+  note.remove();
+  field.removeAttribute('aria-invalid');
+  const descriptions=(field.getAttribute('aria-describedby')||'').split(' ').filter(value=>value&&value!==id);
+  if(descriptions.length)field.setAttribute('aria-describedby',descriptions.join(' '));
+  else field.removeAttribute('aria-describedby');
+});
+function validateStep(){
+  const fields=$$('[data-step="'+stage+'"] [required]');
+  for(const field of fields){
+    if(!field.value.trim())return fieldError(field,field.dataset.missing||field.validationMessage);
+  }
+  return true;
+}
 function advance(){
   if(stage===0&&serviceError){
     if(chosen.size===0){serviceError.hidden=false;serviceError.focus();return}
     openDetails(false);
     return;
   }
-  if(stage===1&&!$('#goal').value.trim())return setError('هدف یا چالش پروژه را بنویسید.');
+  if(!validateStep())return;
   show(stage+1);
 }
 $$('[data-next]').forEach(b=>b.onclick=advance);
@@ -35,7 +70,7 @@ otherRequest?.addEventListener('click',()=>{serviceError.hidden=true;openDetails
 $('#service-options').addEventListener('change',()=>{if(serviceError&&chosen.size)serviceError.hidden=true});
 $('#not-sure')?.addEventListener('click',()=>{khan.clear();chosen.clear();paintServices();show(1)});
 if(params.get('from')==='social-responsibility')form.dataset.social='true';if(form.dataset.social==='true'){stage=1;$$('[data-step]').forEach(x=>x.hidden=x.dataset.step!=='1');$$('.step-indicator span').forEach((x,i)=>{x.hidden=i===0;x.classList.toggle('active',i===1)});const prev=$('[data-step="1"] [data-prev]');if(prev)prev.hidden=true}
-form.addEventListener('submit',async e=>{e.preventDefault();if(stage<2){advance();return}if(!form.reportValidity())return;const raw=$('#phone').value.replace(/[۰-۹]/g,x=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(x))).replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x)));const digits=raw.replace(/\D/g,'').replace(/^00/,'');if(!/^\+?[\d\s()\-]+$/.test(raw)||digits.length<7||digits.length>15){setError('شمارهٔ تماس معتبر وارد کنید.');$('#phone').focus();return}const btn=$('#submit-project');btn.disabled=true;btn.textContent='در حال ثبت…';try{let data=Object.fromEntries(new FormData(form));data.language=document.documentElement.lang;data.services=otherPath?[]:[...chosen];data.khans=otherPath?[]:[...khan];data.request_type=mode;data.source_path=location.pathname;data.source_content=params.get('from')||'';let res=await fetch('/mataf-demo/api/leads',{method:'POST',headers:{'content-type':'application/json','x-mataf-language':document.documentElement.lang},body:JSON.stringify(data)});let j=await res.json();if(!res.ok)throw Error(j.error||'درخواست ثبت نشد. دوباره تلاش کنید.');lead=j;$('#desired_result').value=$('#goal').value;form.hidden=true;let sp=$('#project-success');sp.hidden=false;$('.ref',sp).textContent=j.reference;$('#brief-services').value=data.services.join(',');sp.scrollIntoView({behavior:'smooth',block:'start'});buildBrief();}catch(err){setError(err.message)}finally{btn.disabled=false;btn.textContent=mode==='initial_meeting'?'ثبت درخواست جلسه آشنایی':'ارسال درخواست همکاری'}});
+form.addEventListener('submit',async e=>{e.preventDefault();if(stage<2){advance();return}if(!validateStep()||!form.reportValidity())return;const raw=$('#phone').value.replace(/[۰-۹]/g,x=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(x))).replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x)));const digits=raw.replace(/\D/g,'').replace(/^00/,'');if(!/^\+?[\d\s()\-]+$/.test(raw)||digits.length<7||digits.length>15){fieldError($('#phone'),$('#phone').dataset.invalid||'شمارهٔ تماس معتبر وارد کنید.');return}if(form.dataset.demoMessage){setError(form.dataset.demoMessage);status.className='status';return}const btn=$('#submit-project');btn.disabled=true;btn.textContent='در حال ثبت…';try{let data=Object.fromEntries(new FormData(form));data.language=document.documentElement.lang;data.services=otherPath?[]:[...chosen];data.khans=otherPath?[]:[...khan];data.request_type=mode;data.source_path=location.pathname;data.source_content=params.get('from')||'';let res=await fetch('/mataf-demo/api/leads',{method:'POST',headers:{'content-type':'application/json','x-mataf-language':document.documentElement.lang},body:JSON.stringify(data)});let j=await res.json();if(!res.ok)throw Error(j.error||'درخواست ثبت نشد. دوباره تلاش کنید.');lead=j;$('#desired_result').value=$('#goal').value;form.hidden=true;let sp=$('#project-success');sp.hidden=false;$('.ref',sp).textContent=j.reference;$('#brief-services').value=data.services.join(',');sp.scrollIntoView({behavior:'smooth',block:'start'});buildBrief();}catch(err){setError(err.message)}finally{btn.disabled=false;btn.textContent=mode==='initial_meeting'?'ثبت درخواست جلسه آشنایی':'ارسال درخواست همکاری'}});
 function buildBrief(){let box=$('#conditional-brief'),qs=[];const has=(...ns)=>!otherPath&&ns.some(n=>chosen.has('MTF-SRV-'+String(n).padStart(2,'0')));const add=(name,label,required=false)=>qs.push({name,label,required});
 if(has(1,2,3,4)){if(has(1,2,3))add('decision','چه تصمیمی باید با کمک این پروژه گرفته شود؟',true);if(has(1))add('existing_research','چه اطلاعات یا پژوهش‌هایی دربارهٔ مشتری و بازار دارید؟');add('competitors','رقبا یا گزینه‌های جایگزین مشتری کدام‌اند؟');if(has(2,3))add('brand_reason','مشتری چرا شما را انتخاب می‌کند و چه شواهدی دارید؟');if(has(2))add('active_channels','کدام کانال‌های بازاریابی فعال‌اند و دربارهٔ عملکردشان چه می‌دانید؟');if(has(3,4))add('brand_constraints','چه بخش‌هایی از برند باید حفظ شوند و چه چیزهایی تغییر کنند؟',true);if(has(4))add('identity_use','هویت و اقلام برند در چه جاهایی استفاده خواهند شد؟',true);add('constraints','چه محدودیت‌ها یا الزاماتی باید در پژوهش، برنامه‌ریزی یا طراحی رعایت شوند؟')}
 if(has(5,6,7,8,9)){add('audience_action','مخاطب پس از محتوا یا رویداد چه چیزی را بفهمد یا چه اقدامی انجام دهد؟',true);if(has(5,6,7,9))add('message','چه پیام، پیشنهاد یا محصولی محور پروژه است؟',true);if(has(5,6,7))add('formats','محتوا در چه کانال‌هایی منتشر می‌شود و چه قالب یا تعدادی نیاز دارید؟');if(has(8))add('raw_files','چه فایل‌های خامی دارید و خروجی تدوین چه ویژگی‌هایی داشته باشد؟',true);if(has(5,6,7,8))add('rights','چه الزاماتی برای لحن، تصویر، استفاده از هوش مصنوعی یا حقوق انتشار دارید؟');if(has(9))add('event','نوع رویداد، محل احتمالی و تعداد تقریبی مهمانان چیست؟',true);add('responsibilities','کدام بخش‌ها را تیم شما تأمین می‌کند و از مطاف چه مسئولیت‌هایی انتظار دارید؟');if(has(9)){add('exhibition','اگر نمایشگاهی است، نام نمایشگاه، کشور و وضعیت غرفه چیست؟');add('marine','اگر تجربهٔ دریایی یا ساحلی است، چه فضا یا شناوری مدنظر دارید؟')}}
