@@ -1,0 +1,14 @@
+.other-request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-block-start: 28px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 14px;
+}
+.other-request h3 { margin: 0 0 4px; font-size: 1rem; }
+.other-request p { margin: 0; color: #bcbab3; font-size: .875rem; }
+.other-request .btn { min-height: 44px; }
