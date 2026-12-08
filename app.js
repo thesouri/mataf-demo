@@ -103,6 +103,8 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'برای بررسی پروژه یا هماهنگی جلسهٔ آشنایی با مطاف در تماس باش.',
       media: 'رسانه و مطاف', pendingContact: ['ایمیل','تلفن'], pendingLabel: 'نیاز به اطلاعات اصلی',
       addressTitle: 'نشانی ثبتی', address: 'تهران، تجریش، فرمانیه، خیابان پاسداران، کوچهٔ نهال، پلاک ۴۹۷، طبقهٔ همکف', postal: 'کدپستی ۱۹۵۷۹۱۳۳۱۱',
+      specialty: "ساحل و دریا را از نزدیک می‌شناسیم. برای کسب‌وکارهای دریایی، ماریناها و تجربه‌های ساحلی، شناخت بازار و مخاطب را با تحلیل داده و سنجش عملکرد ترکیب می‌کنیم تا تصمیم‌های بازاریابی و ارتباطات بر شواهد استوار باشند.",
+      newsletter: ["خبرنامهٔ مطاف", "تحلیل‌های رصدخانه، مطالب خردنامه و تجربه‌های بازاریابی ساحل و دریا.", "نشانی ایمیل", "عضویت", "پیش‌نمایش خبرنامه: ایمیل ثبت یا ارسال نمی‌شود."], talk: "هم‌صحبت با مطاف",
     },
     en: {
       titles: ['Services', 'Insights & learning', 'About Mataf', 'Get in touch'],
@@ -111,6 +113,8 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'Have a project or a challenge in mind? Start with the form.',
       media: 'Media & Mataf', pendingContact: ['Email','Phone'], pendingLabel: 'Official details pending',
       addressTitle: 'Registered address', address: 'Ground floor, No. 497, Nahal Alley, Pasdaran Street, Farmanieh, Tajrish, Tehran', postal: 'Postal code 1957913311',
+      specialty: "We know coastal and marine markets firsthand. For marine businesses, marinas and coastal experiences, we combine market and audience research with quantitative analysis and performance measurement to guide marketing and communications decisions.",
+      newsletter: ["Mataf newsletter", "Market analysis, practical resources, and lessons from marine and coastal marketing.", "Email address", "Subscribe", "Newsletter preview: your email is not stored or sent."], talk: "Talk to Mataf",
     },
     ar: {
       titles: ['الخدمات', 'المعرفة والتعلّم', 'عن مطاف', 'تواصل معنا'],
@@ -119,6 +123,8 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'هل لديك مشروع أو تحدٍّ؟ ابدأ بالنموذج.',
       media: 'الإعلام ومطاف', pendingContact: ['البريد الإلكتروني','الهاتف'], pendingLabel: 'البيانات الرسمية قيد التأكيد',
       addressTitle: 'العنوان المسجّل', address: 'طهران، تجريش، فرمانية، شارع باسداران، زقاق نهال، رقم ٤٩٧، الطابق الأرضي', postal: 'الرمز البريدي ١٩٥٧٩١٣٣١١',
+      specialty: "نعرف الأسواق الساحلية والبحرية عن قرب. ندمج أبحاث السوق والجمهور مع التحليل الكمي وقياس الأداء لدعم قرارات التسويق والاتصالات للأنشطة البحرية والمراسي والتجارب الساحلية.",
+      newsletter: ["نشرة مطاف", "تحليلات السوق وموارد عملية ودروس من التسويق البحري والساحلي.", "البريد الإلكتروني", "اشتراك", "هذه معاينة للنشرة؛ لن يُحفظ بريدك الإلكتروني أو يُرسل."], talk: "تحدّث مع مطاف",
     },
     ru: {
       titles: ['Услуги', 'Аналитика и обучение', 'О Mataf', 'Связаться с нами'],
@@ -127,6 +133,8 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'Есть проект или задача? Начните с формы.',
       media: 'СМИ и Mataf', pendingContact: ['Электронная почта','Телефон'], pendingLabel: 'Официальные данные уточняются',
       addressTitle: 'Юридический адрес', address: 'Тегеран, Таджриш, Фармание, ул. Пасдаран, пер. Нахаль, дом 497, первый этаж', postal: 'Почтовый индекс 1957913311',
+      specialty: "Мы знаем прибрежные и морские рынки изнутри. Для морских компаний, марин и прибрежных проектов мы объединяем изучение рынка и аудитории с количественным анализом и оценкой результатов, чтобы принимать обоснованные маркетинговые решения.",
+      newsletter: ["Рассылка Mataf", "Аналитика рынка, практические материалы и опыт морского и прибрежного маркетинга.", "Адрес электронной почты", "Подписаться", "Демонстрация рассылки: адрес не сохраняется и не отправляется."], talk: "Связаться с Mataf",
     },
   };
   const labels = translations[lang] || translations.fa;
@@ -135,23 +143,27 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   const paths = [
     'services/?khan=create#service-list', 'services/?khan=influence#service-list', 'services/?khan=growth#service-list', 'services/',
     'observatory/', 'academy/', 'about/', 'work/', 'ham-madar/', 'social-responsibility/',
-    'contact/', 'contact/?mode=meeting', 'portal/', 'privacy/', 'media/',
+    'contact/', 'contact/?mode=meeting', 'portal/', 'privacy/', 'media/', 'connect/',
   ];
 
   function link(index) {
     const anchor = document.createElement('a');
     anchor.href = (index === 12 ? root : local) + paths[index];
-    anchor.textContent = index === 14 ? labels.media : labels.links[index];
+    anchor.textContent = index === 15 ? labels.talk : index === 14 ? labels.media : labels.links[index];
     return anchor;
   }
 
   const sheet = document.querySelector('link[href^="/mataf-demo/footer.css"]') || document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = root + 'footer.css?v=3';
+  sheet.href = root + 'footer.css?v=4';
   if (!sheet.isConnected) document.head.append(sheet);
 
   const summary = brand.querySelector('p:not(.brand-tagline)');
   if (summary) summary.textContent = labels.summary;
+  const specialty = document.createElement('p');
+  specialty.className = 'footer-specialty';
+  specialty.textContent = labels.specialty;
+  summary?.after(specialty);
   const tagline = brand.querySelector('.brand-tagline');
   if (lang === 'fa' && tagline) {
     tagline.textContent = 'برندها در حرکت';
@@ -160,9 +172,21 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   }
   footer.id ||= 'bottom';
   const social = brand.querySelector('.social-links');
-  social?.querySelectorAll('button:disabled').forEach(button => button.remove());
+  if (social) {
+    social.querySelector('[aria-label="WhatsApp"]')?.remove();
+    social.querySelector('[aria-label="YouTube"]')?.remove();
+    if (!social.querySelector('[aria-label="X"]')) {
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.disabled = true;
+      x.title = 'X';
+      x.setAttribute('aria-label', 'X');
+      x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.5 5.5 22H2.3l7.3-8.4L1.9 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/></svg>';
+      social.append(x);
+    }
+  }
 
-  const groups = [[0, 1, 2, 3], [4, 5], [6, 13, 7, 8, 9, 14], [10, 11, 12]];
+  const groups = [[0, 1, 2, 3], [4, 5], [6, 13, 7, 8, 9, 14], [15, 10, 11, 12]];
   const columns = groups.map((indices, index) => {
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', labels.titles[index]);
@@ -210,5 +234,24 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   });
 
   top.replaceChildren(brand, ...columns);
+
+  const [newsTitle, newsDescription, emailLabel, subscribe, preview] = labels.newsletter;
+  const newsletter = document.createElement('section');
+  newsletter.className = 'footer-newsletter';
+  newsletter.setAttribute('aria-labelledby', 'footer-newsletter-title');
+  newsletter.innerHTML = '<div><h3 id="footer-newsletter-title"></h3><p></p></div><form><label for="footer-newsletter-email"></label><div class="newsletter-fields"><input id="footer-newsletter-email" name="email" type="email" maxlength="254" required autocomplete="email" dir="ltr" aria-describedby="footer-newsletter-note"><button type="submit" class="btn yellow"></button></div><small id="footer-newsletter-note"></small><p class="newsletter-status" role="status"></p></form>';
+  newsletter.querySelector('h3').textContent = newsTitle;
+  newsletter.querySelector('div > p').textContent = newsDescription;
+  newsletter.querySelector('label').textContent = emailLabel;
+  newsletter.querySelector('button').textContent = subscribe;
+  newsletter.querySelector('small').textContent = preview;
+  const newsletterForm = newsletter.querySelector('form');
+  window.addEventListener('submit', event => {
+    if (event.target !== newsletterForm) return;
+    event.preventDefault();
+    event.stopPropagation();
+    newsletter.querySelector('.newsletter-status').textContent = preview;
+  }, true);
+  bottom.before(newsletter);
   footer.classList.add('mataf-footer');
 })();
