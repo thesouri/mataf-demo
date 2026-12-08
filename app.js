@@ -101,24 +101,28 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       links: ['استراتژی و برند','کمپین و ارتباطات','دیجیتال و رشد','همهٔ خدمات','رصدخانه','خردنامه','دربارهٔ ما','نمونه‌کارها','هم‌مدار | همکاری با مطاف','مسئولیت اجتماعی','درخواست بررسی پروژه','درخواست جلسهٔ آشنایی','دموی پنل مشتریان','حریم خصوصی'],
       summary: 'در مطاف، تحقیق و داده را به استراتژی برند، ارتباطات و اجرا وصل می‌کنیم.',
       contact: 'اگر مسئله یا پروژه‌ای در ذهن داری، از فرم شروع کن.',
+      media: 'رسانه و مطاف', pendingContact: ['ایمیل','تلفن','نشانی'], pendingLabel: 'نیاز به اطلاعات اصلی',
     },
     en: {
       titles: ['Services', 'Insights & learning', 'About Mataf', 'Get in touch'],
       links: ['Strategy & brand','Campaigns & communications','Digital & growth','All services','Observatory','Academy','About us','Selected work','Ham-Madar | Work with us','Social responsibility','Discuss a project','Request an introductory meeting','Client portal demo','Privacy'],
       summary: 'Mataf connects research and data with brand strategy, communications and delivery.',
       contact: 'Have a project or a challenge in mind? Start with the form.',
+      media: 'Media & Mataf', pendingContact: ['Email','Phone','Address'], pendingLabel: 'Official details pending',
     },
     ar: {
       titles: ['الخدمات', 'المعرفة والتعلّم', 'عن مطاف', 'تواصل معنا'],
       links: ['الاستراتيجية والعلامة','الحملات والاتصالات','الرقمي والنمو','جميع الخدمات','المرصد','الأكاديمية','من نحن','مختارات من أعمالنا','هم‌مدار | تعاون معنا','المسؤولية الاجتماعية','ناقش مشروعك','اطلب اجتماعاً تعارفياً','عرض بوابة العملاء','الخصوصية'],
       summary: 'نربط في مطاف البحث والبيانات باستراتيجية العلامة والاتصالات والتنفيذ.',
       contact: 'هل لديك مشروع أو تحدٍّ؟ ابدأ بالنموذج.',
+      media: 'الإعلام ومطاف', pendingContact: ['البريد الإلكتروني','الهاتف','العنوان'], pendingLabel: 'البيانات الرسمية قيد التأكيد',
     },
     ru: {
       titles: ['Услуги', 'Аналитика и обучение', 'О Mataf', 'Связаться с нами'],
       links: ['Стратегия и бренд','Кампании и коммуникации','Диджитал и рост','Все услуги','Обсерватория','Академия','О нас','Избранные проекты','Ham-Madar | Сотрудничество','Социальная ответственность','Обсудить проект','Запросить ознакомительную встречу','Демо клиентского портала','Конфиденциальность'],
       summary: 'Mataf соединяет исследования и данные со стратегией бренда, коммуникациями и реализацией.',
       contact: 'Есть проект или задача? Начните с формы.',
+      media: 'СМИ и Mataf', pendingContact: ['Электронная почта','Телефон','Адрес'], pendingLabel: 'Официальные данные уточняются',
     },
   };
   const labels = translations[lang] || translations.fa;
@@ -127,27 +131,29 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   const paths = [
     'services/?khan=create#service-list', 'services/?khan=influence#service-list', 'services/?khan=growth#service-list', 'services/',
     'observatory/', 'academy/', 'about/', 'work/', 'ham-madar/', 'social-responsibility/',
-    'contact/', 'contact/?mode=meeting', 'portal/', 'privacy/',
+    'contact/', 'contact/?mode=meeting', 'portal/', 'privacy/', 'media/',
   ];
 
   function link(index) {
     const anchor = document.createElement('a');
     anchor.href = (index === 12 ? root : local) + paths[index];
-    anchor.textContent = labels.links[index];
+    anchor.textContent = index === 14 ? labels.media : labels.links[index];
     return anchor;
   }
 
-  const sheet = document.createElement('link');
-  sheet.rel = 'stylesheet';
-  sheet.href = root + 'footer.css';
-  document.head.append(sheet);
+  if (!document.querySelector('link[href="/mataf-demo/footer.css"]')) {
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = root + 'footer.css';
+    document.head.append(sheet);
+  }
 
   const summary = brand.querySelector('p:not(.brand-tagline)');
   if (summary) summary.textContent = labels.summary;
   const social = brand.querySelector('.social-links');
   social?.querySelectorAll('button:disabled').forEach(button => button.remove());
 
-  const groups = [[0, 1, 2, 3], [4, 5], [6, 7, 8, 9], [10, 11, 12]];
+  const groups = [[0, 1, 2, 3], [4, 5], [6, 7, 8, 9, 14], [10, 11, 12]];
   const columns = groups.map((indices, index) => {
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', labels.titles[index]);
@@ -168,7 +174,19 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       list.append(item);
     }
     nav.append(list);
-    if (index === 3 && social?.querySelector('a[href]')) nav.append(social);
+    if (index === 3) {
+      if (social?.querySelector('a[href]')) nav.append(social);
+      const pending = document.createElement('ul');
+      pending.className = 'footer-contact-pending';
+      for (const label of labels.pendingContact) {
+        const item = document.createElement('li');
+        const badge = document.createElement('small');
+        badge.textContent = labels.pendingLabel;
+        item.append(label, badge);
+        pending.append(item);
+      }
+      nav.append(pending);
+    }
     return nav;
   });
 

@@ -25,3 +25,16 @@
 @media (max-width: 360px) {
   .mataf-footer .footer-top { grid-template-columns: minmax(0, 1fr); }
 }
+
+.mataf-footer .footer-contact-pending { margin-block-start: 14px; }
+.footer-contact-pending li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin-block: 4px; font-size: .8rem; }
+.footer-contact-pending small { border: 1px solid #f8ce2047; border-radius: 6px; color: #e4ce7c; padding-inline: 5px; font-size: .72rem; }
+.mataf-media .media-content { display: grid; gap: clamp(32px, 5vw, 64px); padding-block: 20px 72px; }
+.mataf-media .media-about { max-inline-size: 64ch; }
+.mataf-media .media-content h2 { margin-block: 0 12px; }
+.mataf-media .media-content p { color: #c9c6bc; line-height: 1.9; }
+.media-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.media-topics article, .media-contact { border: 1px solid #ffffff24; border-radius: 14px; padding: clamp(18px, 3vw, 28px); background: #10100e; }
+.media-topics h3 { margin: 0 0 8px; color: #f5ce35; }
+.media-topics p, .media-contact p { margin: 0; }
+.media-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
