@@ -359,3 +359,39 @@ html[dir="rtl"] .mataf-portfolio { font-family: Vazir, Arial, sans-serif; }
 }
 .showcase-inline-cta p { margin: 0; color: var(--work-ink); font-weight: 700; }
 .showcase-inline-cta .btn { min-block-size: 44px; }
+
+#press-news { scroll-margin-block-start: 120px; }
+.press-news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 26px);
+}
+.press-news-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--work-line);
+  border-radius: 12px;
+  background: #151513;
+}
+.press-news-card > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.press-news-copy {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  padding: clamp(14px, 2vw, 22px);
+}
+.press-news-copy h3 { margin: 0; font-size: clamp(1.05rem, 1.7vw, 1.35rem); }
+.press-news-copy p { margin: 0; }
+.press-news-copy .text-link { justify-self: start; color: #e8c760; }
+.press-contact .press-email { color: #f5f0e2; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .press-news-grid { grid-template-columns: minmax(0, 1fr); }
+}
