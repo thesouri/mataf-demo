@@ -119,3 +119,7 @@ html[dir="rtl"] .mataf-footer.footer { font-family: Vazir, Arial, sans-serif; }
 @media (min-width: 1051px) {
   .mataf-footer .footer-top { grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr) minmax(0, .78fr) minmax(0, 1fr) minmax(0, 1.27fr); }
 }
+.mataf-footer .footer-intro .brand-tagline[dir="rtl"] {
+  font-family: inherit;
+  letter-spacing: normal;
+}
