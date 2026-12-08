@@ -123,3 +123,20 @@ html[dir="rtl"] .mataf-footer.footer { font-family: Vazir, Arial, sans-serif; }
   font-family: inherit;
   letter-spacing: normal;
 }
+
+.mataf-footer nav .mataf-contact-details,
+.media-contact .mataf-contact-details {
+  list-style: none;
+  padding: 0;
+  margin-block: 8px 0;
+}
+.mataf-contact-details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+}
+.mataf-contact-details bdi { overflow-wrap: anywhere; }
+.iran-flag { inline-size: 22px; flex: none; line-height: 0; }
+.iran-flag svg { display: block; width: 100%; height: auto; border-radius: 2px; }
