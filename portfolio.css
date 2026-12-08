@@ -255,13 +255,48 @@ html[dir="rtl"] .mataf-portfolio { font-family: Vazir, Arial, sans-serif; }
 }
 .editorial-hero-art img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 8 / 5; object-fit: cover; }
 .showcase-equal {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
 }
-.showcase-equal .showcase-card { flex: 0 0 calc((100% - 2 * clamp(14px, 2.3vw, 30px)) / 3); }
-.showcase-equal .showcase-art { aspect-ratio: 16 / 10; }
-.showcase-equal .showcase-copy h3 { font-size: clamp(1.25rem, 2.25vw, 1.9rem); }
+.showcase-equal .showcase-art {
+  aspect-ratio: 16 / 10;
+  border-block-end: 1px solid #e8c76030;
+  background: radial-gradient(ellipse at 50% 90%, #393326, #1a1916 66%);
+}
+.showcase-equal .showcase-art::before {
+  inset: clamp(12px, 2vw, 22px);
+  inline-size: auto;
+  aspect-ratio: auto;
+  border: 1px solid #e8c76037;
+  border-radius: 6px;
+  background: transparent;
+  transform: none;
+}
+.showcase-equal .showcase-object {
+  inline-size: min(58%, 190px);
+  aspect-ratio: 8 / 5;
+  border: 1px solid #f4eddd;
+  border-radius: 6px;
+  background: #e8e2d4;
+  color: #24211a;
+  box-shadow: 0 12px 26px #0006;
+  transform: none;
+}
+.showcase-equal .showcase-object img {
+  max-inline-size: 74%;
+  max-block-size: 68%;
+}
+.showcase-equal .showcase-copy h3 {
+  font-size: clamp(1.25rem, 2.25vw, 1.9rem);
+  min-block-size: 1.25em;
+}
+.showcase-equal .showcase-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-start: 10px;
+  border-block-start: 1px solid #ffffff24;
+}
 #project-list,#press-coverage { scroll-margin-block-start: 120px; }
 .press-layout { display: grid; gap: clamp(26px, 5vw, 58px); margin-block-start: clamp(34px, 5vw, 62px); }
 .press-section h2 { margin: 0 0 12px; }
@@ -303,9 +338,9 @@ html[dir="rtl"] .mataf-portfolio { font-family: Vazir, Arial, sans-serif; }
 }
 .press-contact p { margin: 0; }
 @media (max-width: 930px) {
-  .showcase-equal .showcase-card { flex-basis: calc((100% - clamp(14px, 2.3vw, 30px)) / 2); }
+  .showcase-equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
   .editorial-hero-inner,.press-links { grid-template-columns: minmax(0, 1fr); }
-  .showcase-equal .showcase-card { flex-basis: 100%; }
+  .showcase-equal { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
 }
