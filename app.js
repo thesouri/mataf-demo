@@ -103,7 +103,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'برای بررسی پروژه یا هماهنگی جلسهٔ آشنایی با مطاف در تماس باش.',
       media: 'رسانه و مطاف', pendingContact: ['ایمیل','تلفن'], pendingLabel: 'نیاز به اطلاعات اصلی',
       addressTitle: 'نشانی ثبتی', address: 'تهران، تجریش، فرمانیه، خیابان پاسداران، کوچهٔ نهال، پلاک ۴۹۷، طبقهٔ همکف', postal: 'کدپستی ۱۹۵۷۹۱۳۳۱۱',
-      specialty: "از تحقیق بازار و تحلیل کمی تا استراتژی برند، طراحی کمپین و سنجش اثربخشی، تصمیم و اجرا را یکپارچه می‌کنیم. یکی از حوزه‌های تخصصی مطاف، بازاریابی برای کسب‌وکارهای دریایی، ماریناها و مقاصد ساحلی است.",
+      specialty: "از ساحل تا دل آب، بعضی فرصت‌ها فقط از نزدیک دیده می‌شوند. مطاف به این فضاها راه دارد و با تحلیل داده می‌سنجد کدام فرصت ارزش دنبال‌کردن دارد.",
       newsletter: ["خبرنامهٔ مطاف", "تحلیل‌های رصدخانه، مطالب خردنامه و تجربه‌های بازاریابی ساحل و دریا.", "نشانی ایمیل", "عضویت", "پیش‌نمایش خبرنامه: ایمیل ثبت یا ارسال نمی‌شود."], talk: "هم‌صحبت با مطاف",
     },
     en: {
@@ -113,7 +113,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'Have a project or a challenge in mind? Start with the form.',
       media: 'Media & Mataf', pendingContact: ['Email','Phone'], pendingLabel: 'Official details pending',
       addressTitle: 'Registered address', address: 'Ground floor, No. 497, Nahal Alley, Pasdaran Street, Farmanieh, Tajrish, Tehran', postal: 'Postal code 1957913311',
-      specialty: "We bring market research, quantitative analysis, brand strategy, campaign delivery and performance measurement into one process. Marine businesses, marinas and coastal destinations are a specialist practice at Mataf.",
+      specialty: "From the shoreline to open water, some opportunities only come into view up close. Mataf has a way into these spaces and uses data to decide which opportunities are worth pursuing.",
       newsletter: ["Mataf newsletter", "Market analysis, practical resources, and lessons from marine and coastal marketing.", "Email address", "Subscribe", "Newsletter preview: your email is not stored or sent."], talk: "Talk to Mataf",
     },
     ar: {
@@ -123,7 +123,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'هل لديك مشروع أو تحدٍّ؟ ابدأ بالنموذج.',
       media: 'الإعلام ومطاف', pendingContact: ['البريد الإلكتروني','الهاتف'], pendingLabel: 'البيانات الرسمية قيد التأكيد',
       addressTitle: 'العنوان المسجّل', address: 'طهران، تجريش، فرمانية، شارع باسداران، زقاق نهال، رقم ٤٩٧، الطابق الأرضي', postal: 'الرمز البريدي ١٩٥٧٩١٣٣١١',
-      specialty: "نربط أبحاث السوق والتحليل الكمي باستراتيجية العلامة وتنفيذ الحملات وقياس أثرها. ومن مجالات تخصص مطاف التسويق للأعمال البحرية والمراسي والوجهات الساحلية.",
+      specialty: "من الساحل إلى عرض البحر، لا تتضح بعض الفرص إلا عن قرب. لمطاف حضور يتيح لها الوصول إلى هذه المساحات، وتحلّل البيانات لتعرف أيّ الفرص تستحقّ المتابعة.",
       newsletter: ["نشرة مطاف", "تحليلات السوق وموارد عملية ودروس من التسويق البحري والساحلي.", "البريد الإلكتروني", "اشتراك", "هذه معاينة للنشرة؛ لن يُحفظ بريدك الإلكتروني أو يُرسل."], talk: "تحدّث مع مطاف",
     },
     ru: {
@@ -133,7 +133,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'Есть проект или задача? Начните с формы.',
       media: 'СМИ и Mataf', pendingContact: ['Электронная почта','Телефон'], pendingLabel: 'Официальные данные уточняются',
       addressTitle: 'Юридический адрес', address: 'Тегеран, Таджриш, Фармание, ул. Пасдаран, пер. Нахаль, дом 497, первый этаж', postal: 'Почтовый индекс 1957913311',
-      specialty: "Мы объединяем исследования рынка, количественный анализ, стратегию бренда, реализацию кампаний и оценку их эффективности. Одно из направлений Mataf — маркетинг для морских компаний, марин и прибрежных туристических направлений.",
+      specialty: "От берега до открытой воды некоторые возможности видны только вблизи. У Mataf есть доступ к этим пространствам, а данные помогают понять, за какие возможности стоит взяться.",
       newsletter: ["Рассылка Mataf", "Аналитика рынка, практические материалы и опыт морского и прибрежного маркетинга.", "Адрес электронной почты", "Подписаться", "Демонстрация рассылки: адрес не сохраняется и не отправляется."], talk: "Связаться с Mataf",
     },
   };
