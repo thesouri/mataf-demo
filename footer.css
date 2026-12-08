@@ -140,3 +140,6 @@ html[dir="rtl"] .mataf-footer.footer { font-family: Vazir, Arial, sans-serif; }
 .mataf-contact-details bdi { overflow-wrap: anywhere; }
 .iran-flag { inline-size: 22px; flex: none; line-height: 0; }
 .iran-flag svg { display: block; width: 100%; height: auto; border-radius: 2px; }
+.mataf-contact-details .mataf-whatsapp { align-items: flex-start; padding-block: 4px; }
+.mataf-whatsapp .iran-flag { margin-block-start: 4px; }
+.mataf-whatsapp-label { display: block; color: #b6e2c6; font-size: .82em; }
