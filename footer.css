@@ -105,3 +105,17 @@
 .connect-topics h2 a { color: #f5ce35; text-decoration: underline; text-underline-offset: .2em; }
 .mataf-media .media-contact address { font-style: normal; line-height: 1.8; }
 @media (max-width: 720px) { .footer-newsletter { grid-template-columns: minmax(0, 1fr); } }
+
+.mataf-footer.footer { text-align: start; font-family: Arial, Vazir, sans-serif; }
+html[dir="rtl"] .mataf-footer.footer { font-family: Vazir, Arial, sans-serif; }
+.mataf-footer :is(input, button) { font-family: inherit; }
+.mataf-footer input[type="email"] { text-align: start; }
+.mataf-footer .footer-intro { display: grid; justify-items: start; align-content: start; gap: 8px; }
+.mataf-footer .footer-intro .footer-brand { justify-content: flex-start; }
+.mataf-footer .footer-intro p { width: 100%; max-inline-size: 46ch; margin: 0; text-align: start; }
+.mataf-footer .footer-intro .brand-tagline[dir="ltr"] { text-align: match-parent; }
+.mataf-footer .footer-intro .footer-summary { font-size: .9375rem; font-weight: 600; line-height: 1.8; color: #f5f2e9; }
+.mataf-footer .footer-intro .footer-specialty { font-size: .875rem; line-height: 1.95; }
+@media (min-width: 1051px) {
+  .mataf-footer .footer-top { grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr) minmax(0, .78fr) minmax(0, 1fr) minmax(0, 1.27fr); }
+}

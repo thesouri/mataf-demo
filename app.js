@@ -103,7 +103,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'برای بررسی پروژه یا هماهنگی جلسهٔ آشنایی با مطاف در تماس باش.',
       media: 'رسانه و مطاف', pendingContact: ['ایمیل','تلفن'], pendingLabel: 'نیاز به اطلاعات اصلی',
       addressTitle: 'نشانی ثبتی', address: 'تهران، تجریش، فرمانیه، خیابان پاسداران، کوچهٔ نهال، پلاک ۴۹۷، طبقهٔ همکف', postal: 'کدپستی ۱۹۵۷۹۱۳۳۱۱',
-      specialty: "ساحل و دریا را از نزدیک می‌شناسیم. برای کسب‌وکارهای دریایی، ماریناها و تجربه‌های ساحلی، شناخت بازار و مخاطب را با تحلیل داده و سنجش عملکرد ترکیب می‌کنیم تا تصمیم‌های بازاریابی و ارتباطات بر شواهد استوار باشند.",
+      specialty: "از تحقیق بازار و تحلیل کمی تا استراتژی برند، طراحی کمپین و سنجش اثربخشی، تصمیم و اجرا را یکپارچه می‌کنیم. یکی از حوزه‌های تخصصی مطاف، بازاریابی برای کسب‌وکارهای دریایی، ماریناها و مقاصد ساحلی است.",
       newsletter: ["خبرنامهٔ مطاف", "تحلیل‌های رصدخانه، مطالب خردنامه و تجربه‌های بازاریابی ساحل و دریا.", "نشانی ایمیل", "عضویت", "پیش‌نمایش خبرنامه: ایمیل ثبت یا ارسال نمی‌شود."], talk: "هم‌صحبت با مطاف",
     },
     en: {
@@ -113,7 +113,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'Have a project or a challenge in mind? Start with the form.',
       media: 'Media & Mataf', pendingContact: ['Email','Phone'], pendingLabel: 'Official details pending',
       addressTitle: 'Registered address', address: 'Ground floor, No. 497, Nahal Alley, Pasdaran Street, Farmanieh, Tajrish, Tehran', postal: 'Postal code 1957913311',
-      specialty: "We know coastal and marine markets firsthand. For marine businesses, marinas and coastal experiences, we combine market and audience research with quantitative analysis and performance measurement to guide marketing and communications decisions.",
+      specialty: "We bring market research, quantitative analysis, brand strategy, campaign delivery and performance measurement into one process. Marine businesses, marinas and coastal destinations are a specialist practice at Mataf.",
       newsletter: ["Mataf newsletter", "Market analysis, practical resources, and lessons from marine and coastal marketing.", "Email address", "Subscribe", "Newsletter preview: your email is not stored or sent."], talk: "Talk to Mataf",
     },
     ar: {
@@ -123,7 +123,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'هل لديك مشروع أو تحدٍّ؟ ابدأ بالنموذج.',
       media: 'الإعلام ومطاف', pendingContact: ['البريد الإلكتروني','الهاتف'], pendingLabel: 'البيانات الرسمية قيد التأكيد',
       addressTitle: 'العنوان المسجّل', address: 'طهران، تجريش، فرمانية، شارع باسداران، زقاق نهال، رقم ٤٩٧، الطابق الأرضي', postal: 'الرمز البريدي ١٩٥٧٩١٣٣١١',
-      specialty: "نعرف الأسواق الساحلية والبحرية عن قرب. ندمج أبحاث السوق والجمهور مع التحليل الكمي وقياس الأداء لدعم قرارات التسويق والاتصالات للأنشطة البحرية والمراسي والتجارب الساحلية.",
+      specialty: "نربط أبحاث السوق والتحليل الكمي باستراتيجية العلامة وتنفيذ الحملات وقياس أثرها. ومن مجالات تخصص مطاف التسويق للأعمال البحرية والمراسي والوجهات الساحلية.",
       newsletter: ["نشرة مطاف", "تحليلات السوق وموارد عملية ودروس من التسويق البحري والساحلي.", "البريد الإلكتروني", "اشتراك", "هذه معاينة للنشرة؛ لن يُحفظ بريدك الإلكتروني أو يُرسل."], talk: "تحدّث مع مطاف",
     },
     ru: {
@@ -133,7 +133,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       contact: 'Есть проект или задача? Начните с формы.',
       media: 'СМИ и Mataf', pendingContact: ['Электронная почта','Телефон'], pendingLabel: 'Официальные данные уточняются',
       addressTitle: 'Юридический адрес', address: 'Тегеран, Таджриш, Фармание, ул. Пасдаран, пер. Нахаль, дом 497, первый этаж', postal: 'Почтовый индекс 1957913311',
-      specialty: "Мы знаем прибрежные и морские рынки изнутри. Для морских компаний, марин и прибрежных проектов мы объединяем изучение рынка и аудитории с количественным анализом и оценкой результатов, чтобы принимать обоснованные маркетинговые решения.",
+      specialty: "Мы объединяем исследования рынка, количественный анализ, стратегию бренда, реализацию кампаний и оценку их эффективности. Одно из направлений Mataf — маркетинг для морских компаний, марин и прибрежных туристических направлений.",
       newsletter: ["Рассылка Mataf", "Аналитика рынка, практические материалы и опыт морского и прибрежного маркетинга.", "Адрес электронной почты", "Подписаться", "Демонстрация рассылки: адрес не сохраняется и не отправляется."], talk: "Связаться с Mataf",
     },
   };
@@ -155,11 +155,15 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 
   const sheet = document.querySelector('link[href^="/mataf-demo/footer.css"]') || document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = root + 'footer.css?v=4';
+  sheet.href = root + 'footer.css?v=5';
   if (!sheet.isConnected) document.head.append(sheet);
 
+  brand.classList.add('footer-intro');
   const summary = brand.querySelector('p:not(.brand-tagline)');
-  if (summary) summary.textContent = labels.summary;
+  if (summary) {
+    summary.textContent = labels.summary;
+    summary.classList.add('footer-summary');
+  }
   const specialty = document.createElement('p');
   specialty.className = 'footer-specialty';
   specialty.textContent = labels.specialty;
