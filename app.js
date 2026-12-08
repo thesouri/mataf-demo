@@ -98,40 +98,40 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   const translations = {
     fa: {
       titles: ['خدمات مطاف', 'منابع و بینش', 'دربارهٔ مطاف', 'راه‌های ارتباطی'],
-      links: ['استراتژی و برند','کمپین و ارتباطات','دیجیتال و رشد','همهٔ خدمات','رصدخانه','خردنامه','دربارهٔ ما','نمونه‌کارها','هم‌مدار | همکاری با مطاف','مسئولیت اجتماعی','درخواست بررسی پروژه','درخواست جلسهٔ آشنایی','دموی پنل مشتریان','سیاست‌های حریم خصوصی'],
+      links: ['استراتژی و برند','کمپین و ارتباطات','دیجیتال و رشد','همهٔ خدمات','رصدخانه','خردنامه','دربارهٔ ما','نمونه‌کارها','هم‌مدار | همکاری با مطاف','مسئولیت اجتماعی','درخواست بررسی پروژه','درخواست جلسهٔ آشنایی','سیاست‌های حریم خصوصی'],
       summary: 'آژانس یکپارچه‌سازی و داده‌محور بازاریابی، ارتباطات و تبلیغات.',
       contact: 'برای بررسی پروژه یا هماهنگی جلسهٔ آشنایی با مطاف در تماس باش.',
-      media: 'رسانه و مطاف', contactLabels: ['ایمیل','تلفن'], iran: 'ایران', uae: 'امارات', whatsapp: 'پیام در واتس‌اپ',
+      media: 'پژواک مطاف', contactLabels: ['ایمیل','تلفن'], iran: 'ایران', uae: 'امارات', whatsapp: 'پیام در واتس‌اپ',
       addressTitle: 'نشانی', address: 'تهران، تجریش، فرمانیه، خیابان پاسداران، کوچهٔ نهال، پلاک ۴۹۷، طبقهٔ همکف', postal: 'کدپستی ۱۹۵۷۹۱۳۳۱۱',
       specialty: "از ساحل تا دل آب، بعضی فرصت‌ها فقط از نزدیک دیده می‌شوند. مطاف به این فضاها راه دارد و با تحلیل داده می‌سنجد کدام فرصت ارزش دنبال‌کردن دارد.",
       newsletter: ["خبرنامهٔ مطاف", "تحلیل‌های رصدخانه، مطالب خردنامه و تجربه‌های بازاریابی ساحل و دریا.", "نشانی ایمیل", "عضویت", "پیش‌نمایش خبرنامه: ایمیل ثبت یا ارسال نمی‌شود."], talk: "هم‌صحبت با مطاف",
     },
     en: {
       titles: ['Services', 'Insights & learning', 'About Mataf', 'Get in touch'],
-      links: ['Strategy & brand','Campaigns & communications','Digital & growth','All services','Observatory','Academy','About us','Selected work','Ham-Madar | Work with us','Social responsibility','Discuss a project','Request an introductory meeting','Client portal demo','Privacy Policies'],
+      links: ['Strategy & brand','Campaigns & communications','Digital & growth','All services','Observatory','Academy','About us','Selected work','Ham-Madar | Work with us','Social responsibility','Discuss a project','Request an introductory meeting','Privacy Policies'],
       summary: 'Mataf connects research and data with brand strategy, communications and delivery.',
       contact: 'Have a project or a challenge in mind? Start with the form.',
-      media: 'Media & Mataf', contactLabels: ['Email','Phone'], iran: 'Iran', uae: 'UAE', whatsapp: 'Message on WhatsApp',
+      media: 'Mataf Echo', contactLabels: ['Email','Phone'], iran: 'Iran', uae: 'UAE', whatsapp: 'Message on WhatsApp',
       addressTitle: 'Registered address', address: 'Ground floor, No. 497, Nahal Alley, Pasdaran Street, Farmanieh, Tajrish, Tehran', postal: 'Postal code 1957913311',
       specialty: "From the shoreline to open water, some opportunities only come into view up close. Mataf has a way into these spaces and uses data to decide which opportunities are worth pursuing.",
       newsletter: ["Mataf newsletter", "Market analysis, practical resources, and lessons from marine and coastal marketing.", "Email address", "Subscribe", "Newsletter preview: your email is not stored or sent."], talk: "Talk to Mataf",
     },
     ar: {
       titles: ['الخدمات', 'المعرفة والتعلّم', 'عن مطاف', 'تواصل معنا'],
-      links: ['الاستراتيجية والعلامة','الحملات والاتصالات','الرقمي والنمو','جميع الخدمات','المرصد','الأكاديمية','من نحن','مختارات من أعمالنا','هم‌مدار | تعاون معنا','المسؤولية الاجتماعية','ناقش مشروعك','اطلب اجتماعاً تعارفياً','عرض بوابة العملاء','سياسات الخصوصية'],
+      links: ['الاستراتيجية والعلامة','الحملات والاتصالات','الرقمي والنمو','جميع الخدمات','المرصد','الأكاديمية','من نحن','مختارات من أعمالنا','هم‌مدار | تعاون معنا','المسؤولية الاجتماعية','ناقش مشروعك','اطلب اجتماعاً تعارفياً','سياسات الخصوصية'],
       summary: 'نربط في مطاف البحث والبيانات باستراتيجية العلامة والاتصالات والتنفيذ.',
       contact: 'هل لديك مشروع أو تحدٍّ؟ ابدأ بالنموذج.',
-      media: 'الإعلام ومطاف', contactLabels: ['البريد الإلكتروني','الهاتف'], iran: 'إيران', uae: 'الإمارات', whatsapp: 'راسلنا عبر واتساب',
+      media: 'صدى مطاف', contactLabels: ['البريد الإلكتروني','الهاتف'], iran: 'إيران', uae: 'الإمارات', whatsapp: 'راسلنا عبر واتساب',
       addressTitle: 'العنوان المسجّل', address: 'طهران، تجريش، فرمانية، شارع باسداران، زقاق نهال، رقم ٤٩٧، الطابق الأرضي', postal: 'الرمز البريدي ١٩٥٧٩١٣٣١١',
       specialty: "من الساحل إلى عرض البحر، لا تتضح بعض الفرص إلا عن قرب. لمطاف حضور يتيح لها الوصول إلى هذه المساحات، وتحلّل البيانات لتعرف أيّ الفرص تستحقّ المتابعة.",
       newsletter: ["نشرة مطاف", "تحليلات السوق وموارد عملية ودروس من التسويق البحري والساحلي.", "البريد الإلكتروني", "اشتراك", "هذه معاينة للنشرة؛ لن يُحفظ بريدك الإلكتروني أو يُرسل."], talk: "تحدّث مع مطاف",
     },
     ru: {
       titles: ['Услуги', 'Аналитика и обучение', 'О Mataf', 'Связаться с нами'],
-      links: ['Стратегия и бренд','Кампании и коммуникации','Диджитал и рост','Все услуги','Обсерватория','Академия','О нас','Избранные проекты','Ham-Madar | Сотрудничество','Социальная ответственность','Обсудить проект','Запросить ознакомительную встречу','Демо клиентского портала','Политика конфиденциальности'],
+      links: ['Стратегия и бренд','Кампании и коммуникации','Диджитал и рост','Все услуги','Обсерватория','Академия','О нас','Избранные проекты','Ham-Madar | Сотрудничество','Социальная ответственность','Обсудить проект','Запросить ознакомительную встречу','Политика конфиденциальности'],
       summary: 'Mataf соединяет исследования и данные со стратегией бренда, коммуникациями и реализацией.',
       contact: 'Есть проект или задача? Начните с формы.',
-      media: 'СМИ и Mataf', contactLabels: ['Электронная почта','Телефон'], iran: 'Иран', uae: 'ОАЭ', whatsapp: 'Написать в WhatsApp',
+      media: 'Эхо Mataf', contactLabels: ['Электронная почта','Телефон'], iran: 'Иран', uae: 'ОАЭ', whatsapp: 'Написать в WhatsApp',
       addressTitle: 'Юридический адрес', address: 'Тегеран, Таджриш, Фармание, ул. Пасдаран, пер. Нахаль, дом 497, первый этаж', postal: 'Почтовый индекс 1957913311',
       specialty: "От берега до открытой воды некоторые возможности видны только вблизи. У Mataf есть доступ к этим пространствам, а данные помогают понять, за какие возможности стоит взяться.",
       newsletter: ["Рассылка Mataf", "Аналитика рынка, практические материалы и опыт морского и прибрежного маркетинга.", "Адрес электронной почты", "Подписаться", "Демонстрация рассылки: адрес не сохраняется и не отправляется."], talk: "Связаться с Mataf",
@@ -143,19 +143,19 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   const paths = [
     'services/?khan=create#service-list', 'services/?khan=influence#service-list', 'services/?khan=growth#service-list', 'services/',
     'observatory/', 'academy/', 'about/', 'work/', 'ham-madar/', 'social-responsibility/',
-    'contact/', 'contact/?mode=meeting', 'portal/', 'privacy/', 'media/', 'connect/',
+    'contact/', 'contact/?mode=meeting', 'privacy/', 'media/', 'connect/',
   ];
 
   function link(index) {
     const anchor = document.createElement('a');
-    anchor.href = (index === 12 ? root : local) + paths[index];
-    anchor.textContent = index === 15 ? labels.talk : index === 14 ? labels.media : labels.links[index];
+    anchor.href = local + paths[index];
+    anchor.textContent = index === 14 ? labels.talk : index === 13 ? labels.media : labels.links[index];
     return anchor;
   }
 
   const sheet = document.querySelector('link[href^="/mataf-demo/footer.css"]') || document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = root + 'footer.css?v=8';
+  sheet.href = root + 'footer.css?v=9';
   if (!sheet.isConnected) document.head.append(sheet);
 
   brand.classList.add('footer-intro');
@@ -242,7 +242,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   const directContact = document.querySelector('[data-connect-details]');
   directContact?.append(contactDetails());
 
-  const groups = [[0, 1, 2, 3], [4, 5], [6, 13, 7, 8, 9, 14], [15, 10, 11, 12]];
+  const groups = [[0, 1, 2, 3], [4, 5], [6, 12, 7, 8, 9, 13], [14, 10, 11]];
   const columns = groups.map((indices, index) => {
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', labels.titles[index]);
@@ -258,7 +258,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
     for (const id of indices) {
       const item = document.createElement('li');
       const anchor = link(id);
-      if (id === 15) anchor.classList.add('footer-contact-entry');
+      if (id === 14) anchor.classList.add('footer-contact-entry');
       if (id === 10) anchor.classList.add('footer-primary');
       item.append(anchor);
       list.append(item);
