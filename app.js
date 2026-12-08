@@ -155,7 +155,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 
   const sheet = document.querySelector('link[href^="/mataf-demo/footer.css"]') || document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = root + 'footer.css?v=7';
+  sheet.href = root + 'footer.css?v=8';
   if (!sheet.isConnected) document.head.append(sheet);
 
   brand.classList.add('footer-intro');
@@ -239,8 +239,8 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
     });
     return list;
   }
-  const connectAddress = document.querySelector('.connect-topics + .media-contact address');
-  connectAddress?.after(contactDetails());
+  const directContact = document.querySelector('[data-connect-details]');
+  directContact?.append(contactDetails());
 
   const groups = [[0, 1, 2, 3], [4, 5], [6, 13, 7, 8, 9, 14], [15, 10, 11, 12]];
   const columns = groups.map((indices, index) => {
@@ -258,6 +258,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
     for (const id of indices) {
       const item = document.createElement('li');
       const anchor = link(id);
+      if (id === 15) anchor.classList.add('footer-contact-entry');
       if (id === 10) anchor.classList.add('footer-primary');
       item.append(anchor);
       list.append(item);

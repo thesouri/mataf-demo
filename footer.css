@@ -143,3 +143,62 @@ html[dir="rtl"] .mataf-footer.footer { font-family: Vazir, Arial, sans-serif; }
 .mataf-contact-details .mataf-whatsapp { align-items: flex-start; padding-block: 4px; }
 .mataf-whatsapp .iran-flag { margin-block-start: 4px; }
 .mataf-whatsapp-label { display: block; color: #b6e2c6; font-size: .82em; }
+
+.mataf-footer nav li > .footer-contact-entry,
+.footer .footer-top .footer-contact-entry {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  margin-block: 4px 8px;
+  padding-inline: 12px;
+  border: 1px solid #e8c760a0;
+  border-radius: 8px;
+  background: #e8c76018;
+  color: #f5d365;
+  font-weight: 700;
+}
+.footer .footer-top .footer-contact-entry:hover { background: #e8c76032; }
+
+.mataf-connect .connect-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 26px);
+}
+.connect-panel {
+  min-inline-size: 0;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #ffffff24;
+  border-radius: 14px;
+  background: #10100e;
+}
+.connect-panel address { font-style: normal; color: #c9c6bc; line-height: 1.9; }
+.connect-panel .mataf-contact-details { margin: 0; padding: 0; list-style: none; }
+.connect-panel .mataf-contact-details li + li { border-block-start: 1px solid #ffffff20; }
+.connect-panel .mataf-contact-details a:focus-visible,
+.connect-network a:focus-visible { outline: 2px solid #f8ce20; outline-offset: 3px; }
+.connect-network { grid-column: 1 / -1; }
+.connect-network ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.connect-network li > * {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 6px;
+  min-block-size: 100%;
+  padding: 14px;
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+}
+.connect-network li > a:hover { border-color: #e8c760a0; color: #f5d365; }
+.connect-network svg { inline-size: 24px; block-size: 24px; }
+.connect-social-pending small { color: #bcbab3; }
+@media (max-width: 700px) {
+  .mataf-connect .connect-details { grid-template-columns: minmax(0, 1fr); }
+}
