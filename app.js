@@ -3,6 +3,10 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const menu=$('.menu-btn');if(menu)menu.addEventListener('click',()=>{const open=document.body.classList.toggle('menu-open');menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'بستن منو':'بازکردن منو');menu.textContent=open?'×':'☰'});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))menu.click()});
 const progress=$('#scroll-progress');document.addEventListener('scroll',()=>{let h=document.documentElement;progress.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 $$('[data-filter]').forEach(b=>b.onclick=()=>{const value=b.dataset.filter;$$('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});$$('[data-khan]').forEach(x=>x.hidden=value!=='all'&&x.dataset.khan!==value);const u=new URL(location.href);if(value==='all')u.searchParams.delete('khan');else u.searchParams.set('khan',value);history.replaceState(null,'',u.pathname+u.search+u.hash);document.querySelectorAll('[data-language]').forEach(a=>{const l=new URL(a.href);if(value==='all')l.searchParams.delete('khan');else l.searchParams.set('khan',value);a.href=l.href})});
+if($('#service-list')){
+  const requestedGroup=new URLSearchParams(location.search).get('khan');
+  $$('[data-filter]').find(button=>button.dataset.filter===requestedGroup)?.click();
+}
 const prismPoster=$('.hero-prism-frame .compass-poster');
 if(prismPoster){
  prismPoster.decode().then(()=>{prismPoster.parentElement.dataset.motion='';}).catch(()=>{});
@@ -82,3 +86,93 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 })();
 
 (()=>{const menu=document.querySelector('.menu-btn');document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{if(document.body.classList.contains('menu-open')){document.body.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','بازکردن منو');menu.textContent='☰'}}));})();
+
+(() => {
+  const footer = document.querySelector('.footer');
+  const top = footer?.querySelector('.footer-top');
+  const brand = top?.querySelector(':scope > div:first-child');
+  const bottom = footer?.querySelector('.footer-bottom');
+  if (!brand?.querySelector('.footer-brand') || !bottom) return;
+
+  const lang = document.documentElement.lang.split('-')[0];
+  const translations = {
+    fa: {
+      titles: ['خدمات مطاف', 'منابع و بینش', 'دربارهٔ مطاف', 'راه‌های ارتباطی'],
+      links: ['استراتژی و برند','کمپین و ارتباطات','دیجیتال و رشد','همهٔ خدمات','رصدخانه','خردنامه','دربارهٔ ما','نمونه‌کارها','هم‌مدار | همکاری با مطاف','مسئولیت اجتماعی','درخواست بررسی پروژه','درخواست جلسهٔ آشنایی','دموی پنل مشتریان','حریم خصوصی'],
+      summary: 'در مطاف، تحقیق و داده را به استراتژی برند، ارتباطات و اجرا وصل می‌کنیم.',
+      contact: 'اگر مسئله یا پروژه‌ای در ذهن داری، از فرم شروع کن.',
+    },
+    en: {
+      titles: ['Services', 'Insights & learning', 'About Mataf', 'Get in touch'],
+      links: ['Strategy & brand','Campaigns & communications','Digital & growth','All services','Observatory','Academy','About us','Selected work','Ham-Madar | Work with us','Social responsibility','Discuss a project','Request an introductory meeting','Client portal demo','Privacy'],
+      summary: 'Mataf connects research and data with brand strategy, communications and delivery.',
+      contact: 'Have a project or a challenge in mind? Start with the form.',
+    },
+    ar: {
+      titles: ['الخدمات', 'المعرفة والتعلّم', 'عن مطاف', 'تواصل معنا'],
+      links: ['الاستراتيجية والعلامة','الحملات والاتصالات','الرقمي والنمو','جميع الخدمات','المرصد','الأكاديمية','من نحن','مختارات من أعمالنا','هم‌مدار | تعاون معنا','المسؤولية الاجتماعية','ناقش مشروعك','اطلب اجتماعاً تعارفياً','عرض بوابة العملاء','الخصوصية'],
+      summary: 'نربط في مطاف البحث والبيانات باستراتيجية العلامة والاتصالات والتنفيذ.',
+      contact: 'هل لديك مشروع أو تحدٍّ؟ ابدأ بالنموذج.',
+    },
+    ru: {
+      titles: ['Услуги', 'Аналитика и обучение', 'О Mataf', 'Связаться с нами'],
+      links: ['Стратегия и бренд','Кампании и коммуникации','Диджитал и рост','Все услуги','Обсерватория','Академия','О нас','Избранные проекты','Ham-Madar | Сотрудничество','Социальная ответственность','Обсудить проект','Запросить ознакомительную встречу','Демо клиентского портала','Конфиденциальность'],
+      summary: 'Mataf соединяет исследования и данные со стратегией бренда, коммуникациями и реализацией.',
+      contact: 'Есть проект или задача? Начните с формы.',
+    },
+  };
+  const labels = translations[lang] || translations.fa;
+  const root = '/mataf-demo/';
+  const local = lang in translations && lang !== 'fa' ? root + lang + '/' : root;
+  const paths = [
+    'services/?khan=create#service-list', 'services/?khan=influence#service-list', 'services/?khan=growth#service-list', 'services/',
+    'observatory/', 'academy/', 'about/', 'work/', 'ham-madar/', 'social-responsibility/',
+    'contact/', 'contact/?mode=meeting', 'portal/', 'privacy/',
+  ];
+
+  function link(index) {
+    const anchor = document.createElement('a');
+    anchor.href = (index === 12 ? root : local) + paths[index];
+    anchor.textContent = labels.links[index];
+    return anchor;
+  }
+
+  const sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = root + 'footer.css';
+  document.head.append(sheet);
+
+  const summary = brand.querySelector('p:not(.brand-tagline)');
+  if (summary) summary.textContent = labels.summary;
+  const social = brand.querySelector('.social-links');
+  social?.querySelectorAll('button:disabled').forEach(button => button.remove());
+
+  const groups = [[0, 1, 2, 3], [4, 5], [6, 7, 8, 9], [10, 11, 12]];
+  const columns = groups.map((indices, index) => {
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', labels.titles[index]);
+    const heading = document.createElement('h3');
+    heading.textContent = labels.titles[index];
+    nav.append(heading);
+    if (index === 3) {
+      const intro = document.createElement('p');
+      intro.textContent = labels.contact;
+      nav.append(intro);
+    }
+    const list = document.createElement('ul');
+    for (const id of indices) {
+      const item = document.createElement('li');
+      const anchor = link(id);
+      if (id === 10) anchor.classList.add('footer-primary');
+      item.append(anchor);
+      list.append(item);
+    }
+    nav.append(list);
+    if (index === 3 && social?.querySelector('a[href]')) nav.append(social);
+    return nav;
+  });
+
+  top.replaceChildren(brand, ...columns);
+  bottom.insertBefore(link(13), bottom.querySelector('.made-with'));
+  footer.classList.add('mataf-footer');
+})();
