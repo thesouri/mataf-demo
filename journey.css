@@ -61,3 +61,8 @@
 .mataf-client-grid img{width:100%;max-width:130px;max-height:60px;object-fit:contain;filter:grayscale(1);transition:filter .2s}
 .mataf-client-grid div:hover img{filter:none}
 .mataf-format-section h4{margin:18px 0 6px;color:#f2d18a}
+
+.market-service[hidden],.channel-group[hidden],.market-nav[hidden]{display:none!important}
+.mataf-focused-card{display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-inline-size:900px;margin-inline:auto}
+.mataf-card-detail{display:inline-flex;margin-inline-start:12px;color:#efd07c;min-height:44px;align-items:center}
+.mataf-related-services{margin-block:28px}.mataf-related-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
