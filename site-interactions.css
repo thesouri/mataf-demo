@@ -1,0 +1,54 @@
+.service-directory { margin-block: clamp(24px, 5vw, 56px) 8px; }
+.service-directory h2 { margin: 0 0 16px; }
+.service-directory-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(10px,2.4vw,25px); }
+.service-directory-grid > a {
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  border: 1px solid #ffffff27;
+  border-radius: 12px;
+  background: #141412;
+  color: #f5f0e2;
+}
+.service-directory-grid img { display: block; inline-size: 100%; aspect-ratio: 16/9; block-size: auto; object-fit: cover; }
+.service-directory-grid a > div { padding: clamp(14px,2.2vw,24px); }
+.service-directory-grid :is(h3,p) { margin: 0 0 4px; }
+.service-directory-grid p { color: #d3ccbc; }
+.service-directory-grid span { color: #ecd075; }
+.service-directory-grid a:hover,.service-directory-grid a:focus-visible { border-color: #e8c760; outline-offset: 3px; }
+.service-search { margin-block: 0 12px; }
+.service-search label { display: block; margin-block-end: 6px; color: #e8c760; font-weight: 600; }
+.service-search input {
+  inline-size: min(100%, 520px);
+  min-block-size: 46px;
+  color: #f5f0e2;
+  background: #161613;
+  border: 1px solid #ffffff45;
+  border-radius: 7px;
+  padding-inline: 12px;
+  font: inherit;
+}
+.service-search input:focus-visible { outline: 2px solid #ecd075; outline-offset: 2px; }
+#service-list .service-row[hidden] { display: none; }
+.service-empty { color: #d3ccbc; padding: 14px 0; }
+@media (max-width: 720px) { .service-directory-grid { grid-template-columns: minmax(0,1fr); } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mataf-pointer-card { position: relative; }
+  .mataf-pointer-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(20rem circle at var(--pointer-x,50%) var(--pointer-y,50%), #e8c76022, transparent 70%);
+    transition: opacity .18s ease;
+  }
+  .mataf-pointer-card[data-pointer-active]::after { opacity: 1; }
+  img.mataf-pointer-art, .mataf-pointer-art > img { transition: transform .24s ease; }
+  img.mataf-pointer-art[data-pointer-active],
+  .mataf-pointer-art[data-pointer-active] > img {
+    transform: translate(var(--pointer-dx,0px), var(--pointer-dy,0px)) scale(1.015);
+  }
+  .mataf-pointer-art:not(img) { overflow: hidden; }
+}
