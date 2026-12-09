@@ -59,6 +59,17 @@
     return box;
   }
 
+  const formatCatalog = {"media-buying":[["بنر و همسان","خرید بر اساس هدف و کیفیت ناشر"],["ویدئو و پوش","انتخاب قالب با توجه به مخاطب و مقصد"],["بازهدف‌گیری","تعریف گروه بازدیدکننده و سقف تکرار"]],"outdoor-advertising":[["بیلبورد و عرشه پل","انتخاب مسیر و زمان مواجهه"],["مترو و حمل‌ونقل","پیام متناسب با توقف و حرکت"],["نمایشگر دیجیتال و مراکز خرید","نسخه‌بندی زمانی و مکانی در جایگاه‌های قابل دسترس"]],"brand-activation":[["سمپلینگ و تجربهٔ محصول","طراحی برخورد حضوری و توزیع نمونه"],["فعال‌سازی در نقطه فروش","پیام، تیم میدانی و ثبت بازخورد"]],"public-relations":[["خبر و ارتباط رسانه‌ای","بریف، پیام و پیگیری انتشار"],["مدیریت مسائل حساس","سناریو و پاسخ هماهنگ به ذی‌نفعان"]],"campaign-creative":[["ایدهٔ مرکزی و پیام","تست مفهوم و هم‌راستایی با هدف"],["تصویر کلیدی و نسخه‌سازی","نسخه‌های متناسب با هر رسانه"]],"ai-content":[["ویدئو و تیزر","سناریو، استوری‌بورد و تدوین کنترل‌شده"],["موشن‌گرافیک","طراحی حرکت و نسخه‌های انتشار"],["تصویر و عکس تبلیغاتی","بازبینی کیفیت و تناسب با هویت برند"]],"ai-marketing-automation":[["گردش کار محتوا","تولید، تأیید و زمان‌بندی"],["پیگیری و تحلیل درخواست‌ها","دسته‌بندی، کنترل انسانی و گزارش"]],"app-user-acquisition":[["تبلیغات نصب و بازگشت","سنجش نصب و فعال‌سازی"],["ویدئوی جایزه‌ای و بنر","آزمون خلاقه، کیفیت کاربر و خرید"]],"telegram":[["انتشار در کانال","انتخاب کانال، زمان و لینک ردیابی"],["کمپین عضویت یا ورود به ربات","ارزیابی اقدام مرتبط و کیفیت عضو"]],"instagram-publishers":[["ریلز و استوری","انتخاب قالب و پیج متناسب"],["همکاری محتوایی","بریف، زمان‌بندی و گزارش هر ناشر"]],"google-ads":[["جست‌وجو","کلمات بر اساس قصد خرید"],["ویدئو و نمایش","ارزیابی امکان بازار و حساب"]],"yektanet-ads":[["همسان و بنر","جایگاه و نسخه‌های خلاقه"],["ریتارگتینگ","تست مخاطب و نرخ تبدیل"]],"tapsell-ads":[["نصب اپ","هزینه نصب و کاربر فعال"],["ویدئو در اپ","ارزیابی کیفیت ترافیک"]],"web-display":[["همسان و بنر","مقایسهٔ ناشر و جایگاه"],["پوش و ویدئو","ارزیابی اعتبار بازدید و اقدام"]],"content":[["عکس و ویدئو","بریف تولید و تقویم انتشار"],["متن و محتوای سئو","پاسخ به سؤال مشتری و مسیر اقدام"]],"web":[["وب‌سایت شرکتی","معرفی خدمات و فرم درخواست"],["فروشگاه و لندینگ","مسیر خرید، پرداخت یا تبدیل"]],"landing-design":[["لندینگ جذب سرنخ","هم‌راستایی پیام، فرم و تبلیغ"],["لندینگ فروش و رویداد","ثبت رویداد و تحلیل تبدیل"]],"events":[["رونمایی و نمایشگاه","سناریو، دعوت و پیگیری"],["رویداد تعاملی","مسیر تجربه و ثبت مشارکت"]]};
+  function formats(slug) {
+    if (lang !== 'fa' || !formatCatalog[slug]) return null;
+    const section = element('div','mataf-format-section');
+    section.append(element('h4','','قالب‌ها و مسیرهای اجرا'));
+    const grid = element('div','mataf-format-grid');
+    for(const [title,body] of formatCatalog[slug]) {
+      const card=element('div');card.append(element('b','',title),element('p','',body));grid.append(card);
+    }
+    section.append(grid);return section;
+  }
   function brief(slug, entry, labels, standalone) {
     const [symbol, fit, process, outputs, measurement] = entry;
     const [heading, fitLabel, processLabel, outputLabel, measureLabel] = labels;
@@ -73,6 +84,7 @@
     if (process) grid.append(block(processLabel, process, level));
     grid.append(block(outputLabel, outputs, level), block(measureLabel, measurement, level));
     wrapper.append(grid);
+    const mix = formats(slug); if(mix) wrapper.append(mix);
     return wrapper;
   }
 
@@ -102,7 +114,7 @@
         const entry = services[article.id];
         if (!entry) continue;
         const heading = article.querySelector('h2, h3');
-        if (platformMarks[article.id] && heading) {
+        if (heading && (platformMarks[article.id] || !article.querySelector('.market-service-icon'))) {
           article.classList.add('service-platform');
           const line = element('div', 'service-platform-heading');
           heading.before(line);
