@@ -61,3 +61,23 @@ html[dir="rtl"] .mataf-market { font-family: Vazir, Arial, sans-serif; }
 @media (max-width: 760px) {
   .production-steps { grid-template-columns: minmax(0,1fr); }
 }
+
+.campaign-delivery .market-hero figure {
+  border: 0;
+  background: #191812;
+}
+.campaign-delivery .market-hero img { object-position: center; }
+.campaign-delivery #delivery-services { scroll-margin-block-start: 112px; }
+.delivery-service .market-service-lead { margin-block-end: 6px; }
+.market-example {
+  border-inline-start: 2px solid #e8c760;
+  margin-block-start: 16px;
+  padding-inline-start: 14px;
+}
+.market-example h3 { margin-block-start: 0; }
+.market-example a { display: inline-flex; min-block-size: 44px; align-items: center; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .delivery-service { transition: border-color .2s ease, background-color .2s ease; }
+  .delivery-service:hover { border-color: #e8c76080; background-color: #1d1b14; }
+}
+.delivery-service:focus-within { border-color: #e8c76080; }
