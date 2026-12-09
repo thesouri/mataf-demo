@@ -533,7 +533,7 @@ if (/^\/mataf-demo\/(?:en\/|ar\/|ru\/)?services\/[^/]+\/(?:index\.html)?$/.test(
 (() => {
  if(!document.querySelector('.head .nav'))return;
  if(!document.querySelector('link[href*="/journey.css"]')){
-  const css=document.createElement('link');css.rel='stylesheet';css.href='/mataf-demo/journey.css?v=final2';document.head.append(css);
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/mataf-demo/journey.css?v=shahnameh-1';document.head.append(css);
  }
- const script=document.createElement('script');script.src='/mataf-demo/journey.js?v=final2';document.head.append(script);
+ const script=document.createElement('script');script.src='/mataf-demo/journey.js?v=shahnameh-1';document.head.append(script);
 })();
