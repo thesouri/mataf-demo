@@ -27,3 +27,37 @@ html[dir="rtl"] .mataf-market { font-family: Vazir, Arial, sans-serif; }
 .market-tags { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,150px),1fr)); }
 .market-tags li { flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px 10px; }
 .market-tags span { color: #d3ccbc; font-size: .85rem; }
+
+.production-actions { margin-block-start: 18px; }
+.production-section { margin-block-start: clamp(24px, 5vw, 58px); }
+.production-section h2 { margin: 0 0 16px; }
+.production-section .market-service h3 { font-size: 1.2rem; }
+.production-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.production-steps li {
+  border-block-start: 1px solid #e8c76066;
+  padding-block-start: 12px;
+}
+.production-steps h3 { margin: 0 0 4px; color: #ecd075; }
+.production-enquiry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #e8c76065;
+  border-radius: 12px;
+  padding: clamp(18px, 4vw, 40px);
+  background: #211e13;
+}
+.production-enquiry div { flex: 1 1 360px; min-inline-size: 0; }
+.production-enquiry h3 { margin-block: 16px 4px; }
+@media (max-width: 760px) {
+  .production-steps { grid-template-columns: minmax(0,1fr); }
+}
