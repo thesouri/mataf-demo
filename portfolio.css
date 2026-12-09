@@ -395,3 +395,46 @@ html[dir="rtl"] .mataf-portfolio { font-family: Vazir, Arial, sans-serif; }
 @media (max-width: 760px) {
   .press-news-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.home-service-links { margin-block-start: 22px; }
+.home-service-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.home-service-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  border: 1px solid #e8c76045;
+  border-radius: 6px;
+  color: #f0d477;
+}
+.home-work { padding-block: clamp(32px, 6vw, 72px); border-block: 1px solid #ffffff24; background: #10100e; }
+.home-work-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-block-end: 16px; }
+.home-work-heading h2 { margin: 0; }
+.home-work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 3vw, 24px); }
+.home-work-grid a {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: clamp(16px, 2.5vw, 28px);
+  border: 1px solid #ffffff28;
+  border-radius: 10px;
+  background: #161613;
+  color: #f5f0e2;
+}
+.home-work-grid a:hover,.home-service-links a:hover { border-color: #e8c760; }
+.home-work-grid a :is(h3,p) { margin: 0; }
+.home-work-grid a p { color: #d3ccbc; }
+.home-work-grid a span { color: #e8c760; }
+.final-convert .home-meeting { margin-inline-start: 8px; }
+@media (max-width: 640px) {
+  .home-work-grid { grid-template-columns: minmax(0, 1fr); }
+  .final-convert .home-meeting { margin-block-start: 8px; }
+}
