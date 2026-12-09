@@ -422,7 +422,32 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 })();
 
 (() => {
-  const selector='main :is(.final-route,.showcase-card > a,.market-service,.home-work-grid > a,.service-directory-grid > a,.market-hero figure,.intro-art,.service-hero > img)';
+  const regions = 'main :is(.prism-scene,.final-route,.service-directory-grid > a,.service-row)';
+  if (!document.querySelector(regions)) return;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const halo = document.createElement('span');
+  halo.className = 'mataf-cursor';
+  halo.setAttribute('aria-hidden', 'true');
+  document.body.append(halo);
+
+  const hide = () => halo.removeAttribute('data-mode');
+  document.addEventListener('pointermove', event => {
+    if (!finePointer.matches || event.pointerType !== 'mouse') return hide();
+    const region = event.target.closest(regions);
+    if (!region) return hide();
+    const action = event.target.closest('a,button');
+    if (!action && !region.matches('.prism-scene')) return hide();
+    halo.style.setProperty('--cursor-x', event.clientX + 'px');
+    halo.style.setProperty('--cursor-y', event.clientY + 'px');
+    halo.dataset.mode = action ? 'action' : 'prism';
+  }, {passive: true});
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+  finePointer.addEventListener('change', hide);
+})();
+
+(() => {
+  const selector='main :is(.final-route,.showcase-card > a,.market-service,.home-work-grid > a,.service-directory-grid > a,.service-row,.market-hero figure,.intro-art,.service-hero > img)';
   const items=[...document.querySelectorAll(selector)];
   if(!items.length)return;
   if(!document.querySelector('link[href^="/mataf-demo/site-interactions.css"]')){

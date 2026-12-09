@@ -266,3 +266,63 @@ body main :is(.editorial-hero-art img,.market-hero figure img){
 .channel-group h2{display:flex;align-items:center;gap:.65em}
 .channel-mark{inline-size:1.25em;block-size:1.25em;flex:none;color:#ecd075}
 .demo-contact a.btn{text-decoration:none;inline-size:max-content;max-inline-size:100%}
+
+/* The same marks identify each direction on the home page and in the catalog. */
+.service-mark{display:block;inline-size:100%;block-size:100%}
+.final-route .service-emblem{
+ display:grid;place-items:center;
+ border:1px solid #deb96d50;border-radius:14px;
+ background:radial-gradient(ellipse at 65% 80%,#83622e52,transparent 71%),#1a1814;
+}
+.final-route .service-emblem .service-mark{inline-size:68%;block-size:68%}
+.service-directory-grid > a > div{
+ display:grid;
+ grid-template-columns:42px minmax(0,1fr) auto;
+ align-items:center;
+ column-gap:12px;
+}
+.service-directory-grid > a > div > .service-mark{
+ grid-column:1;grid-row:1 / span 2;
+ padding:7px;box-sizing:border-box;inline-size:42px;block-size:42px;
+ border:1px solid #d5ab6359;border-radius:9px;background:#232018;
+}
+.service-directory-grid > a > div > :is(h3,p){grid-column:2}
+.service-directory-grid > a > div > span{grid-row:1 / span 2;grid-column:3}
+.service-row .service-row-mark{
+ display:grid;place-items:center;align-self:start;
+ inline-size:32px;block-size:32px;box-sizing:border-box;padding:5px;
+ border:1px solid #d5ab6359;border-radius:7px;background:#232018;
+}
+@media(max-width:760px){
+ .service-row .service-row-mark{inline-size:25px;block-size:25px;padding:3px}
+}
+.mataf-cursor{display:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .prism-scene{
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M11 5l6 6-6 6-6-6z' fill='%23f8db9b' stroke='%23171009' stroke-width='1.5'/%3E%3C/svg%3E") 11 11,crosshair;
+ }
+ .mataf-cursor[data-mode]{
+  display:block;position:fixed;inset:0 auto auto 0;z-index:80;pointer-events:none;
+  inline-size:27px;block-size:27px;box-sizing:border-box;
+  border:1px solid #f3cb7eab;border-radius:50%;
+  box-shadow:0 0 13px #f4c36838;
+  transform:translate(var(--cursor-x,0px),var(--cursor-y,0px)) translate(-50%,-50%);
+ }
+ .mataf-cursor[data-mode="action"]{
+  inline-size:37px;block-size:37px;
+  border-color:#f3cb7e69;
+  box-shadow:none;
+ }
+ .final-route .service-emblem,.service-row .service-row-mark,.service-directory-grid .service-mark{
+  transition:background-color .2s ease,border-color .2s ease;
+ }
+ .final-route:is(:hover,:focus-within) .service-emblem,
+ .service-row:is(:hover,:focus-visible) .service-row-mark,
+ .service-directory-grid > a:is(:hover,:focus-visible) .service-mark{
+  border-color:#f3cb7e;background-color:#382b18;
+ }
+}
+@media(max-width:760px){
+ .final-route:has(.service-emblem){padding-inline:82px 0}
+ .final-route .service-emblem{left:auto;inset-inline-start:0}
+}
