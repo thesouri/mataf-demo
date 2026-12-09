@@ -338,28 +338,6 @@
       ],
       "Time saved, error rate and need for manual review"
     ],
-    "telegram": [
-      "growth",
-      "For reaching topic-specific communities or driving traffic to a page or bot.",
-      "Compare audience overlap, actual views and channel rates. Use distinct tracking links for each placement.",
-      [
-        "Channel shortlist and schedule",
-        "Creative versions and tracking links",
-        "Placement and action report"
-      ],
-      "Qualified views, bot entries, joins and conversion"
-    ],
-    "instagram-publishers": [
-      "growth",
-      "For publishing Reels or Stories through relevant Instagram publishers.",
-      "Evaluate audience fit, engagement and previous partnerships, then agree on tracking, timing and reporting.",
-      [
-        "Publisher shortlist",
-        "Brief and publication calendar",
-        "Results by publisher"
-      ],
-      "Qualified reach, click-through and tracked actions"
-    ],
     "linkedin-ads": [
       "growth",
       "For B2B prospecting and reaching defined decision-making roles.",
@@ -370,72 +348,6 @@
         "Lead quality report"
       ],
       "Cost per qualified lead and movement into sales conversations"
-    ],
-    "rubika": [
-      "growth",
-      "For reaching relevant pages and channels on Rubika.",
-      "Review available inventory and audience behaviour, then compare video and image placements against one goal.",
-      [
-        "Placement shortlist and schedule",
-        "Video and image variants",
-        "Placement performance report"
-      ],
-      "Qualified views, clicks and actions at the destination"
-    ],
-    "eitaa": [
-      "growth",
-      "For announcements, product introductions or membership via topic-specific Eitaa channels.",
-      "Compare audience fit, views and placement cost. Adapt copy and timing for each audience group.",
-      [
-        "Channel shortlist and schedule",
-        "Message and tracking links",
-        "Reach and membership report"
-      ],
-      "Qualified reach, action cost and join quality"
-    ],
-    "bale": [
-      "growth",
-      "For introducing an offer, starting a conversation or sending Bale users to a campaign page.",
-      "Design the placement and follow-up route around available inventory and the team's response capacity.",
-      [
-        "Channel shortlist and conversation flow",
-        "Message and tracked link",
-        "Engagement and results report"
-      ],
-      "Conversations, qualified clicks or membership"
-    ],
-    "soroush": [
-      "growth",
-      "For testing an audience segment on active Soroush Plus channels.",
-      "Pilot a small selection of channels to assess actual views, relevance and the quality of clicks before scaling.",
-      [
-        "Pilot shortlist",
-        "Message and schedule",
-        "Performance and scale decision"
-      ],
-      "Qualified reach, visits and cost per action"
-    ],
-    "yektanet-ads": [
-      "growth",
-      "For native, display and retargeting on Iranian online media.",
-      "Separate audiences and publishers by funnel stage, then compare asset, placement and destination performance.",
-      [
-        "Publisher and targeting plan",
-        "Creative and tracking plan",
-        "Publisher and conversion report"
-      ],
-      "Conversion rate, acquisition cost and publisher quality"
-    ],
-    "tapsell-ads": [
-      "growth",
-      "For video reach or app user acquisition through Tapsell.",
-      "Compare formats and placements, then assess available post-install events against the acquisition goal.",
-      [
-        "Media test plan",
-        "Video or banner variants",
-        "Install and activation report"
-      ],
-      "Cost per active user, activation and traffic quality"
     ],
     "web-display": [
       "growth",
@@ -481,39 +393,6 @@
       ],
       "Relevant search coverage, conversion rate and acquisition cost"
     ],
-    "neshan": [
-      "growth",
-      "For promoting a branch, destination or event to nearby travellers.",
-      "Prioritise locations and catchment areas based on destination and actual placement availability.",
-      [
-        "Location map and shortlist",
-        "Local offer or message",
-        "Listing or routing report where available"
-      ],
-      "Listing attention, routes or measurable local action"
-    ],
-    "balad": [
-      "growth",
-      "For increasing local attention to a destination or branch network.",
-      "Review branch distribution, available placements and local travel paths before defining an initial test.",
-      [
-        "Target locations and pilot plan",
-        "Location-based message",
-        "Destination performance report"
-      ],
-      "Listing views, routing or trackable visits"
-    ],
-    "shareit": [
-      "growth",
-      "For an awareness or install pilot where suitable inventory exists.",
-      "Check country, device, advertising availability and traffic quality before a capped acquisition test.",
-      [
-        "Market and inventory check",
-        "Pilot brief and spend limit",
-        "Traffic or install quality report"
-      ],
-      "Market fit, acquisition cost and post-install quality"
-    ],
     "landing-design": [
       "digital",
       "For campaigns whose ad, offer and form should drive one clear action.",
@@ -535,6 +414,72 @@
         "Captions and channel exports"
       ],
       "Message comprehension, watch time and delivery readiness"
+    ],
+    "global-meta": [
+      "media",
+      "",
+      "",
+      [
+        "Campaign and creative plan",
+        "Conversion event map",
+        "Lead or sales report"
+      ],
+      "Qualified lead or acquisition cost"
+    ],
+    "global-reddit": [
+      "media",
+      "",
+      "",
+      [
+        "Community and audience shortlist",
+        "Creative versions",
+        "Traffic and action report"
+      ],
+      "Qualified visits and conversion cost"
+    ],
+    "microsoft-ads": [
+      "media",
+      "",
+      "",
+      [
+        "Keyword and market plan",
+        "Conversion tracking",
+        "Search-term and cost report"
+      ],
+      "Cost per qualified action and incremental reach"
+    ],
+    "youtube-ads": [
+      "media",
+      "",
+      "",
+      [
+        "Audience and format plan",
+        "Video cuts and tracking",
+        "Reach and action report"
+      ],
+      "Qualified views, reach or conversion cost by objective"
+    ],
+    "global-tiktok": [
+      "media",
+      "",
+      "",
+      [
+        "Market and creative plan",
+        "Vertical video variants",
+        "Performance report"
+      ],
+      "Cost per qualified visit or conversion"
+    ],
+    "amazon-ads": [
+      "media",
+      "",
+      "",
+      [
+        "SKU shortlist",
+        "Campaign and bid plan",
+        "Sales and spend report"
+      ],
+      "Attributed sales and profitability after media"
     ]
   }
 }
