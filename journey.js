@@ -57,7 +57,43 @@
  const about=main.querySelector('#about-purpose');if(about){const p=regional.about;const section=element('section','section');section.id='about-marcom';const wrap=element('div','wrap');const head=element('div','mataf-section-head');const intro=element('div');intro.append(element('h2','',p[0]),element('p','',p[1]));head.append(intro);const grid=element('div','mataf-topic-grid mataf-philosophy');p.slice(2,5).forEach(([title,body],i)=>{const card=element('article','mataf-topic-copy');card.append(mark(['create','influence','growth'][i]),element('h3','',title),element('p','',body));grid.append(card)});const insight=element('div','mataf-insight');const img=element('img');img.src=root+'a/growth-noir.webp';img.alt='';img.loading='lazy';const text=element('div');text.append(element('h3','',p[5]),element('p','',p[6]));insight.append(img,text);wrap.append(head,grid,insight);section.append(wrap);about.before(section)}
  }
  const path=location.pathname.replace(/index\.html$/,'');
+
+ const hubCards=main?[...main.querySelectorAll('article.market-service[id]')]:[];
+ if(hubCards.length){
+   const isServiceHub=/\/services\/(media-channels|media-and-markets|campaign-delivery)\/$/.test(path);
+   if(isServiceHub){
+     const labels={
+       fa:['جزئیات بیشتر','بازگشت به همهٔ خدمات این صفحه','خدمات مرتبط'],
+       en:['Explore this service','Back to all services on this page','Related services'],
+       ar:['تفاصيل الخدمة','العودة إلى كل خدمات الصفحة','خدمات مرتبطة'],
+       ru:['Подробнее об услуге','Все услуги этой страницы','Связанные услуги']
+     }[lang];
+     const selected=new URLSearchParams(location.search).get('channel');
+     const card=hubCards.find(c=>c.id===selected);
+     function channelUrl(id){const uri=new URL(location.href);uri.search='';uri.hash='';uri.searchParams.set('channel',id);return uri.pathname+uri.search;}
+     if(card){
+       const heading=card.querySelector('h2,h3');
+       const hero=main.querySelector('.market-hero h1');if(hero&&heading){hero.textContent=heading.textContent;document.title=heading.textContent+' | Mataf';}
+       const lead=main.querySelector('.market-hero .market-lead');const description=card.querySelector('p');if(lead&&description)lead.textContent=description.textContent;
+       const heroAction=main.querySelector('.market-hero .actions a[href*="/contact/"]');const cardAction=card.querySelector('a[href*="/contact/?service="]');if(heroAction&&cardAction)heroAction.href=cardAction.href;
+       const back=element('a','text-link',labels[1]+' ↗');back.href=path;main.querySelector('.market-hero .actions')?.append(back);
+       for(const other of hubCards){if(other!==card)other.hidden=true;}
+       for(const section of main.querySelectorAll('.channel-group')){if(!section.contains(card))section.hidden=true;}
+       for(const jump of main.querySelectorAll('.market-nav'))jump.hidden=true;
+       const parent=card.parentElement;parent.classList.add('mataf-focused-card');
+       const related=element('section','wrap mataf-related-services');related.append(element('h2','',labels[2]));
+       const siblings=element('div','mataf-related-links');for(const other of hubCards.filter(x=>x!==card).slice(0,4)){
+        const a=element('a','chip',other.querySelector('h2,h3')?.textContent+' ↗');a.href=channelUrl(other.id);siblings.append(a);
+       }
+       related.append(siblings);main.append(related);
+       const detail=card.querySelector('details.service-detail-expand');if(detail)detail.open=true;
+       else {const observer=new MutationObserver(()=>{const found=card.querySelector('details.service-detail-expand');if(found){found.open=true;observer.disconnect()}});observer.observe(card,{childList:true,subtree:true});}
+     }else for(const article of hubCards){
+       const a=element('a','text-link mataf-card-detail',labels[0]+' ↗');a.href=channelUrl(article.id);article.append(a);
+     }
+   }
+ }
  if(main&&/^\/mataf-demo\/(?:en\/|ar\/|ru\/)?services\/[^/]+\/$/.test(path)){
- const box=element('section','wrap mataf-service-next');const text=element('div');text.append(element('h2','',copy[13]),element('p','',copy[14]));const action=element('a','btn yellow',copy[11]);const relevant=main.querySelector('.service-hero a[href*="/contact/?service="]');action.href=relevant?relevant.href:local+'contact/?mode=meeting';box.append(text,action);main.append(box);
+ const box=element('section','wrap mataf-service-next');const text=element('div');text.append(element('h2','',copy[13]),element('p','',copy[14]));const action=element('a','btn yellow',copy[11]);const selection=new URLSearchParams(location.search).get('channel');const selectedCard=selection&&hubCards.find(c=>c.id===selection);const relevant=selectedCard?selectedCard.querySelector('a[href*="/contact/?service="]'):main.querySelector('.service-hero a[href*="/contact/?service="]');action.href=relevant?relevant.href:local+'contact/?mode=meeting';box.append(text,action);main.append(box);
  }
 })();
