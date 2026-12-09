@@ -79,7 +79,7 @@
   const lang = ['fa', 'en', 'ar', 'ru'].includes(document.documentElement.lang) ? document.documentElement.lang : 'fa';
   const pageSlug = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).at(-1);
   const articles = [...main.querySelectorAll('article.market-service[id]')];
-  fetch(root + 'i18n/service-details-' + lang + '.json?v=interiors1')
+  fetch(root + 'i18n/service-details-' + lang + '.json?v=regional-media2')
     .then(response => {
       if (!response.ok) throw new Error('Service details unavailable');
       return response.json();
