@@ -525,6 +525,15 @@ if (/^\/mataf-demo\/(?:en\/|ar\/|ru\/)?services\/[^/]+\/(?:index\.html)?$/.test(
   detailsStyle.href = '/mataf-demo/service-details.css?v=interiors1';
   document.head.append(detailsStyle);
   const detailsScript = document.createElement('script');
-  detailsScript.src = '/mataf-demo/service-details.js?v=regional-media2';
+  detailsScript.src = '/mataf-demo/service-details.js?v=final-journey';
   document.head.append(detailsScript);
 }
+
+// Contextual navigation is shared by the public site in four languages.
+(() => {
+ if(!document.querySelector('.head .nav'))return;
+ if(!document.querySelector('link[href*="/journey.css"]')){
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/mataf-demo/journey.css?v=final1';document.head.append(css);
+ }
+ const script=document.createElement('script');script.src='/mataf-demo/journey.js?v=final1';document.head.append(script);
+})();
