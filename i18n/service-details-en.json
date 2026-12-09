@@ -1,0 +1,540 @@
+{
+  "labels": [
+    "How we work",
+    "When this service fits",
+    "How we approach it",
+    "What you get",
+    "How we measure results",
+    "Tell us your challenge"
+  ],
+  "services": {
+    "research": [
+      "research",
+      "Use this service to assess a new market, test a product proposition or understand customer drop-off.",
+      "Frame the business decision, compare existing data and competitors, then validate findings through interviews, surveys or concept testing as needed.",
+      [
+        "Research and sampling plan",
+        "Audience and journey map",
+        "Recommendations and open questions"
+      ],
+      "Coverage and quality of evidence against the decision"
+    ],
+    "integrated-marketing": [
+      "create",
+      "For a business whose sales, brand and digital teams need to work toward one commercial goal.",
+      "Find the customer journey bottleneck and agree channel roles, budget, sequencing and decision ownership.",
+      [
+        "Audience priorities",
+        "Channel and budget plan",
+        "Owners and measurement dashboard"
+      ],
+      "Conversion, qualified leads, acquisition cost and attributable sales"
+    ],
+    "brand-strategy": [
+      "research",
+      "For a new market, repositioning or an unclear reason to choose your brand.",
+      "Test what the business can credibly claim and define positioning, promise and messages for priority audiences.",
+      [
+        "Positioning and brand promise",
+        "Messaging and tone guide",
+        "Application plan for sales and product"
+      ],
+      "Clarity, differentiation and consistency across teams"
+    ],
+    "brand-design": [
+      "create",
+      "For a consistent visual identity across product, web, packaging and communications.",
+      "Test visual directions on actual touchpoints, then document the chosen system and deliver production-ready files.",
+      [
+        "Logo, typography, colour and imagery system",
+        "Usage guide and applications",
+        "Master files and templates"
+      ],
+      "Legibility, recognition and ease of use by internal teams"
+    ],
+    "campaign": [
+      "influence",
+      "For launches or a specific behaviour change across several channels.",
+      "Set the audience and objective, develop one campaign idea, then plan channel adaptations and measurement before launch.",
+      [
+        "Campaign brief and creative concept",
+        "Channel plan and schedule",
+        "Assets and performance report"
+      ],
+      "Relevant reach, engagement, qualified leads or attributable sales"
+    ],
+    "content": [
+      "production",
+      "For teams that need regular content with a clear role in the buying journey.",
+      "Turn customer questions into content themes and set the format, approval process and publication calendar.",
+      [
+        "Editorial strategy and calendar",
+        "Channel-ready text, imagery or video",
+        "Tone and publication guide"
+      ],
+      "Qualified attention and action after consumption"
+    ],
+    "ai-content": [
+      "production",
+      "For quick testing of different creative directions or producing multiple versions of one message.",
+      "Use a brand brief to develop variants, then review factual claims, likeness, usage rights and brand fit before delivery.",
+      [
+        "Curated concepts",
+        "Reviewed channel assets",
+        "Human review and handover notes"
+      ],
+      "Turnaround, revision load and quality of approved variants"
+    ],
+    "post-production": [
+      "production",
+      "For transforming footage into files ready for social, web or display.",
+      "Agree the narrative and rough cut before colour, sound, graphics, captions and technical finishing.",
+      [
+        "Master edit and cutdowns",
+        "Colour and sound finishing",
+        "Captions and channel exports"
+      ],
+      "Editorial approval, technical compliance and delivery readiness"
+    ],
+    "events": [
+      "events",
+      "For launches or trade events that should lead to meaningful interactions and follow-up.",
+      "Map the guest journey from invitation to follow-up and assign venue, staff and tracking responsibilities.",
+      [
+        "Guest journey and run of show",
+        "Staff and operations plan",
+        "Engagement and follow-up report"
+      ],
+      "Attendance, participation and qualified opportunities"
+    ],
+    "web": [
+      "digital",
+      "For a site that helps visitors complete a specific action.",
+      "Design the information architecture and key flows, test the mobile experience, then verify forms, speed and analytics events.",
+      [
+        "Page map and interface design",
+        "Responsive website within scope",
+        "Handover and measurement plan"
+      ],
+      "Task completion, page speed and form or purchase quality"
+    ],
+    "app": [
+      "digital",
+      "For recurring services that need mobile-native flows, account history or notifications.",
+      "Map critical flows and error states, prototype them and test the agreed scope on target devices.",
+      [
+        "Flow and interface specification",
+        "Testable app build",
+        "Release and handover checklist"
+      ],
+      "Task completion, activation, return usage and stability"
+    ],
+    "games": [
+      "digital",
+      "For learning, engagement or loyalty that requires active participation.",
+      "Translate the target behaviour into a playable loop, prototype it and validate rules and motivation before development.",
+      [
+        "Mechanics and rewards plan",
+        "Playable prototype",
+        "Release build and event tracking plan"
+      ],
+      "Starts, completions, repeat play and target behaviour"
+    ],
+    "digital-marketing": [
+      "growth",
+      "For deciding which digital activities to scale across the acquisition and retention funnel.",
+      "Review website, campaigns and sales data and select experiments by funnel bottleneck.",
+      [
+        "Funnel and channel plan",
+        "Prioritised experiments",
+        "Performance dashboard and recommendations"
+      ],
+      "Acquisition cost, customer quality and return on spend"
+    ],
+    "seo": [
+      "growth",
+      "For reaching potential customers through relevant unpaid search.",
+      "Audit crawlability, indexation, search intent, competitors and content coverage, then prioritise fixes by impact.",
+      [
+        "Technical audit and priorities",
+        "Keyword-to-page and content plan",
+        "Search and conversion dashboard"
+      ],
+      "Qualified visits, target page coverage and organic conversion"
+    ],
+    "data": [
+      "growth",
+      "For reconciling inconsistent reports and making decisions on actionable metrics.",
+      "Align events, source identifiers and conversion definitions, then verify data quality before interpreting results.",
+      [
+        "Tracking plan and event dictionary",
+        "Dashboard and quality checks",
+        "Experiment backlog"
+      ],
+      "Coverage of important events, reporting consistency and experiment impact"
+    ],
+    "market-development": [
+      "markets",
+      "For choosing a customer segment, sales partner or route into a new market.",
+      "Assess market fit through research, buyer interviews and sales tests before defining pricing, distribution and outreach.",
+      [
+        "Market and segment shortlist",
+        "Entry plan and partner list",
+        "Sales test brief"
+      ],
+      "Qualified conversations, negotiation progress and test orders"
+    ],
+    "media-buying": [
+      "media",
+      "For allocating a defined budget between competing channels.",
+      "Compare placement availability, audience quality and rates, then measure publishers and creatives separately.",
+      [
+        "Media plan and budget",
+        "Creative assets and tracking plan",
+        "Publisher and outcome report"
+      ],
+      "Reach and frequency, qualified traffic and cost per meaningful action"
+    ],
+    "meta-ads": [
+      "media",
+      "For selling, collecting leads or starting conversations through Meta in eligible markets.",
+      "Check account access, follow-up capacity and event tracking before testing audiences, creative and destinations separately.",
+      [
+        "Campaign structure and creative variants",
+        "Tracking where available",
+        "Conversion report and scale plan"
+      ],
+      "Cost per lead or sale, response rate and lead quality"
+    ],
+    "ai-advertising": [
+      "media",
+      "For testing advertising inventory in AI-powered environments where eligible.",
+      "Check market and account access, select a context-fit offer and limit initial spend to a measured pilot.",
+      [
+        "Eligibility assessment",
+        "Pilot creative and tracking plan",
+        "Scale or stop decision"
+      ],
+      "Qualified traffic, conversion and acquisition cost versus other media"
+    ],
+    "outdoor-advertising": [
+      "media",
+      "For visibility along commute routes, near shops or across transport and retail sites.",
+      "Assess travel paths, viewing time and site conditions before adapting creative for the chosen formats.",
+      [
+        "Placement map and shortlist",
+        "Format-ready designs",
+        "Execution evidence and measurement plan"
+      ],
+      "Route coverage and locally measurable response"
+    ],
+    "international-exhibitions": [
+      "markets",
+      "For generating follow-up opportunities from a trade show abroad.",
+      "Assess event fit, schedule meetings before the show and plan the booth, digital campaign and follow-up process together.",
+      [
+        "Presence plan and meeting agenda",
+        "Sales materials and booth campaign",
+        "Lead and follow-up report"
+      ],
+      "Qualified meetings, follow-up speed and commercial progress"
+    ],
+    "coastal-campaigns": [
+      "markets",
+      "For hospitality, maritime services or consumer brands targeting coastal journeys.",
+      "Map touchpoints at the shore and nearby businesses while factoring in season, site access and operational capacity.",
+      [
+        "Coastal touchpoint map",
+        "Creative and activation plan",
+        "Execution checklist and report"
+      ],
+      "Participation, leads or bookings by touchpoint"
+    ],
+    "international-sales": [
+      "markets",
+      "For testing sales potential in the UAE, China, Qatar, Greece or Italy based on product fit.",
+      "Assess routes to market, localise sales materials and qualify buyers or distribution partners within the agreed scope.",
+      [
+        "Priority markets and channels",
+        "Localised sales pack and prospect list",
+        "Follow-up and barrier report"
+      ],
+      "Qualified conversations, progress and verified orders"
+    ],
+    "social-management": [
+      "influence",
+      "For regular publishing, consistent response and usable reporting across social accounts.",
+      "Agree each channel's purpose, approvals, response rules and publication rhythm, then adjust based on performance.",
+      [
+        "Content calendar and assets",
+        "Response and escalation guide",
+        "Performance and optimisation report"
+      ],
+      "Engagement quality, response time and qualified visits"
+    ],
+    "production-crew": [
+      "production",
+      "For booking a photographer, camera crew, drone operator or additional production support.",
+      "Recommend crew and equipment against the shot list, location and delivery date. Aerial work depends on site conditions and permissions.",
+      [
+        "Crew and equipment plan",
+        "Call sheet and shot list",
+        "Footage or post-production within scope"
+      ],
+      "Shot coverage, technical quality and timely delivery"
+    ],
+    "public-relations": [
+      "influence",
+      "For a launch, announcement, sensitive issue or credible media conversation.",
+      "Establish the news value and evidence before preparing messages, spokesperson support and a media plan.",
+      [
+        "Media map and messaging",
+        "Press pack and Q&A",
+        "Coverage and feedback review"
+      ],
+      "Relevance of coverage, message pickup and response trend"
+    ],
+    "brand-activation": [
+      "events",
+      "For giving people a chance to experience a product or take a specific action on-site.",
+      "Plan the interaction, space, materials and crew around the desired behaviour and follow-up process.",
+      [
+        "Experience and site plan",
+        "Staffing and execution brief",
+        "Participation and follow-up report"
+      ],
+      "Interaction quality, trials and qualified contacts"
+    ],
+    "campaign-creative": [
+      "influence",
+      "For connecting campaign messages under one idea across different media.",
+      "Turn an audience insight into message options, select a concept and adapt the key visual and copy by format.",
+      [
+        "Central concept and rationale",
+        "Key visual and copy guide",
+        "Media-ready assets"
+      ],
+      "Message comprehension, differentiation and test performance"
+    ],
+    "campaign-operations": [
+      "events",
+      "For campaigns involving multiple vendors, channels or approval teams.",
+      "Maintain one schedule, map responsibilities and dependencies, and track approvals, changes and release checks.",
+      [
+        "Timeline and responsibility map",
+        "Approval and change workflow",
+        "Delivery and progress report"
+      ],
+      "On-time delivery, budget deviations and release errors"
+    ],
+    "ai-marketing-automation": [
+      "digital",
+      "For repetitive content, reporting or lead triage with a measurable baseline.",
+      "Select one workflow, define permissible inputs and approvals and test a limited prototype with human oversight.",
+      [
+        "Workflow and review points",
+        "Testable prototype and permissions",
+        "Quality and handover guide"
+      ],
+      "Time saved, error rate and need for manual review"
+    ],
+    "telegram": [
+      "growth",
+      "For reaching topic-specific communities or driving traffic to a page or bot.",
+      "Compare audience overlap, actual views and channel rates. Use distinct tracking links for each placement.",
+      [
+        "Channel shortlist and schedule",
+        "Creative versions and tracking links",
+        "Placement and action report"
+      ],
+      "Qualified views, bot entries, joins and conversion"
+    ],
+    "instagram-publishers": [
+      "growth",
+      "For publishing Reels or Stories through relevant Instagram publishers.",
+      "Evaluate audience fit, engagement and previous partnerships, then agree on tracking, timing and reporting.",
+      [
+        "Publisher shortlist",
+        "Brief and publication calendar",
+        "Results by publisher"
+      ],
+      "Qualified reach, click-through and tracked actions"
+    ],
+    "linkedin-ads": [
+      "growth",
+      "For B2B prospecting and reaching defined decision-making roles.",
+      "Specify the industries, company profile and roles, and connect the lead form or destination to sales qualification.",
+      [
+        "Targeting plan and brief",
+        "Creative and lead destination",
+        "Lead quality report"
+      ],
+      "Cost per qualified lead and movement into sales conversations"
+    ],
+    "rubika": [
+      "growth",
+      "For reaching relevant pages and channels on Rubika.",
+      "Review available inventory and audience behaviour, then compare video and image placements against one goal.",
+      [
+        "Placement shortlist and schedule",
+        "Video and image variants",
+        "Placement performance report"
+      ],
+      "Qualified views, clicks and actions at the destination"
+    ],
+    "eitaa": [
+      "growth",
+      "For announcements, product introductions or membership via topic-specific Eitaa channels.",
+      "Compare audience fit, views and placement cost. Adapt copy and timing for each audience group.",
+      [
+        "Channel shortlist and schedule",
+        "Message and tracking links",
+        "Reach and membership report"
+      ],
+      "Qualified reach, action cost and join quality"
+    ],
+    "bale": [
+      "growth",
+      "For introducing an offer, starting a conversation or sending Bale users to a campaign page.",
+      "Design the placement and follow-up route around available inventory and the team's response capacity.",
+      [
+        "Channel shortlist and conversation flow",
+        "Message and tracked link",
+        "Engagement and results report"
+      ],
+      "Conversations, qualified clicks or membership"
+    ],
+    "soroush": [
+      "growth",
+      "For testing an audience segment on active Soroush Plus channels.",
+      "Pilot a small selection of channels to assess actual views, relevance and the quality of clicks before scaling.",
+      [
+        "Pilot shortlist",
+        "Message and schedule",
+        "Performance and scale decision"
+      ],
+      "Qualified reach, visits and cost per action"
+    ],
+    "yektanet-ads": [
+      "growth",
+      "For native, display and retargeting on Iranian online media.",
+      "Separate audiences and publishers by funnel stage, then compare asset, placement and destination performance.",
+      [
+        "Publisher and targeting plan",
+        "Creative and tracking plan",
+        "Publisher and conversion report"
+      ],
+      "Conversion rate, acquisition cost and publisher quality"
+    ],
+    "tapsell-ads": [
+      "growth",
+      "For video reach or app user acquisition through Tapsell.",
+      "Compare formats and placements, then assess available post-install events against the acquisition goal.",
+      [
+        "Media test plan",
+        "Video or banner variants",
+        "Install and activation report"
+      ],
+      "Cost per active user, activation and traffic quality"
+    ],
+    "web-display": [
+      "growth",
+      "For awareness or qualified visits from online publishers.",
+      "Compare placements, formats and publisher quality, with frequency and destination checks before and after release.",
+      [
+        "Display, native or video plan",
+        "Creative variants",
+        "Publisher and conversion report"
+      ],
+      "Reach, valid clicks, qualified visits and conversion"
+    ],
+    "app-user-acquisition": [
+      "digital",
+      "For gaining active app users or generating first purchases.",
+      "Compare networks and formats while measuring the journey from installation to first meaningful use.",
+      [
+        "Network and creative plan",
+        "Install and activation event map",
+        "Quality and budget report"
+      ],
+      "Active user cost, first purchase and return usage"
+    ],
+    "creator-campaigns": [
+      "influence",
+      "For reaching a community through a creator it trusts.",
+      "Assess audience fit, engagement and brand risk, then agree on briefing, publishing and usage rights.",
+      [
+        "Creator shortlist",
+        "Campaign brief and calendar",
+        "Link, code or publisher report"
+      ],
+      "Qualified attention and tracked interaction"
+    ],
+    "google-ads": [
+      "growth",
+      "For capturing existing search demand in eligible markets and accounts.",
+      "Organise keywords by intent, review irrelevant terms and align ads with landing pages before budget optimisation.",
+      [
+        "Keyword and message structure",
+        "Landing and event plan",
+        "Search and cost report"
+      ],
+      "Relevant search coverage, conversion rate and acquisition cost"
+    ],
+    "neshan": [
+      "growth",
+      "For promoting a branch, destination or event to nearby travellers.",
+      "Prioritise locations and catchment areas based on destination and actual placement availability.",
+      [
+        "Location map and shortlist",
+        "Local offer or message",
+        "Listing or routing report where available"
+      ],
+      "Listing attention, routes or measurable local action"
+    ],
+    "balad": [
+      "growth",
+      "For increasing local attention to a destination or branch network.",
+      "Review branch distribution, available placements and local travel paths before defining an initial test.",
+      [
+        "Target locations and pilot plan",
+        "Location-based message",
+        "Destination performance report"
+      ],
+      "Listing views, routing or trackable visits"
+    ],
+    "shareit": [
+      "growth",
+      "For an awareness or install pilot where suitable inventory exists.",
+      "Check country, device, advertising availability and traffic quality before a capped acquisition test.",
+      [
+        "Market and inventory check",
+        "Pilot brief and spend limit",
+        "Traffic or install quality report"
+      ],
+      "Market fit, acquisition cost and post-install quality"
+    ],
+    "landing-design": [
+      "digital",
+      "For campaigns whose ad, offer and form should drive one clear action.",
+      "Map the path from ad to lead or order, then prepare mobile design, message and conversion events.",
+      [
+        "Page design and copy",
+        "Responsive implementation and tracking",
+        "Testing plan"
+      ],
+      "Form completion, lead quality, abandonment and conversion cost"
+    ],
+    "motion-design": [
+      "production",
+      "For explaining products or presenting a message on digital and outdoor screens.",
+      "Develop a script and storyboard around viewer attention and display conditions, then animate and master the agreed formats.",
+      [
+        "Script and storyboard",
+        "Master motion asset and cutdowns",
+        "Captions and channel exports"
+      ],
+      "Message comprehension, watch time and delivery readiness"
+    ]
+  }
+}

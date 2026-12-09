@@ -517,3 +517,14 @@ document.querySelectorAll('a[href*="/contact/"]').forEach(link => {
     if (Object.hasOwn(matafActionCopy, label)) node.textContent = node.textContent.replace(label, matafActionCopy[label]);
   }
 });
+
+// Keep existing service landings and artwork; load the localized details only on these routes.
+if (/^\/mataf-demo\/(?:en\/|ar\/|ru\/)?services\/[^/]+\/(?:index\.html)?$/.test(location.pathname)) {
+  const detailsStyle = document.createElement('link');
+  detailsStyle.rel = 'stylesheet';
+  detailsStyle.href = '/mataf-demo/service-details.css?v=interiors1';
+  document.head.append(detailsStyle);
+  const detailsScript = document.createElement('script');
+  detailsScript.src = '/mataf-demo/service-details.js?v=interiors1';
+  document.head.append(detailsScript);
+}
