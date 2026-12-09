@@ -490,24 +490,24 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 const matafActionCopy = {
   fa: {
     'از پروژه‌ات بگو': 'گفت‌وگو با مطاف',
-    'درخواست بررسی پروژه': 'مشاورهٔ پروژه',
-    'درخواست بررسی این خدمت': 'دریافت مشاوره تخصصی',
-    'بررسی این خدمت': 'مشاوره',
+    'درخواست بررسی پروژه': 'مشاوره تخصصی رایگان',
+    'درخواست بررسی این خدمت': 'مشاوره تخصصی رایگان',
+    'بررسی این خدمت': 'مشاوره تخصصی رایگان',
     'دیدن خدمات این صفحه': 'خدمات کمپین',
   },
   en: {
-    'Let’s discuss your brief': 'Consultation',
-    'Tell us what you need': 'Consultation',
+    'Let’s discuss your brief': 'Free expert consultation',
+    'Tell us what you need': 'Free expert consultation',
     'Tell us about your project': 'Talk to Mataf',
-    'Discuss this service': 'Consultation',
+    'Discuss this service': 'Free expert consultation',
   },
   ar: {
     'حدّثنا عن مشروعك': 'تحدّث مع مطاف',
-    'ناقش هذه الخدمة': 'استشارة',
+    'ناقش هذه الخدمة': 'استشارة تخصصية مجانية',
   },
   ru: {
     'Расскажите о проекте': 'Связаться с Mataf',
-    'Обсудить услугу': 'Консультация',
+    'Обсудить услугу': 'Бесплатная консультация специалиста',
   },
 }[document.documentElement.lang] || {};
 document.querySelectorAll('a[href*="/contact/"]').forEach(link => {
@@ -535,5 +535,5 @@ if (/^\/mataf-demo\/(?:en\/|ar\/|ru\/)?services\/[^/]+\/(?:index\.html)?$/.test(
  if(!document.querySelector('link[href*="/journey.css"]')){
   const css=document.createElement('link');css.rel='stylesheet';css.href='/mataf-demo/journey.css?v=shahnameh-2';document.head.append(css);
  }
- const script=document.createElement('script');script.src='/mataf-demo/journey.js?v=shahnameh-1';document.head.append(script);
+ const script=document.createElement('script');script.src='/mataf-demo/journey.js?v=free-consultation';document.head.append(script);
 })();
