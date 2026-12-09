@@ -81,3 +81,6 @@ html[dir="rtl"] .mataf-market { font-family: Vazir, Arial, sans-serif; }
   .delivery-service:hover { border-color: #e8c76080; background-color: #1d1b14; }
 }
 .delivery-service:focus-within { border-color: #e8c76080; }
+
+.channel-group { scroll-margin-block-start: 112px; }
+.channel-group .market-service h3 { margin-block-start: 0; font-size: clamp(1.1rem, 2vw, 1.4rem); }
