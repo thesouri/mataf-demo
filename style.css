@@ -106,62 +106,30 @@ html{background:#090909}body{background:#090909;color:var(--ink)}
  .final-process figure{width:min(100%,340px);align-self:center;margin-top:20px}
 }
 
-/* A short light pulse leaves the prism along the horizontal beam. */
+/* One optical pulse follows the path already visible in the photograph. */
 .compass-stage{position:relative;min-width:0;display:grid;place-items:center}
 .hero-prism-frame{
  position:relative;width:100%;aspect-ratio:16/9;isolation:isolate;overflow:hidden;
- mask-image:linear-gradient(to bottom,#000 88%,transparent),linear-gradient(to right,transparent,#000 11%);
+ mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 82%,transparent),
+            linear-gradient(to right,transparent,#000 10%,#000 92%,transparent);
  mask-composite:intersect;
 }
 [dir="rtl"] .hero-prism-frame{transform:scaleX(-1)}
-.compass-poster{display:block;width:100%;height:100%;object-fit:contain}
+.compass-poster{display:block;width:100%;height:100%;object-fit:cover}
 .hero-prism-light{position:absolute;inset:0;pointer-events:none}
-.hero-prism-ray{
- position:absolute;left:36.24%;top:46.43%;width:18%;height:1px;
- transform-origin:left center;transform:rotate(var(--angle));
-}
-.hero-prism-ray::before{
- content:"";display:block;width:100%;height:100%;
- background:linear-gradient(to right,#ffe6af,#ffc464 37%,#ee9d3590 71%,transparent);
- filter:drop-shadow(0 0 3px #ffae46aa);
-}
-.hero-prism-ray:nth-of-type(1){--angle:-20deg;--delay:.08s}
-.hero-prism-ray:nth-of-type(2){--angle:-4deg;--delay:.22s}
-.hero-prism-ray:nth-of-type(3){--angle:15deg;--delay:.36s}
-.hero-prism-light i{
- position:absolute;left:var(--x);top:var(--y);width:1.55%;aspect-ratio:1;border-radius:50%;
- background:radial-gradient(circle,#fff6d5 12%,#ffc760 40%,transparent 73%);
- transform:translate(-50%,-50%);opacity:0;
-}
-.hero-prism-light i:nth-child(1){--x:34.57%;--y:42.72%;--delay:.25s}
-.hero-prism-light i:nth-child(2){--x:38.76%;--y:45.37%;--delay:.48s}
-.hero-prism-light i:nth-child(3){--x:35.29%;--y:50.69%;--delay:.71s}
-.hero-prism-light i:nth-child(4){--x:36.24%;--y:46.43%;--delay:.98s}
-.hero-prism-light::before,.hero-prism-light::after{
- content:"";position:absolute;left:2%;top:46.43%;width:34.24%;height:2px;
- border-radius:2px;transform-origin:right;transform:translateY(-50%);
-}
-.hero-prism-light::before{
- height:2px;
- background:linear-gradient(to right,transparent 2%,#f3a332ae 27%,#ffc564 67%,#fff1c7 96%);
- filter:drop-shadow(0 0 5px #ffae46aa);
-}
-.hero-prism-light::after{
- background:linear-gradient(to right,transparent 18%,#ffc45e35 60%,#ffda91ad 94%,#fff0c1);
- filter:drop-shadow(0 0 3px #ffb64355);opacity:0;
-}
 @media(prefers-reduced-motion:no-preference){
- .hero-prism-frame[data-motion] .hero-prism-ray::before{animation:hero-prism-arrival .68s ease-out var(--delay) both}
- .hero-prism-frame[data-motion] .hero-prism-light i{animation:hero-prism-node .62s ease-out var(--delay) both}
- .hero-prism-frame[data-motion] .hero-prism-light::after{animation:hero-prism-sweep 1.05s ease-out 1.05s both}
+ .hero-prism-frame[data-motion] .hero-prism-light::before{
+  content:"";position:absolute;top:51%;left:0;width:46%;height:2px;opacity:0;
+  background:linear-gradient(90deg,transparent 5%,#ffd486,#fff4d8 92%);
+  filter:drop-shadow(0 0 5px #ffbd60);transform-origin:right;
+  animation:hero-prism-travel 1.15s ease-out .24s both;
+ }
 }
-@keyframes hero-prism-arrival{from{clip-path:inset(0 0 0 100%);opacity:.2}to{clip-path:inset(0);opacity:1}}
-@keyframes hero-prism-node{0%,100%{opacity:0}35%{opacity:.94}}
-@keyframes hero-prism-sweep{
- 0%{opacity:0;transform:translateY(-50%) scaleX(0)}
- 26%{opacity:.95}
- 62%{opacity:.75;transform:translateY(-50%) scaleX(1)}
- 100%{opacity:0;transform:translateY(-50%) scaleX(1)}
+@keyframes hero-prism-travel{
+ 0%{opacity:0;transform:scaleX(.1)}
+ 24%{opacity:.8}
+ 72%{opacity:.62;transform:scaleX(1)}
+ 100%{opacity:0;transform:scaleX(1)}
 }
 @media(min-width:761px){
  .hero:has(.compass-stage){display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:clamp(16px,2.4vw,42px);align-content:center}
@@ -256,3 +224,35 @@ html{background:#090909}body{background:#090909;color:var(--ink)}
  .final-home .client-logos img,.page-inner .clients .client-logos img{max-width:100%}
 }
 @media(max-width:700px){.project-list:has(>.project:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}}
+
+
+/* Shared editorial scale and photo crop for the main landing-page families. */
+body main :is(.page-intro,.editorial-hero,.market-hero,.service-hero) h1{
+ font-size:clamp(2rem,4.7vw,4.6rem);
+ line-height:1.18;
+ text-wrap:balance;
+}
+body main :is(.with-art .intro-layout,.editorial-hero-inner,.market-hero-inner,.service-hero){
+ gap:clamp(20px,4vw,60px);
+}
+body main :is(.editorial-hero,.market-hero){
+ background:radial-gradient(ellipse at 70% 105%,#332a16 0%,transparent 68%),#11110f;
+ border-block-end:1px solid #e8c76030;
+}
+body main :is(.editorial-hero-art,.market-hero figure){
+ border:0;
+ border-radius:10px;
+}
+body main :is(.editorial-hero-art img,.market-hero figure img){
+ aspect-ratio:16/10;
+ object-fit:cover;
+}
+.mataf-footer .bale-mark,.connect-network .bale-mark{
+ display:block;
+ inline-size:22px;
+ block-size:22px;
+ object-fit:contain;
+}
+.channel-group h2{display:flex;align-items:center;gap:.65em}
+.channel-mark{inline-size:1.25em;block-size:1.25em;flex:none;color:#ecd075}
+.demo-contact a.btn{text-decoration:none;inline-size:max-content;max-inline-size:100%}
