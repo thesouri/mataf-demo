@@ -136,3 +136,9 @@
 .final-home .khan-visual .service-emblem{flex:none;margin:0}
 .khan-visual>img{height:78px;width:calc(100% - 70px);object-fit:contain;object-position:center;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 @media(max-width:650px){.khan-visual>img{max-width:180px}}
+
+/* Keep the hero proportional to its actual content and align service notes. */
+.hero-shell{min-height:0;grid-template-rows:auto auto}
+.hero-shell .hero:has(.compass-stage){padding-block:clamp(18px,3vh,30px) clamp(28px,4vh,44px)}
+.mataf-market>p.wrap{margin:20px auto 0;padding-inline:0}
+@media(max-width:650px){.hero-shell .hero:has(.compass-stage){padding-block:18px 22px}.mataf-market>p.wrap{margin-block-start:14px}}
