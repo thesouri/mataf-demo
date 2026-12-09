@@ -106,38 +106,48 @@ html{background:#090909}body{background:#090909;color:var(--ink)}
  .final-process figure{width:min(100%,340px);align-self:center;margin-top:20px}
 }
 
-/* One optical pulse follows the path already visible in the photograph. */
-.compass-stage{position:relative;min-width:0;display:grid;place-items:center}
-.hero-prism-frame{
- position:relative;width:100%;aspect-ratio:16/9;isolation:isolate;overflow:hidden;
- mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 82%,transparent),
-            linear-gradient(to right,transparent,#000 10%,#000 92%,transparent);
- mask-composite:intersect;
+/* Layered optical scene, drawn in the page and mirrored with the reading direction. */
+.compass-stage{position:relative;min-inline-size:0;display:grid;place-items:center}
+.prism-scene{position:relative;inline-size:100%;isolation:isolate}
+[dir="rtl"] .prism-scene{transform:scaleX(-1)}
+.prism-halo{
+ position:absolute;z-index:-1;inset:2% -2%;
+ background:radial-gradient(ellipse at 50% 53%,#efac492c,transparent 58%);
 }
-[dir="rtl"] .hero-prism-frame{transform:scaleX(-1)}
-.compass-poster{display:block;width:100%;height:100%;object-fit:cover}
-.hero-prism-light{position:absolute;inset:0;pointer-events:none}
-@media(prefers-reduced-motion:no-preference){
- .hero-prism-frame[data-motion] .hero-prism-light::before{
-  content:"";position:absolute;top:51%;left:0;width:46%;height:2px;opacity:0;
-  background:linear-gradient(90deg,transparent 5%,#ffd486,#fff4d8 92%);
-  filter:drop-shadow(0 0 5px #ffbd60);transform-origin:right;
-  animation:hero-prism-travel 1.15s ease-out .24s both;
- }
-}
-@keyframes hero-prism-travel{
- 0%{opacity:0;transform:scaleX(.1)}
- 24%{opacity:.8}
- 72%{opacity:.62;transform:scaleX(1)}
- 100%{opacity:0;transform:scaleX(1)}
-}
+.prism-drawing{display:block;inline-size:100%;block-size:auto;overflow:visible}
+.prism-input,.prism-output{stroke-width:1.75;filter:drop-shadow(0 0 5px #f4ba6b90)}
+.prism-output{stroke-width:2.5}
+.prism-object{stroke-width:1.5;filter:drop-shadow(0 0 11px #dca35b55)}
+.prism-signals{opacity:0;stroke-width:2.6}
 @media(min-width:761px){
  .hero:has(.compass-stage){display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr);gap:clamp(16px,2.4vw,42px);align-content:center}
- .compass-stage{align-self:stretch;clip-path:inset(-50px -38px -50px)}
- .hero-prism-frame{width:128%;margin-inline:-14%}
+ .compass-stage{align-self:stretch}
+ .prism-scene{inline-size:112%;max-inline-size:760px}
 }
-@media(max-width:760px){.compass-stage{width:100%;margin-block:4px 0;clip-path:inset(0 -8px)}.hero-prism-frame{width:112%;margin-inline:-6%}}
-
+@media(max-width:760px){
+ .compass-stage{inline-size:100%;margin-block:0;clip-path:inset(-5px -5px)}
+ .prism-scene{max-inline-size:540px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .prism-depth,.prism-optics{transition:transform .35s ease-out}
+ .prism-depth{transform:translate(calc(var(--shift-x,0px) * -.5),calc(var(--shift-y,0px) * -.5))}
+ .prism-optics{transform:translate(var(--shift-x,0px),var(--shift-y,0px))}
+ .prism-focus{animation:prism-refract 1.8s .65s ease-out both}
+ .prism-signals{opacity:1}
+ .prism-signals path{stroke-dasharray:12 100;animation:prism-flow 1s .25s ease-in-out both}
+ .prism-signals path:nth-child(2){animation-delay:.37s}
+ .prism-signals path:nth-child(3){animation-delay:.52s}
+ .prism-signals path:nth-child(4){animation-delay:1.05s}
+}
+@keyframes prism-flow{
+ from{stroke-dashoffset:12;opacity:0}
+ 22%,75%{opacity:1}
+ to{stroke-dashoffset:-100;opacity:0}
+}
+@keyframes prism-refract{
+ from,to{opacity:.52}
+ 40%{opacity:1}
+}
 /* Keep the entry emblem available with the first stylesheet paint. */
 .page-home::before{
  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;

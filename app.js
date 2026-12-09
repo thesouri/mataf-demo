@@ -38,9 +38,25 @@ if(serviceList){
   const requested=new URLSearchParams(location.search).get('khan');
   filters.find(button=>button.dataset.filter===requested)?.click();
 }
-const prismPoster=$('.hero-prism-frame .compass-poster');
-if(prismPoster){
- prismPoster.decode().then(()=>{prismPoster.parentElement.dataset.motion='';}).catch(()=>{});
+const prismScene = $('[data-prism-scene]');
+if (prismScene && matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  let sceneBounds;
+  prismScene.addEventListener('pointerenter', () => {
+    sceneBounds = prismScene.getBoundingClientRect();
+  });
+  prismScene.addEventListener('pointermove', event => {
+    if (!sceneBounds) return;
+    const direction = document.documentElement.dir === 'rtl' ? -1 : 1;
+    const x = (event.clientX - sceneBounds.left) / sceneBounds.width - .5;
+    const y = (event.clientY - sceneBounds.top) / sceneBounds.height - .5;
+    prismScene.style.setProperty('--shift-x', `${(x * direction * 24).toFixed(1)}px`);
+    prismScene.style.setProperty('--shift-y', `${(y * 20).toFixed(1)}px`);
+  });
+  prismScene.addEventListener('pointerleave', () => {
+    sceneBounds = null;
+    prismScene.style.removeProperty('--shift-x');
+    prismScene.style.removeProperty('--shift-y');
+  });
 }
 const form=$('#project-form');if(form){form.noValidate=true;let stage=0,khan=new Set(),chosen=new Set(),lead=null;const S=window.MATAF_SERVICES;const params=new URLSearchParams(location.search);let seed=params.get('service');if(seed){let s=S.find(a=>a.slug===seed);if(s){khan.add(s.khan);chosen.add(s.code)}}let group=params.get('khan');if(['create','influence','growth'].includes(group))khan.add(group);let mode=params.get('mode')==='meeting'?'initial_meeting':'project';form.dataset.requestType=mode;form.addEventListener('mataf:restore-mode',e=>{mode=e.detail;form.dataset.requestType=mode;if(mode==='initial_meeting'){$('#form-mode').textContent='درخواست جلسهٔ آشنایی';$('#submit-project').textContent='ثبت درخواست جلسه آشنایی'}});if(mode==='initial_meeting'){$('#form-mode').textContent='درخواست جلسهٔ آشنایی';$('#submit-project').textContent='ثبت درخواست جلسه آشنایی'}
 const status=$('#form-status');const setError=s=>{status.textContent=s;status.className='status error';status.focus()};const paintServices=()=>{let area=$('#service-options');area.innerHTML=S.filter(s=>khan.size&&khan.has(s.khan)).map(s=>'<label class="check"><input type="checkbox" value="'+s.code+'" '+(chosen.has(s.code)?'checked':'')+'><span>'+s.title+'</span></label>').join('');$$('input',area).forEach(x=>x.onchange=()=>{if(x.checked)chosen.add(x.value);else chosen.delete(x.value)});$$('[data-pick-khan]').forEach(x=>{let on=khan.has(x.dataset.pickKhan);x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))})};
@@ -208,7 +224,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   footer.id ||= 'bottom';
   const social = brand.querySelector('.social-links');
   const baleName = lang === 'fa' || lang === 'ar' ? 'بله' : 'Bale';
-  const baleIcon = '<img class="bale-mark" src="/mataf-demo/a/bale-mark.svg" width="22" height="22" alt="" aria-hidden="true">';
+  const baleIcon = '<img class="bale-mark" src="/mataf-demo/a/bale-mark.svg?v=mono" width="22" height="22" alt="" aria-hidden="true">';
   if (social) {
     const bale = document.createElement('button');
     bale.type = 'button';
@@ -448,10 +464,9 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 // Keep repeated action labels concise across existing landing pages.
 const matafActionCopy = {
   fa: {
-    'از مسئله‌ات بگو': 'مشاوره',
     'از پروژه‌ات بگو': 'گفت‌وگو با مطاف',
     'درخواست بررسی پروژه': 'مشاورهٔ پروژه',
-    'درخواست بررسی این خدمت': 'مشاوره',
+    'درخواست بررسی این خدمت': 'دریافت مشاوره تخصصی',
     'بررسی این خدمت': 'مشاوره',
     'دیدن خدمات این صفحه': 'خدمات کمپین',
   },
