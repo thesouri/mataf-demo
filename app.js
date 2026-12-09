@@ -176,7 +176,16 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   }
   footer.id ||= 'bottom';
   const social = brand.querySelector('.social-links');
+  const baleName = lang === 'fa' || lang === 'ar' ? 'بله' : 'Bale';
+  const baleIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 18l-1 3 4-2h10a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v10a3 3 0 0 0 2 2Z" stroke-linejoin="round"/><path d="m8 11 2.5 2.5L16 8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if (social) {
+    const bale = document.createElement('button');
+    bale.type = 'button';
+    bale.disabled = true;
+    bale.title = baleName;
+    bale.setAttribute('aria-label', baleName);
+    bale.innerHTML = baleIcon;
+    social.append(bale);
     social.querySelector('[aria-label="WhatsApp"]')?.remove();
     social.querySelector('[aria-label="YouTube"]')?.remove();
     if (!social.querySelector('[aria-label="X"]')) {
@@ -241,6 +250,16 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
   }
   const directContact = document.querySelector('[data-connect-details]');
   directContact?.append(contactDetails());
+  const network = document.querySelector('.connect-network ul');
+  const pendingNetwork = network?.querySelector('.connect-social-pending');
+  if (pendingNetwork) {
+    const item = document.createElement('li');
+    const card = pendingNetwork.cloneNode(true);
+    card.querySelector('svg').outerHTML = baleIcon;
+    card.querySelector('span').textContent = baleName;
+    item.append(card);
+    network.append(item);
+  }
 
   const groups = [[0, 1, 2, 3], [4, 5], [6, 12, 7, 8, 9, 13], [14, 10, 11]];
   const columns = groups.map((indices, index) => {
