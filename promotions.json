@@ -1,0 +1,43 @@
+{
+  "enabled": true,
+  "landingEnabled": true,
+  "campaign": "expert-consultation",
+  "locales": {
+    "fa": {
+      "message": "برای حرکت بعدی کسب‌وکارت، مشاوره تخصصی رایگان مطاف",
+      "button": "مشاهده پیشنهاد",
+      "landingUrl": "",
+      "title": "حرکت بعدی کسب‌وکارت از یک گفت‌وگو شروع می‌شود.",
+      "description": "در یک جلسه تخصصی رایگان، مسئله کسب‌وکارت، فرصت‌های رشد و مسیر مناسب همکاری را بررسی می‌کنیم.",
+      "ctaLabel": "رزرو مشاوره تخصصی رایگان",
+      "ctaUrl": "/mataf-demo/contact/?mode=meeting#project-form"
+    },
+    "en": {
+      "message": "Free expert consultation for your business’s next move",
+      "button": "Explore offer",
+      "landingUrl": "",
+      "title": "Your next move starts with a conversation.",
+      "description": "In a free expert consultation, we explore your business challenge, growth opportunities and the right path forward.",
+      "ctaLabel": "Book a free consultation",
+      "ctaUrl": "/mataf-demo/en/contact/?mode=meeting#project-form"
+    },
+    "ar": {
+      "message": "استشارة تخصصية مجانية من مطاف لخطوة أعمالك التالية",
+      "button": "عرض العرض",
+      "landingUrl": "",
+      "title": "خطوتك التالية تبدأ بحوار.",
+      "description": "نناقش تحدي أعمالك وفرص النمو ومسار التعاون المناسب في استشارة تخصصية مجانية.",
+      "ctaLabel": "احجز استشارة مجانية",
+      "ctaUrl": "/mataf-demo/ar/contact/?mode=meeting#project-form"
+    },
+    "ru": {
+      "message": "Бесплатная консультация для следующего шага вашего бизнеса",
+      "button": "Посмотреть предложение",
+      "landingUrl": "",
+      "title": "Следующий шаг начинается с разговора.",
+      "description": "На бесплатной консультации мы обсудим вашу бизнес-задачу, возможности роста и подходящий путь развития.",
+      "ctaLabel": "Записаться на консультацию",
+      "ctaUrl": "/mataf-demo/ru/contact/?mode=meeting#project-form"
+    }
+  }
+}

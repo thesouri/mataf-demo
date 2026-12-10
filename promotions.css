@@ -1,0 +1,26 @@
+.head.has-promotion {height:auto}
+.head.has-promotion>.nav {height:94px}
+.promotion-bar {background:#f8ce20;color:#13120f;border-bottom:1px solid #c69f10}
+.promotion-bar-inner {display:flex;align-items:center;justify-content:center;gap:12px 18px;padding-block:7px;min-height:44px}
+.promotion-bar p {margin:0;color:#13120f;font-size:13px;font-weight:700;line-height:1.65}
+.promotion-bar-label {font-size:11px;font-weight:700;border-inline-end:1px solid #27200d55;padding-inline-end:10px;white-space:nowrap}
+.promotion-bar-action {display:inline-flex;align-items:center;justify-content:center;background:#151411;color:#fff;border:1px solid #151411;border-radius:7px;min-height:32px;font-size:12px;font-weight:700;padding:5px 12px;white-space:nowrap}
+.promotion-bar-action:hover {background:#39301c;color:#fff}
+.promotion-bar-action:focus-visible {outline:2px solid #141414;outline-offset:3px}
+html.has-promotion-header {scroll-padding-top:calc(var(--promotion-header-height,138px) + 12px)}
+.offer-shell {min-height:60vh;display:grid;align-items:center;background:radial-gradient(ellipse at 15% 55%,#58431e37,transparent 55%),#0d0d0c;padding:clamp(48px,8vw,110px) 0}
+.offer-content {max-width:760px;text-align:center;margin-inline:auto}
+.offer-content h1 {font-size:clamp(30px,4vw,56px);line-height:1.5;margin:0 0 18px}
+.offer-content p {font-size:18px;line-height:1.9;color:#c9c5bb;max-width:56ch;margin:0 auto 28px}
+.offer-content .offer-kicker {font-size:14px;color:#f8ce20;font-weight:700;margin-bottom:12px}
+.offer-brand {width:72px;height:72px;object-fit:contain;margin-bottom:24px}
+@media(max-width:700px){
+  .head.has-promotion>.nav {height:76px}
+  .promotion-bar-inner {gap:6px 9px;justify-content:space-between}
+  .promotion-bar-label {display:none}
+  .promotion-bar p {font-size:12px;flex:1}
+  .promotion-bar-action {font-size:11px;min-height:38px;padding:6px 10px}
+  .head.has-promotion .links {position:absolute;inset:100% 0 auto;height:calc(100dvh - var(--promotion-header-height,120px));overflow-y:auto}
+}
+.offer-shell[hidden] {display:none}
+.offer-content [data-promotion-description][hidden] {display:none}

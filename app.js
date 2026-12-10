@@ -595,3 +595,16 @@ if (/^\/mataf-demo\/(?:en\/|ar\/|ru\/)?services\/[^/]+\/(?:index\.html)?$/.test(
     }
   }).observe(main, {childList:true,subtree:true});
 })();
+
+// The public promotion is controlled by the published campaign configuration.
+(() => {
+  const head = document.querySelector('.head');
+  if (!head) return;
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = '/mataf-demo/promotions.css?v=1';
+  document.head.append(style);
+  const script = document.createElement('script');
+  script.src = '/mataf-demo/promotions.js?v=1';
+  document.head.append(script);
+})();

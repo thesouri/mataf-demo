@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>مدیریت پروموشن | مدار مطاف</title>
+  <link rel="icon" href="/mataf-demo/a/brand-icon.svg">
+  <link rel="stylesheet" href="/mataf-demo/style.css?v=art-20261130">
+  <link rel="stylesheet" href="/mataf-demo/portal/promotions/editor.css">
+</head>
+<body class="promotion-editor">
+  <header class="editor-header wrap">
+    <a href="/mataf-demo/portal/cms/" aria-label="بازگشت به مدار مطاف"><img src="/mataf-demo/a/brand-fa-dark" alt="مطاف" width="150"></a>
+    <a class="btn" href="/mataf-demo/portal/cms/">بازگشت به مدیریت محتوا</a>
+  </header>
+  <main class="wrap editor-main">
+    <div class="editor-title">
+      <div><h1>مدیریت پروموشن</h1><p>پیشنهادهای بازاریابی، نوار بالای سایت و لندینگ کمپین را از اینجا تنظیم کن.</p></div>
+      <span class="editor-status" id="publication-status">در حال بارگیری</span>
+    </div>
+    <form id="promotion-form" hidden>
+      <div class="editor-grid">
+        <div class="editor-panel">
+          <h2>وضعیت و تنظیمات کمپین</h2>
+          <label class="toggle-line"><input type="checkbox" id="enabled"> نمایش نوار در سایت</label>
+          <label class="toggle-line"><input type="checkbox" id="landingEnabled"> فعال بودن لندینگ اختصاصی</label>
+          <label for="campaign">شناسه کمپین</label>
+          <input id="campaign" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="64" dir="ltr" placeholder="spring-offer">
+          <small>برای هر کمپین جدید یک شناسه متفاوت وارد کن.</small>
+          <h2>محتوای پروموشن</h2>
+          <div class="locale-tabs" role="group" aria-label="زبان پیشنهاد">
+            <button type="button" data-locale="fa" aria-pressed="true">فارسی</button>
+            <button type="button" data-locale="en" aria-pressed="false">English</button>
+            <button type="button" data-locale="ar" aria-pressed="false">العربية</button>
+            <button type="button" data-locale="ru" aria-pressed="false">Русский</button>
+          </div>
+          <label for="message">متن نوار</label><input id="message" maxlength="120" required>
+          <label for="button">متن دکمه</label><input id="button" maxlength="40" required>
+          <label for="landingUrl">لینک لندینگ آماده (اختیاری)</label><input id="landingUrl" dir="ltr" placeholder="https://…">
+          <small>اگر لینک خالی باشد، لندینگ از اطلاعات زیر ساخته می‌شود.</small>
+          <h2>لندینگ اختصاصی کمپین</h2>
+          <label for="title">تیتر اصلی</label><input id="title" maxlength="120" required>
+          <label for="description">توضیح پیشنهاد</label><textarea id="description" maxlength="600" rows="4" required></textarea>
+          <label for="ctaLabel">متن دکمه لندینگ</label><input id="ctaLabel" maxlength="60" required>
+          <label for="ctaUrl">مقصد دکمه لندینگ</label><input id="ctaUrl" dir="ltr" required>
+        </div>
+        <div class="editor-panel editor-preview">
+          <h2>پیش‌نمایش</h2>
+          <div class="mock-site" id="mock-site">
+            <div class="mock-bar" id="mock-bar"><span id="mock-message"></span><span class="mock-button" id="mock-button"></span></div>
+            <div class="mock-nav"><img src="/mataf-demo/a/brand-fa-dark" alt="مطاف" width="105"><span>منوی اصلی</span></div>
+            <div class="mock-landing"><span>پیشنهاد مطاف</span><h3 id="mock-title"></h3><p id="mock-description"></p><span class="mock-cta" id="mock-cta"></span></div>
+          </div>
+          <div class="editor-actions">
+            <button type="submit" class="btn yellow">ذخیره پیش‌نمایش</button>
+            <a class="btn" id="preview-link" href="/mataf-demo/?promo-preview=1" target="_blank" rel="noopener">پیش‌نمایش سایت</a>
+            <a class="btn" id="landing-link" href="/mataf-demo/offers/?promo-preview=1" target="_blank" rel="noopener">پیش‌نمایش لندینگ</a>
+          </div>
+          <hr>
+          <h2>انتشار نسخه عمومی</h2>
+          <p>تغییرات پیش‌نمایش در همین مرورگر ذخیره می‌شوند. برای اعمال روی سایت عمومی، تنظیمات را کپی کن و در فایل انتشار گیت‌هاب جایگزین و ثبت کن.</p>
+          <div class="editor-actions">
+            <button type="button" id="copy-config" class="btn yellow">کپی تنظیمات انتشار</button>
+            <button type="button" id="download-config" class="btn">دانلود فایل</button>
+            <a class="btn" href="https://github.com/thesouri/mataf-demo/edit/main/promotions.json" target="_blank" rel="noopener">انتشار در گیت‌هاب</a>
+          </div>
+          <p id="editor-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </form>
+    <p id="editor-error" hidden role="alert">بارگیری تنظیمات ممکن نشد. صفحه را دوباره باز کن.</p>
+  </main>
+  <script src="/mataf-demo/portal/promotions/editor.js" defer></script>
+</body>
+</html>
