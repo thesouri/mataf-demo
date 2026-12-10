@@ -202,3 +202,55 @@ html[dir="rtl"] .mataf-footer.footer { font-family: Vazir, Arial, sans-serif; }
 @media (max-width: 700px) {
   .mataf-connect .connect-details { grid-template-columns: minmax(0, 1fr); }
 }
+
+.mataf-footer .footer-trust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-start: 12px;
+  max-inline-size: 100%;
+}
+.mataf-footer .footer-trust-seal {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 82px;
+  overflow: hidden;
+  border: 1px solid #d8d4cb;
+  border-radius: 9px;
+  background: #fff;
+  text-align: center;
+}
+.mataf-footer .footer-trust-seal img {
+  display: block;
+  width: 100%;
+  height: 57px;
+  padding: 7px;
+  object-fit: contain;
+}
+.mataf-footer .footer-trust-status {
+  display: block;
+  background: #982e35;
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 4px 3px;
+}
+.mataf-footer .footer-trust-caption {
+  color: #d6d3c8;
+  font-size: .8rem;
+  line-height: 1.6;
+}
+.mataf-footer .footer-top nav li > .footer-primary {
+  background: #f8ce20;
+  color: #10100e;
+  border: 1px solid #f8ce20;
+  border-radius: 8px;
+  padding-inline: 12px;
+  margin-block: 4px 8px;
+}
+.mataf-footer .footer-top nav li > .footer-primary:hover {
+  background: #ffe16b;
+  border-color: #ffe16b;
+  color: #10100e;
+}

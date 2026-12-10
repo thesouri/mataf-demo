@@ -147,7 +147,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       titles: ['خدمات مطاف', 'منابع و بینش', 'دربارهٔ مطاف', 'راه‌های ارتباطی'],
       links: ['استراتژی و برند','کمپین و ارتباطات','دیجیتال و رشد','همهٔ خدمات','رصدخانه','خردنامه','دربارهٔ ما','نمونه‌کارها','هم‌مدار | همکاری با مطاف','مسئولیت اجتماعی','درخواست بررسی پروژه','درخواست جلسهٔ آشنایی','سیاست‌های حریم خصوصی'],
       summary: 'مطاف، شریک تخصصی کسب‌وکارها در رشد. از شناخت بازار و طراحی راه‌حل تا اجرای یکپارچهٔ بازاریابی و ارتباطات کنار تیم شما هستیم.',
-      contact: 'برای بررسی پروژه یا هماهنگی جلسهٔ آشنایی با مطاف در تماس باش.',
+      contact: 'از مسئله کسب‌وکارت بگو تا مسیر رشد را با هم پیدا کنیم.',
       media: 'پژواک مطاف', contactLabels: ['ایمیل','تلفن'], iran: 'ایران', uae: 'امارات', whatsapp: 'پیام در واتس‌اپ',
       addressTitle: 'نشانی', address: 'تهران، تجریش، فرمانیه، خیابان پاسداران، کوچهٔ نهال، پلاک ۴۹۷، طبقهٔ همکف', postal: 'کدپستی ۱۹۵۷۹۱۳۳۱۱',
       specialty: "از ساحل تا دل دریا، بعضی فرصت‌ها فقط از نزدیک دیده می‌شوند. تجربهٔ میدانی مطاف در مارینا، گردشگری ساحلی و کسب‌وکارهای دریایی، در کنار تحلیل تقاضا و رفتار مشتری، نشان می‌دهد کدام فرصت ارزش سرمایه‌گذاری دارد.",
@@ -157,7 +157,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       titles: ['Services', 'Insights & learning', 'About Mataf', 'Get in touch'],
       links: ['Strategy & brand','Campaigns & communications','Digital & growth','All services','Observatory','Academy','About us','Selected work','Ham-Madar | Work with us','Social responsibility','Discuss a project','Request an introductory meeting','Privacy Policies'],
       summary: 'Mataf is a specialist growth partner. We work alongside your team from market research and solution design through integrated marketing and communications.',
-      contact: 'Have a project or a challenge in mind? Start with the form.',
+      contact: 'Tell us about your business challenge, and together we’ll explore the right path to growth.',
       media: 'Mataf Echo', contactLabels: ['Email','Phone'], iran: 'Iran', uae: 'UAE', whatsapp: 'Message on WhatsApp',
       addressTitle: 'Address', address: 'Ground floor, No. 497, Nahal Alley, Pasdaran Street, Farmanieh, Tajrish, Tehran', postal: 'Postal code 1957913311',
       specialty: "From the shoreline to open water, some opportunities only come into view up close. Mataf has a way into these spaces and uses data to decide which opportunities are worth pursuing.",
@@ -167,7 +167,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       titles: ['الخدمات', 'المعرفة والتعلّم', 'عن مطاف', 'تواصل معنا'],
       links: ['الاستراتيجية والعلامة','الحملات والاتصالات','الرقمي والنمو','جميع الخدمات','المرصد','الأكاديمية','من نحن','مختارات من أعمالنا','هم‌مدار | تعاون معنا','المسؤولية الاجتماعية','ناقش مشروعك','اطلب اجتماعاً تعارفياً','سياسات الخصوصية'],
       summary: 'مطاف شريك متخصص في نمو الأعمال، من فهم السوق وتصميم الحل إلى تنفيذ التسويق والاتصالات المتكاملة.',
-      contact: 'هل لديك مشروع أو تحدٍّ؟ ابدأ بالنموذج.',
+      contact: 'شاركنا تحدّي أعمالك لنبحث معاً عن المسار الأنسب للنمو.',
       media: 'صدى مطاف', contactLabels: ['البريد الإلكتروني','الهاتف'], iran: 'إيران', uae: 'الإمارات', whatsapp: 'راسلنا عبر واتساب',
       addressTitle: 'العنوان', address: 'طهران، تجريش، فرمانية، شارع باسداران، زقاق نهال، رقم ٤٩٧، الطابق الأرضي', postal: 'الرمز البريدي ١٩٥٧٩١٣٣١١',
       specialty: "من الساحل إلى عرض البحر، لا تتضح بعض الفرص إلا عن قرب. لمطاف حضور يتيح لها الوصول إلى هذه المساحات، وتحلّل البيانات لتعرف أيّ الفرص تستحقّ المتابعة.",
@@ -177,7 +177,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
       titles: ['Услуги', 'Аналитика и обучение', 'О Mataf', 'Связаться с нами'],
       links: ['Стратегия и бренд','Кампании и коммуникации','Диджитал и рост','Все услуги','Обсерватория','Академия','О нас','Избранные проекты','Ham-Madar | Сотрудничество','Социальная ответственность','Обсудить проект','Запросить ознакомительную встречу','Политика конфиденциальности'],
       summary: 'Mataf — партнёр по росту бизнеса: от исследований рынка и разработки решения до комплексного маркетинга и коммуникаций.',
-      contact: 'Есть проект или задача? Начните с формы.',
+      contact: 'Расскажите о задаче вашего бизнеса, и вместе мы найдём путь к росту.',
       media: 'Эхо Mataf', contactLabels: ['Электронная почта','Телефон'], iran: 'Иран', uae: 'ОАЭ', whatsapp: 'Написать в WhatsApp',
       addressTitle: 'Адрес', address: 'Тегеран, Таджриш, Фармание, ул. Пасдаран, пер. Нахаль, дом 497, первый этаж', postal: 'Почтовый индекс 1957913311',
       specialty: "От берега до открытой воды некоторые возможности видны только вблизи. У Mataf есть доступ к этим пространствам, а данные помогают понять, за какие возможности стоит взяться.",
@@ -202,7 +202,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 
   const sheet = document.querySelector('link[href^="/mataf-demo/footer.css"]') || document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = root + 'footer.css?v=9';
+  sheet.href = root + 'footer.css?v=enamad-1';
   if (!sheet.isConnected) document.head.append(sheet);
 
   brand.classList.add('footer-intro');
@@ -346,6 +346,32 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
     }
     return nav;
   });
+
+  const trustLabels = {
+    fa: ['نماد اعتماد الکترونیکی', 'منقضی'],
+    en: ['Electronic trust mark', 'Expired'],
+    ar: ['علامة الثقة الإلكترونية', 'منتهي الصلاحية'],
+    ru: ['Знак электронного доверия', 'Срок истёк'],
+  };
+  const [trustName, trustStatus] = trustLabels[lang] || trustLabels.fa;
+  const trust = document.createElement('div');
+  trust.className = 'footer-trust';
+  const seal = document.createElement('div');
+  seal.className = 'footer-trust-seal';
+  const mark = document.createElement('img');
+  mark.src = root + 'a/enamad-mark.png';
+  mark.alt = trustName;
+  mark.width = 328;
+  mark.height = 244;
+  const status = document.createElement('span');
+  status.className = 'footer-trust-status';
+  status.textContent = trustStatus;
+  seal.append(mark, status);
+  const caption = document.createElement('span');
+  caption.className = 'footer-trust-caption';
+  caption.textContent = trustName;
+  trust.append(seal, caption);
+  brand.append(trust);
 
   top.replaceChildren(brand, ...columns);
 
