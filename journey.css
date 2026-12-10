@@ -255,3 +255,6 @@ body main :is(.intro-art img,.editorial-hero-art img,.academy-art img,.about-mar
 .home-faq .final-faq .faq-all{justify-self:start;margin-block-start:15px}
 @media(max-width:900px){.home-faq>.wrap{grid-template-columns:1fr}.home-faq .faq-contact{margin-top:12px}}
 @media(max-width:650px){.home-khan{flex-direction:column;min-height:140px;padding:15px 30px}.home-khan .home-khan-mark{width:62px;height:62px}.home-khan .home-arr{position:absolute;inset-inline-end:14px;inset-block-start:14px}.home-benefit-grid>.home-shortcut{flex-direction:column;min-height:130px;text-align:center}.home-faq .final-faq details{padding:13px 0}}
+
+/* Keep the consultation prompt alongside the FAQ until the section ends. */
+@media(min-width:901px) and (min-height:520px){.home-faq>.wrap>aside{position:sticky;top:116px;align-self:start}}
