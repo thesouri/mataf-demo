@@ -194,3 +194,7 @@ body main .market-hero .market-lead{color:#d9d4ca}
 
 /* Seamless artwork on the dark website surfaces. */
 body main :is(.service-hero>img.service-specific-art,.market-hero figure img.service-specific-art){mix-blend-mode:screen!important;mask-composite:add!important;-webkit-mask-composite:source-over!important;}
+
+/* Fade the entire artwork boundary and preserve pure black as page background. */
+body main :is(.service-hero>img.service-specific-art,.market-hero figure img.service-specific-art,.market-card-art){mix-blend-mode:lighten!important;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent)!important;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 86%,transparent)!important;mask-composite:intersect!important;-webkit-mask-composite:source-in!important;}
+body main :is(.intro-art img,.editorial-hero-art img,.academy-art img,.about-marine-layout img,.discovery-art img){mask-image:radial-gradient(ellipse 70% 66% at center,#000 50%,transparent 100%)!important;-webkit-mask-image:radial-gradient(ellipse 70% 66% at center,#000 50%,transparent 100%)!important;}
