@@ -254,3 +254,44 @@ html[dir="rtl"] .mataf-footer.footer { font-family: Vazir, Arial, sans-serif; }
   border-color: #ffe16b;
   color: #10100e;
 }
+
+/* Visible destination actions retain the existing clickable card and keyboard focus. */
+.mataf-action-button,.mataf-action-label {
+  display:inline-flex !important; align-items:center; justify-content:center;
+  color:#f4d36e; border:1px solid #d1b46375; border-radius:8px;
+  background:#e5c56a0b; padding:8px 14px; min-height:40px;
+  font-size:13px; font-weight:700; line-height:1.5; text-decoration:none;
+  width:fit-content; max-width:100%; white-space:normal;
+  transition:background .2s,color .2s,border-color .2s;
+}
+a.mataf-action-button:hover,a:focus-visible .mataf-action-label,a:hover .mataf-action-label {background:#f8ce20;color:#111;border-color:#f8ce20}
+a.mataf-action-button:focus-visible {outline:2px solid #f8ce20;outline-offset:3px}
+.home-khan .mataf-action-label,.home-benefit-grid .mataf-action-label,.home-process-step .mataf-action-label,.home-work-grid a.home-project>.mataf-action-label {position:static;inset:auto;margin:0;align-self:center}
+.home-work-grid a.home-project {min-height:205px}
+.home-editorial-grid .home-editorial>div .mataf-action-label {margin:10px 0 0;justify-self:start}
+.home-editorial-grid .home-editorial>div {flex:1}
+.home-heading .mataf-action-button {max-width:none}
+.service-row {grid-template-columns:50px minmax(0,1.1fr) minmax(0,1.3fr) auto;align-items:center}
+.article-row {grid-template-columns:90px minmax(0,1fr) minmax(0,1fr) auto;align-items:center}
+.service-row .mataf-action-label,.article-row .mataf-action-label {grid-column:auto;justify-self:end}
+.home-meta-offer {border:1px solid #ffffff24;border-radius:12px;padding:18px;margin-block-start:16px;display:grid;gap:8px;justify-items:start;background:#141310}
+.home-meta-offer p,.home-meta-offer h3 {margin:0}
+.brand-rail-controls button {width:auto!important;min-width:90px;padding:8px 14px;font-size:12px;border-radius:8px}
+@media(max-width:700px){
+  .service-row {grid-template-columns:32px minmax(0,1fr)}
+  .service-row .mataf-action-label {grid-column:2;justify-self:start}
+  .article-row {grid-template-columns:minmax(0,1fr)}
+  .article-row .mataf-action-label {grid-column:1;justify-self:start}
+  .home-heading .mataf-action-button {max-width:100%}
+}
+.home-specialisms .home-meta-offer {
+  grid-column:1/-1; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  column-gap:20px; margin:0;
+}
+.home-meta-offer h3 {grid-column:1;grid-row:1}
+.home-meta-offer p {grid-column:1;grid-row:2}
+.home-meta-offer .btn {grid-column:2;grid-row:1/3}
+@media(max-width:560px){
+  .home-specialisms .home-meta-offer {grid-template-columns:minmax(0,1fr)}
+  .home-meta-offer .btn {grid-column:1;grid-row:3}
+}

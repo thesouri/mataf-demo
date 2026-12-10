@@ -34,7 +34,7 @@
   return [...doc.querySelectorAll('article.market-service[id]')].map(card=>({url:local+path+'#'+card.id,title:card.querySelector('h2,h3').textContent,description:card.querySelector('p')?.textContent||''}));
   }catch{return []}
  }
- async function load(){if(loaded||loading)return;loading=true;render();const items=await Promise.all(['services/','services/media-channels/','services/media-and-markets/','services/campaign-delivery/','work/','academy/','observatory/'].map(read));const merged=new Map(links.concat(...items).map(r=>[r.url,r]));records=[...merged.values()];loaded=true;loading=false;render()}
+ async function load(){if(loaded||loading)return;loading=true;render();const items=await Promise.all(['services/','services/media-channels/','services/media-and-markets/','services/meta-ads/','services/campaign-delivery/','work/','academy/','observatory/'].map(read));const merged=new Map(links.concat(...items).map(r=>[r.url,r]));records=[...merged.values()];loaded=true;loading=false;render()}
  trigger.addEventListener('click',()=>{if(typeof dialog.showModal==='function'){dialog.showModal();search.focus();render();load()}else location.href=local+'services/#service-list'});
  close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>trigger.focus());search.addEventListener('input',render);
  const projects=document.querySelector('#project-list'); const cards=projects?[...projects.querySelectorAll('.showcase-card')]:[];
@@ -76,20 +76,20 @@
        const hero=main.querySelector('.market-hero h1');if(hero&&heading){hero.textContent=heading.textContent;document.title=heading.textContent+' | Mataf';}
        const lead=main.querySelector('.market-hero .market-lead');const description=card.querySelector('p');if(lead&&description)lead.textContent=description.textContent;
        const heroAction=main.querySelector('.market-hero .actions a[href*="/contact/"]');const cardAction=card.querySelector('a[href*="/contact/?service="]');if(heroAction&&cardAction)heroAction.href=cardAction.href;
-       const back=element('a','text-link',labels[1]+' ↗');back.href=path;main.querySelector('.market-hero .actions')?.append(back);
+       const back=element('a','text-link',labels[1]);back.href=path;main.querySelector('.market-hero .actions')?.append(back);
        for(const other of hubCards){if(other!==card)other.hidden=true;}
        for(const section of main.querySelectorAll('.channel-group')){if(!section.contains(card))section.hidden=true;}
        for(const jump of main.querySelectorAll('.market-nav'))jump.hidden=true;
        const parent=card.parentElement;parent.classList.add('mataf-focused-card');
        const related=element('section','wrap mataf-related-services');related.append(element('h2','',labels[2]));
        const siblings=element('div','mataf-related-links');for(const other of hubCards.filter(x=>x!==card).slice(0,4)){
-        const a=element('a','chip',other.querySelector('h2,h3')?.textContent+' ↗');a.href=channelUrl(other.id);siblings.append(a);
+        const a=element('a','chip',other.querySelector('h2,h3')?.textContent);a.href=channelUrl(other.id);siblings.append(a);
        }
        related.append(siblings);main.append(related);
        const detail=card.querySelector('details.service-detail-expand');if(detail)detail.open=true;
        else {const observer=new MutationObserver(()=>{const found=card.querySelector('details.service-detail-expand');if(found){found.open=true;observer.disconnect()}});observer.observe(card,{childList:true,subtree:true});}
      }else for(const article of hubCards){
-       const a=element('a','text-link mataf-card-detail',labels[0]+' ↗');a.href=channelUrl(article.id);article.append(a);
+       const a=element('a','text-link mataf-card-detail',labels[0]);a.href=channelUrl(article.id);article.append(a);
      }
    }
  }

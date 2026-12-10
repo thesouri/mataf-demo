@@ -202,7 +202,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 
   const sheet = document.querySelector('link[href^="/mataf-demo/footer.css"]') || document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = root + 'footer.css?v=enamad-1';
+  sheet.href = root + 'footer.css?v=actions-1';
   if (!sheet.isConnected) document.head.append(sheet);
 
   brand.classList.add('footer-intro');
@@ -425,7 +425,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
     button.type = 'button';
     button.setAttribute('aria-label', labels[index]);
     button.setAttribute('aria-controls', rail.id);
-    button.textContent = direction * sign > 0 ? '→' : '←';
+    button.textContent = labels[index];
     button.addEventListener('click', () => {
       const max = rail.scrollWidth - rail.clientWidth;
       const position = Math.abs(rail.scrollLeft);
@@ -561,5 +561,67 @@ if (/^\/mataf-demo\/(?:en\/|ar\/|ru\/)?services\/[^/]+\/(?:index\.html)?$/.test(
  if(!document.querySelector('link[href*="/journey.css"]')){
   const css=document.createElement('link');css.rel='stylesheet';css.href='/mataf-demo/journey.css?v=faq-1';document.head.append(css);
  }
- const script=document.createElement('script');script.src='/mataf-demo/journey.js?v=iconic-art-2';document.head.append(script);
+ const script=document.createElement('script');script.src='/mataf-demo/journey.js?v=actions-1';document.head.append(script);
+})();
+
+// Give destination links visible, localized action labels instead of decorative arrows.
+(() => {
+  const lang = document.documentElement.lang;
+  const copy = {
+    fa: {service:'مشاهده خدمت', services:'مشاهده خدمات', project:'مشاهده پروژه', academy:'وقت خواندنه', article:'خواندن مقاله', about:'بیشتر بدانیم', step:'جزئیات مرحله', detail:'مشاهده جزئیات'},
+    en: {service:'Explore service', services:'Explore services', project:'View project', academy:'Time to read', article:'Read article', about:'Learn more', step:'View stage', detail:'View details'},
+    ar: {service:'عرض الخدمة', services:'عرض الخدمات', project:'عرض المشروع', academy:'حان وقت القراءة', article:'اقرأ المقال', about:'اعرف المزيد', step:'تفاصيل المرحلة', detail:'عرض التفاصيل'},
+    ru: {service:'Об услуге', services:'Смотреть услуги', project:'Смотреть проект', academy:'Время читать', article:'Читать статью', about:'Узнать больше', step:'Подробнее об этапе', detail:'Подробнее'},
+  }[lang];
+  if (!copy) return;
+  const cardSelectors = '.home-khan,.home-shortcut,.home-process-step,.home-project,.home-editorial,.service-row,.article-row,.service-directory-grid > a a,.service-directory-grid > a,.final-route,.showcase-card > a';
+  function labelFor(link) {
+    if (link.matches('.home-khan')) return copy.services;
+    if (link.matches('.home-process-step')) return copy.step;
+    if (link.matches('.home-shortcut')) return copy.about;
+    if (link.matches('.home-project,.showcase-card > a')) return copy.project;
+    const href = link.getAttribute('href') || '';
+    if (href.includes('/academy/')) return copy.academy;
+    if (href.includes('/observatory/')) return copy.article;
+    if (href.includes('/services/')) return copy.service;
+    return copy.detail;
+  }
+  function update(link) {
+    if (link.dataset.actionReady || !link.hasAttribute('href')) return;
+    link.dataset.actionReady = 'true';
+    const arrows = [...link.querySelectorAll('.arr,.home-arr,[aria-hidden="true"]')].filter(node =>
+      node.matches('.arr,.home-arr') || /^[\s↗↖←→➜➝➔⟶]+$/.test(node.textContent) && node.textContent.trim()
+    );
+    arrows.forEach(node => node.remove());
+    const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.parentElement.closest('svg') && /[↗↖←→➜➝➔⟶]/.test(node.textContent)) node.textContent = node.textContent.replace(/[↗↖←→➜➝➔⟶]/g, '').trimEnd();
+    }
+    if (link.matches('.academy-read')) link.textContent = copy.academy;
+    if (link.matches(cardSelectors)) {
+      let action = link.querySelector('.showcase-link,.mataf-action-label');
+      if (!action) {
+        action = document.createElement('span');
+        action.textContent = labelFor(link);
+        const content = link.matches('.home-editorial') ? link.querySelector('div') : link;
+        content.append(action);
+      }
+      action.classList.add('mataf-action-label');
+    } else if (link.matches('main .text-link,.market-service-cta,.academy-read')) {
+      link.classList.add('mataf-action-button');
+    } else if (!link.textContent.trim() && arrows.length) {
+      link.textContent = labelFor(link);
+      link.classList.add('mataf-action-button');
+    }
+  }
+  document.querySelectorAll('a[href]').forEach(update);
+  const main = document.querySelector('main');
+  if (main) new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== Node.ELEMENT_NODE) continue;
+      if (node.matches('a[href]')) update(node);
+      node.querySelectorAll('a[href]').forEach(update);
+    }
+  }).observe(main, {childList:true,subtree:true});
 })();
