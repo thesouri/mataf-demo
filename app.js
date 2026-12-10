@@ -535,5 +535,5 @@ if (/^\/mataf-demo\/(?:en\/|ar\/|ru\/)?services\/[^/]+\/(?:index\.html)?$/.test(
  if(!document.querySelector('link[href*="/journey.css"]')){
   const css=document.createElement('link');css.rel='stylesheet';css.href='/mataf-demo/journey.css?v=iconic-1';document.head.append(css);
  }
- const script=document.createElement('script');script.src='/mataf-demo/journey.js?v=free-consultation';document.head.append(script);
+ const script=document.createElement('script');script.src='/mataf-demo/journey.js?v=iconic-art-2';document.head.append(script);
 })();

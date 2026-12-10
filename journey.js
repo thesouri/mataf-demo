@@ -69,7 +69,7 @@
      }[lang];
      const selected=new URLSearchParams(location.search).get('channel');
      const card=hubCards.find(c=>c.id===selected);
-     if(card){const picture=main.querySelector('.market-hero figure img');if(picture&&card.dataset.art){picture.src=root+'a/service-art/'+card.dataset.art+'.webp';picture.alt=card.querySelector('h2,h3')?.textContent||'';}}
+     if(card){const picture=main.querySelector('.market-hero figure img');if(picture&&card.dataset.art){picture.src=root+'a/service-art/'+card.dataset.art+'.webp?v=art-2';picture.alt=card.querySelector('h2,h3')?.textContent||'';}}
      function channelUrl(id){const uri=new URL(location.href);uri.search='';uri.hash='';uri.searchParams.set('channel',id);return uri.pathname+uri.search;}
      if(card){
        const heading=card.querySelector('h2,h3');
