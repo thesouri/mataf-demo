@@ -239,3 +239,19 @@ body main :is(.intro-art img,.editorial-hero-art img,.academy-art img,.about-mar
 
 /* Editorial cards: blend the actual art boundary at its intrinsic aspect ratio. */
 .home-editorial-grid .home-editorial-art img{width:auto;max-width:100%;height:100%;mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+
+/* Center the homepage's feature icons and give the FAQ a clear reading rhythm. */
+.home-khan{align-items:center;justify-content:center;text-align:center;gap:10px}
+.home-khan .home-khan-mark{display:block;margin-inline:auto;width:86px;height:86px}
+.home-khan>div{text-align:center}
+.home-khan .home-arr{position:absolute;inset-inline-end:20px;inset-block-start:20px}
+.home-benefit-grid>.home-shortcut{align-items:center;justify-content:center;text-align:center}
+.home-faq{background:#0e0e0d;padding-block:clamp(38px,5vw,72px);border-block-start:1px solid #ffffff16}
+.home-faq>.wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px)}
+.home-faq .faq-contact{margin-top:24px}
+.home-faq .final-faq details{padding:16px 0}
+.home-faq .final-faq summary,.contact-faq .final-faq summary{font-weight:600;line-height:1.7}
+.home-faq .final-faq p,.contact-faq .final-faq p{color:#c9c5bb;line-height:1.95;margin-top:10px}
+.home-faq .final-faq .faq-all{justify-self:start;margin-block-start:15px}
+@media(max-width:900px){.home-faq>.wrap{grid-template-columns:1fr}.home-faq .faq-contact{margin-top:12px}}
+@media(max-width:650px){.home-khan{flex-direction:column;min-height:140px;padding:15px 30px}.home-khan .home-khan-mark{width:62px;height:62px}.home-khan .home-arr{position:absolute;inset-inline-end:14px;inset-block-start:14px}.home-benefit-grid>.home-shortcut{flex-direction:column;min-height:130px;text-align:center}.home-faq .final-faq details{padding:13px 0}}
