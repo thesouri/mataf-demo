@@ -33,3 +33,5 @@
 .editor-panel hr {border:0;border-top:1px solid #ffffff29;margin:24px 0}
 #editor-feedback {color:#f8ce20;min-height:1.5em}
 @media(max-width:850px){.editor-grid{grid-template-columns:1fr}.editor-preview{position:static}.editor-title{align-items:flex-start;flex-direction:column}}
+
+.editor-header img,.mock-nav img {filter:brightness(0) invert(1)}

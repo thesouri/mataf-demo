@@ -38,6 +38,7 @@
 
   function showLanding(data, entry) {
     if (!campaignPage) return;
+    head?.querySelectorAll('.links a[aria-current="page"]').forEach(link => link.removeAttribute('aria-current'));
     const isCurrent = data?.landingEnabled !== false && entry?.title && (!params.has('campaign') || params.get('campaign') === data.campaign);
     const title = campaignPage.querySelector('h1');
     const description = campaignPage.querySelector('[data-promotion-description]');
