@@ -295,3 +295,42 @@ a.mataf-action-button:focus-visible {outline:2px solid #f8ce20;outline-offset:3p
   .home-specialisms .home-meta-offer {grid-template-columns:minmax(0,1fr)}
   .home-meta-offer .btn {grid-column:1;grid-row:3}
 }
+
+/* A continuously moving brand strip with a stationary accessible reduced-motion mode. */
+.final-home .clients .client-logos.brand-carousel {
+  display:block; overflow:hidden; padding:16px 0; min-height:80px; scroll-snap-type:none;
+  direction:ltr; mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
+}
+.brand-carousel-track {display:flex;width:max-content;animation:brand-marquee 34s linear infinite;will-change:transform}
+.brand-carousel-group {display:flex;align-items:center;flex:none;gap:clamp(30px,5vw,70px);padding-inline-end:clamp(30px,5vw,70px)}
+.final-home .clients .brand-carousel-group img {width:clamp(96px,11vw,142px);height:48px;flex:none;object-fit:contain}
+.brand-carousel:is(:hover,:focus-within) .brand-carousel-track {animation-play-state:paused}
+@keyframes brand-marquee {to {transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce) {
+  .final-home .clients .client-logos.brand-carousel {overflow-x:auto;mask-image:none;direction:inherit}
+  .brand-carousel-track {animation:none;will-change:auto}
+  .brand-carousel-group[aria-hidden="true"] {display:none}
+}
+.home-khan-grid .home-khan {padding:22px 18px;min-height:290px;justify-content:flex-start;gap:12px}
+.home-khan-grid .home-khan .home-khan-mark {width:104px;height:104px;margin-inline:auto}
+.home-khan-grid .home-khan>div {display:grid;gap:5px}
+.home-khan-grid .khan-description,.why-description {color:#c9c5bb;font-size:14px;line-height:1.85;margin:6px auto;max-width:34ch}
+.home-khan-grid .home-khan .mataf-action-label {margin-top:auto}
+.home-benefit-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-benefit-grid>.home-shortcut {justify-content:flex-start;padding:20px 14px;gap:10px}
+.home-benefit-grid>.home-shortcut .mataf-action-label {margin-top:auto}
+.why-intro {color:#c9c5bb;font-size:15px;line-height:1.9;margin:-4px 0 20px;max-width:70ch}
+.mid-growth-cta {background:#f8ce20;color:#141414;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px clamp(20px,4vw,38px);margin-block:20px 28px}
+.mid-growth-cta h2 {color:#141414;font-size:clamp(20px,2.1vw,28px);margin:0 0 3px}
+.mid-growth-cta p {color:#27200d;margin:0;line-height:1.8}
+.mid-growth-cta .btn {background:#141414;color:#fff;border-color:#141414;white-space:nowrap;flex:none}
+.mid-growth-cta .btn:hover {background:#302b1b;color:white}
+.editorial-section-actions {display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ai-platform-icon img,.service-row-mark img {width:24px;height:24px;object-fit:contain}
+@media(max-width:950px){.home-benefit-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+  .home-benefit-grid {grid-template-columns:1fr}
+  .home-khan-grid .home-khan {min-height:0;padding:22px 18px}
+  .mid-growth-cta {flex-direction:column;align-items:flex-start;margin-block:16px 22px}
+  .editorial-section-actions {justify-content:flex-start}
+}

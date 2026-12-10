@@ -202,7 +202,7 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 
   const sheet = document.querySelector('link[href^="/mataf-demo/footer.css"]') || document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = root + 'footer.css?v=actions-1';
+  sheet.href = root + 'footer.css?v=home-refine-1';
   if (!sheet.isConnected) document.head.append(sheet);
 
   brand.classList.add('footer-intro');
@@ -397,54 +397,24 @@ const career=$('#career-form');if(career)career.onsubmit=async e=>{e.preventDefa
 })();
 
 (() => {
-  const section = document.querySelector('.final-home .clients');
-  const rail = section?.querySelector('.client-logos');
-  const heading = section?.querySelector('h2');
-  if (!rail || !heading || !rail.children.length) return;
-
-  const names = {
-    fa: ['برندهای قبلی', 'برندهای بعدی'],
-    en: ['Previous brands', 'Next brands'],
-    ar: ['العلامات السابقة', 'العلامات التالية'],
-    ru: ['Предыдущие бренды', 'Следующие бренды'],
-  };
-  const labels = names[document.documentElement.lang] || names.en;
-  const rtl = getComputedStyle(rail).direction === 'rtl';
-  const sign = rtl ? -1 : 1;
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const rail = document.querySelector('.final-home .clients .client-logos');
+  if (!rail || !rail.children.length) return;
+  const heading = rail.closest('.clients').querySelector('h2');
   heading.id ||= 'mataf-client-brands';
-  rail.id ||= 'mataf-brand-rail';
   rail.setAttribute('role', 'region');
   rail.setAttribute('aria-labelledby', heading.id);
-
-  const controls = document.createElement('div');
-  controls.className = 'brand-rail-controls';
-  controls.hidden = true;
-  [-1, 1].forEach((direction, index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.setAttribute('aria-label', labels[index]);
-    button.setAttribute('aria-controls', rail.id);
-    button.textContent = labels[index];
-    button.addEventListener('click', () => {
-      const max = rail.scrollWidth - rail.clientWidth;
-      const position = Math.abs(rail.scrollLeft);
-      const atEdge = direction > 0 ? position >= max - 2 : position <= 2;
-      const destination = atEdge ? (direction > 0 ? 0 : max) : position + direction * rail.clientWidth * .66;
-      rail.scrollTo({left: destination * sign, behavior: reduceMotion.matches ? 'instant' : 'smooth'});
-    });
-    controls.append(button);
-  });
-  rail.after(controls);
-
-  const syncOverflow = () => {
-    const scrollable = rail.scrollWidth > rail.clientWidth + 2;
-    controls.hidden = !scrollable;
-    rail.tabIndex = scrollable ? 0 : -1;
-  };
-  new ResizeObserver(syncOverflow).observe(rail);
-  new MutationObserver(syncOverflow).observe(rail, {childList: true});
-  syncOverflow();
+  rail.tabIndex = 0;
+  const track = document.createElement('div');
+  track.className = 'brand-carousel-track';
+  const group = document.createElement('div');
+  group.className = 'brand-carousel-group';
+  group.append(...rail.children);
+  const duplicate = group.cloneNode(true);
+  duplicate.setAttribute('aria-hidden', 'true');
+  duplicate.querySelectorAll('img').forEach(image => image.alt = '');
+  track.append(group, duplicate);
+  rail.append(track);
+  rail.classList.add('brand-carousel');
 })();
 
 (() => {
