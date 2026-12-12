@@ -334,3 +334,14 @@ a.mataf-action-button:focus-visible {outline:2px solid #f8ce20;outline-offset:3p
   .mid-growth-cta {flex-direction:column;align-items:flex-start;margin-block:16px 22px}
   .editorial-section-actions {justify-content:flex-start}
 }
+.mataf-footer .social-links img {width:22px;height:22px;filter:grayscale(1)}
+.final-home .client-logos img {
+  mix-blend-mode:normal;
+  filter:grayscale(1) brightness(0) invert(.83);
+  opacity:.86;
+  transition:filter .35s ease,opacity .35s ease;
+}
+.final-home .client-logos img:hover {filter:none;opacity:1}
+@media (prefers-reduced-motion: reduce) {
+  .final-home .client-logos img {transition:none}
+}

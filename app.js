@@ -161,7 +161,7 @@ if(career)career.addEventListener('submit', event => {
 
   const sheet = document.querySelector('link[href^="/mataf-demo/footer.css"]') || document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = root + 'footer.css?v=home-refine-1';
+  sheet.href = root + 'footer.css?v=brand-review-1';
   if (!sheet.isConnected) document.head.append(sheet);
 
   brand.classList.add('footer-intro');
@@ -178,7 +178,33 @@ if(career)career.addEventListener('submit', event => {
   }
   footer.id ||= 'bottom';
   const social = brand.querySelector('.social-links');
-  social?.querySelectorAll('button:disabled, a:not([href]), a[href="#"]').forEach(node=>node.remove());
+  if (social) {
+    social.querySelector('[aria-label="YouTube"]')?.remove();
+    const whatsapp = social.querySelector('button[aria-label="WhatsApp"]');
+    if (whatsapp) {
+      const anchor = document.createElement('a');
+      anchor.href = 'https://wa.me/971509877402';
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      anchor.setAttribute('aria-label', 'WhatsApp');
+      anchor.append(...whatsapp.childNodes);
+      whatsapp.replaceWith(anchor);
+    }
+    const pending = {
+      X: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.5 5.5 22H2.3l7.3-8.4L1.9 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/></svg>',
+      Bale: '<img src="/mataf-demo/a/bale-mark.svg" width="22" height="22" alt="">',
+    };
+    for (const [name, icon] of Object.entries(pending)) {
+      if (social.querySelector('[aria-label="' + name + '"]')) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.disabled = true;
+      button.title = name;
+      button.setAttribute('aria-label', name);
+      button.innerHTML = icon;
+      social.append(button);
+    }
+  }
 
   function contactDetails() {
     const list = document.createElement('ul');
@@ -231,7 +257,6 @@ if(career)career.addEventListener('submit', event => {
   }
   const directContact = document.querySelector('[data-connect-details]');
   directContact?.append(contactDetails());
-  const network = document.querySelector('.connect-network ul');
 
   const groups = [[0, 1, 2, 3], [4, 5], [6, 12, 7, 8, 9, 13], [14, 10, 11]];
   const columns = groups.map((indices, index) => {
@@ -266,7 +291,7 @@ if(career)career.addEventListener('submit', event => {
       postal.textContent = labels.postal;
       address.append(title, street, postal);
       nav.append(address);
-      if (social?.querySelector('a[href]')) nav.append(social);
+      if (social) nav.append(social);
       nav.append(contactDetails());
     }
     return nav;
@@ -300,7 +325,6 @@ if(career)career.addEventListener('submit', event => {
 
   top.replaceChildren(brand, ...columns);
 
-  network?.querySelectorAll('.connect-social-pending').forEach(node=>node.closest('li')?.remove());
 
   const [newsTitle, newsDescription, emailLabel, subscribe, preview] = labels.newsletter;
   const newsletter = document.createElement('section');
@@ -332,20 +356,6 @@ if(career)career.addEventListener('submit', event => {
   rail.setAttribute('role', 'region');
   rail.setAttribute('aria-labelledby', heading.id);
   rail.tabIndex = 0;
-  const pause = document.createElement('button');
-  pause.type = 'button';
-  pause.className = 'btn prototype-carousel-pause';
-  const labels = ({fa:['توقف حرکت','ادامه حرکت'],en:['Pause motion','Resume motion'],ar:['إيقاف الحركة','متابعة الحركة'],ru:['Приостановить движение','Продолжить движение']})[document.documentElement.lang];
-  pause.textContent = labels[0];
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const syncMotion = () => { pause.hidden = preference.matches; };
-  pause.addEventListener('click', () => {
-    const stopped = rail.classList.toggle('prototype-paused');
-    pause.textContent = labels[Number(stopped)];
-  });
-  rail.after(pause);
-  preference.addEventListener('change',syncMotion);
-  syncMotion();
   const track = document.createElement('div');
   track.className = 'brand-carousel-track';
   const group = document.createElement('div');

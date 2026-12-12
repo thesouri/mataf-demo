@@ -1,7 +1,5 @@
 [hidden] {display:none!important}
 :focus-visible {outline:2px solid #f8ce20;outline-offset:4px}
-.prototype-paused .brand-carousel-track {animation-play-state:paused}
-.prototype-carousel-pause {margin-block-start:10px;font-size:.85rem}
 .final-home .home-work-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 .home-work-grid a.home-project {min-height:250px;gap:8px}
 .home-work-grid a.home-project p {margin:0;text-align:center}
@@ -64,3 +62,11 @@
 .prototype-about-more {margin-block:14px;border:1px solid #ffffff25;border-radius:10px;padding:12px 16px}
 .prototype-about-more summary {color:#ebd17e;font-weight:700;cursor:pointer}
 .prototype-about-more .section {padding-block:18px}
+#prototype-service {display:grid;gap:8px;margin-block:14px}
+#prototype-service details {border:1px solid #ffffff30;border-radius:10px;background:#151412}
+#prototype-service summary {cursor:pointer;padding:12px 14px;font-weight:700;color:#f5e3a8}
+#prototype-service [data-service-count]:not(:empty) {margin-inline-start:8px;padding:2px 8px;border-radius:12px;background:#f8ce20;color:#151412}
+.prototype-service-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:7px;padding:0 10px 10px}
+.prototype-project .prototype-service-options label {display:flex;align-items:center;gap:8px;margin:0;padding:8px 10px;min-height:44px;border:1px solid #ffffff24;border-radius:7px;cursor:pointer}
+.prototype-service-options label:has(input:checked) {background:#f8ce2014;border-color:#f8ce20}
+.prototype-service-options input {width:17px;height:17px;flex:none;accent-color:#f8ce20}
