@@ -1,6 +1,9 @@
 (() => {
   const root = '/mataf-demo/';
-  const storageKey = 'mataf-promotion-draft-v1';
+  const draftId = crypto.randomUUID();
+  const channel = 'BroadcastChannel' in window ? new BroadcastChannel('mataf-offer-' + draftId) : null;
+  let draft;
+  if (channel) channel.onmessage = event => { if (draft && event.data === 'preview') channel.postMessage(draft); };
   const form = document.querySelector('#promotion-form');
   const fields = ['message','button','landingUrl','title','description','ctaLabel','ctaUrl'];
   const input = id => document.getElementById(id);
@@ -10,6 +13,9 @@
     data.enabled = input('enabled').checked;
     data.landingEnabled = input('landingEnabled').checked;
     data.campaign = input('campaign').value.trim();
+    data.startAt = input('startAt').value.trim();
+    data.endAt = input('endAt').value.trim();
+    data.pages = input('pages').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
     for (const field of fields) data.locales[lang][field] = input(field).value.trim();
   }
 
@@ -30,8 +36,8 @@
     input('mock-site').dir = ['fa','ar'].includes(lang) ? 'rtl' : 'ltr';
     for (const [id, field] of Object.entries({'mock-message':'message','mock-button':'button','mock-title':'title','mock-description':'description','mock-cta':'ctaLabel'})) input(id).textContent = entry[field];
     const local = lang === 'fa' ? root : root + lang + '/';
-    input('preview-link').href = local + '?promo-preview=1';
-    input('landing-link').href = local + 'offers/?campaign=' + encodeURIComponent(data.campaign) + '&promo-preview=1';
+    input('preview-link').href = local + '?promo-preview=1&draft='+draftId;
+    input('landing-link').href = local + 'offers/?campaign=' + encodeURIComponent(data.campaign) + '&promo-preview=1&draft='+draftId;
   }
 
   function validUrl(value, optional = false) {
@@ -45,6 +51,12 @@
   function prepare() {
     sync();
     if (!form.reportValidity()) return null;
+    const timestamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/;
+    const validDate = value => !value || timestamp.test(value) && Number.isFinite(Date.parse(value));
+    if (!validDate(data.startAt) || !validDate(data.endAt) || (data.startAt && data.endAt && Date.parse(data.startAt)>=Date.parse(data.endAt)) || data.pages.some(page=>!/^\/(?:[a-z0-9-]+\/)*$/.test(page))) {
+      input('editor-feedback').textContent = 'بازه زمانی یا قالب مسیرهای نمایش را بررسی کن.';
+      return null;
+    }
     for (const [locale, entry] of Object.entries(data.locales)) {
       if ((data.enabled && !data.landingEnabled && !entry.landingUrl) || fields.some(field => field !== 'landingUrl' && !entry[field]) || !validUrl(entry.ctaUrl) || !validUrl(entry.landingUrl, true)) {
         lang = locale;
@@ -59,9 +71,8 @@
   function save() {
     const json = prepare();
     if (!json) return null;
-    try { localStorage.setItem(storageKey,json); }
-    catch { input('editor-feedback').textContent = 'ذخیره در مرورگر ممکن نیست.'; return null; }
-    input('editor-feedback').textContent = 'پیش‌نمایش ذخیره شد. برای انتشار عمومی، تنظیمات را در گیت‌هاب ثبت کن.';
+    draft = JSON.parse(json);
+    input('editor-feedback').textContent = 'پیش‌نمایش آماده است. با بستن پنل، تغییرات آزمایشی از بین می‌روند.';
     return json;
   }
 
@@ -69,9 +80,11 @@
     if (!response.ok) throw new Error();
     return response.json();
   }).then(published => {
-    input('publication-status').textContent = published.enabled ? 'نسخه عمومی: فعال' : 'نسخه عمومی: غیرفعال';
-    try { data = JSON.parse(localStorage.getItem(storageKey)) || published; } catch { data = published; }
-    if (!data.locales?.fa || !data.locales?.en || !data.locales?.ar || !data.locales?.ru) data = published;
+    input('publication-status').textContent = published.enabled ? 'تنظیمات نمونه: فعال' : 'تنظیمات نمونه: غیرفعال';
+    data = structuredClone(published);
+    input('startAt').value = data.startAt || '';
+    input('endAt').value = data.endAt || '';
+    input('pages').value = (data.pages || []).join('\n');
     input('enabled').checked = data.enabled;
     input('landingEnabled').checked = data.landingEnabled !== false;
     input('campaign').value = data.campaign;
@@ -86,7 +99,7 @@
   input('copy-config').addEventListener('click',async () => {
     const json = save();
     if (!json) return;
-    try { await navigator.clipboard.writeText(json);input('editor-feedback').textContent = 'تنظیمات کپی شد؛ فایل گیت‌هاب را با آن جایگزین کن.'; }
+    try { await navigator.clipboard.writeText(json);input('editor-feedback').textContent = 'تنظیمات آزمایشی کپی شد.'; }
     catch { input('editor-feedback').textContent = 'کپی ممکن نشد؛ از دکمه دانلود فایل استفاده کن.'; }
   });
   input('download-config').addEventListener('click',() => {
@@ -96,6 +109,6 @@
     const link = document.createElement('a');
     link.href=url;link.download='promotions.json';link.click();
     setTimeout(() => URL.revokeObjectURL(url),1000);
-    input('editor-feedback').textContent = 'فایل تنظیمات برای انتشار آماده شد.';
+    input('editor-feedback').textContent = 'فایل تنظیمات آزمایشی آماده شد.';
   });
 })();

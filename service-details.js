@@ -98,7 +98,7 @@
     })
     .then(({labels, services}) => {
       const panelAnchor = main.querySelector('.service-hero, .market-hero');
-      if (panelAnchor && services[pageSlug]) {
+      if (panelAnchor && services[pageSlug] && pageSlug !== 'research') {
         const panel = brief(pageSlug, services[pageSlug], labels, true);
         const firstLink = main.querySelector('.service-hero .actions a, .market-hero .actions a[href*="/contact/"]');
         if (firstLink) {

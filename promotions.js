@@ -25,25 +25,37 @@
   }
 
   async function config() {
-    if (preview) {
-      try {
-        const draft = localStorage.getItem('mataf-promotion-draft-v1');
-        if (draft) return JSON.parse(draft);
-      } catch {}
+    if (preview && params.has('draft') && 'BroadcastChannel' in window) {
+      const draft = await new Promise(resolve => {
+        const channel = new BroadcastChannel('mataf-offer-' + params.get('draft'));
+        const finish = value => {clearTimeout(timer);channel.close();resolve(value);};
+        const timer = setTimeout(()=>finish(null),1000);
+        channel.onmessage = event => finish(event.data);
+        channel.postMessage('preview');
+      });
+      if (draft) return draft;
     }
     const response = await fetch(root + 'promotions.json', {cache:'no-store'});
     if (!response.ok) throw new Error('Offer unavailable');
     return response.json();
   }
 
+  function inWindow(data) {
+    const now = Date.now();
+    const start = data.startAt ? Date.parse(data.startAt) : -Infinity;
+    const end = data.endAt ? Date.parse(data.endAt) : Infinity;
+    return start <= now && now < end;
+  }
+
   function showLanding(data, entry) {
     if (!campaignPage) return;
     head?.querySelectorAll('.links a[aria-current="page"]').forEach(link => link.removeAttribute('aria-current'));
-    const isCurrent = data?.landingEnabled !== false && entry?.title && (!params.has('campaign') || params.get('campaign') === data.campaign);
+    const isCurrent = data?.landingEnabled !== false && entry?.title && inWindow(data) && (!params.has('campaign') || params.get('campaign') === data.campaign);
     const title = campaignPage.querySelector('h1');
     const description = campaignPage.querySelector('[data-promotion-description]');
     const action = campaignPage.querySelector('[data-promotion-action]');
     if (isCurrent) {
+      campaignPage.querySelector('.offer-kicker').textContent = entry.prototypeLabel || copy[0];
       title.textContent = entry.title;
       description.textContent = entry.description || '';
       action.textContent = entry.ctaLabel || copy[2];
@@ -60,6 +72,8 @@
 
   function showBar(data, entry) {
     if (!head || campaignPage || data?.enabled !== true || !entry?.message || !entry?.button) return;
+    const page = '/' + location.pathname.slice(local.length).replace(/index\.html$/,'');
+    if (!inWindow(data) || (data.pages?.length && !data.pages.includes(page))) return;
     if (data.landingEnabled === false && !destination(entry.landingUrl)) return;
     const bar = document.createElement('div');
     bar.className = 'promotion-bar';
@@ -69,11 +83,11 @@
     message.textContent = entry.message;
     const label = document.createElement('span');
     label.className = 'promotion-bar-label';
-    label.textContent = preview ? copy[3] : copy[0];
+    label.textContent = preview ? copy[3] : (entry.prototypeLabel || copy[0]);
     const action = document.createElement('a');
     action.className = 'promotion-bar-action';
     action.textContent = entry.button;
-    action.href = destination(entry.landingUrl) || local + 'offers/?campaign=' + encodeURIComponent(data.campaign) + (preview ? '&promo-preview=1' : '');
+    action.href = destination(entry.landingUrl) || local + 'offers/?campaign=' + encodeURIComponent(data.campaign) + (preview ? '&promo-preview=1&draft=' + encodeURIComponent(params.get('draft') || '') : '');
     wrap.append(label, message, action);
     bar.append(wrap);
     head.prepend(bar);

@@ -9,8 +9,9 @@
       "landingUrl": "",
       "title": "حرکت بعدی کسب‌وکارت از یک گفت‌وگو شروع می‌شود.",
       "description": "در یک جلسه تخصصی رایگان، مسئله کسب‌وکارت، فرصت‌های رشد و مسیر مناسب همکاری را بررسی می‌کنیم.",
-      "ctaLabel": "رزرو مشاوره تخصصی رایگان",
-      "ctaUrl": "/mataf-demo/contact/?mode=meeting#project-form"
+      "ctaLabel": "درخواست جلسهٔ آشنایی",
+      "ctaUrl": "/mataf-demo/contact/?mode=meeting#project-form",
+      "prototypeLabel": "پیشنهاد نمایشی"
     },
     "en": {
       "message": "Free expert consultation for your business’s next move",
@@ -18,8 +19,9 @@
       "landingUrl": "",
       "title": "Your next move starts with a conversation.",
       "description": "In a free expert consultation, we explore your business challenge, growth opportunities and the right path forward.",
-      "ctaLabel": "Book a free consultation",
-      "ctaUrl": "/mataf-demo/en/contact/?mode=meeting#project-form"
+      "ctaLabel": "Request an introductory meeting",
+      "ctaUrl": "/mataf-demo/en/contact/?mode=meeting#project-form",
+      "prototypeLabel": "Demo offer"
     },
     "ar": {
       "message": "استشارة تخصصية مجانية من مطاف لخطوة أعمالك التالية",
@@ -27,8 +29,9 @@
       "landingUrl": "",
       "title": "خطوتك التالية تبدأ بحوار.",
       "description": "نناقش تحدي أعمالك وفرص النمو ومسار التعاون المناسب في استشارة تخصصية مجانية.",
-      "ctaLabel": "احجز استشارة مجانية",
-      "ctaUrl": "/mataf-demo/ar/contact/?mode=meeting#project-form"
+      "ctaLabel": "اطلب لقاءً تعارفياً",
+      "ctaUrl": "/mataf-demo/ar/contact/?mode=meeting#project-form",
+      "prototypeLabel": "عرض تجريبي"
     },
     "ru": {
       "message": "Бесплатная консультация для следующего шага вашего бизнеса",
@@ -36,8 +39,14 @@
       "landingUrl": "",
       "title": "Следующий шаг начинается с разговора.",
       "description": "На бесплатной консультации мы обсудим вашу бизнес-задачу, возможности роста и подходящий путь развития.",
-      "ctaLabel": "Записаться на консультацию",
-      "ctaUrl": "/mataf-demo/ru/contact/?mode=meeting#project-form"
+      "ctaLabel": "Запросить ознакомительную встречу",
+      "ctaUrl": "/mataf-demo/ru/contact/?mode=meeting#project-form",
+      "prototypeLabel": "Демонстрационное предложение"
     }
-  }
+  },
+  "startAt": "",
+  "endAt": "",
+  "pages": [
+    "/"
+  ]
 }

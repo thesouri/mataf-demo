@@ -28,6 +28,9 @@
           <label for="campaign">شناسه کمپین</label>
           <input id="campaign" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="64" dir="ltr" placeholder="spring-offer">
           <small>برای هر کمپین جدید یک شناسه متفاوت وارد کن.</small>
+          <label for="startAt">شروع نمایش (اختیاری، با منطقه زمانی)</label><input id="startAt" dir="ltr" placeholder="2026-12-20T09:00:00+03:30">
+          <label for="endAt">پایان نمایش (اختیاری، با منطقه زمانی)</label><input id="endAt" dir="ltr" placeholder="2026-12-22T21:00:00+03:30">
+          <label for="pages">مسیرهای نمایش، هر مسیر در یک خط (خالی یعنی همه صفحات)</label><textarea id="pages" dir="ltr" rows="2" placeholder="/&#10;/services/"></textarea>
           <h2>محتوای پروموشن</h2>
           <div class="locale-tabs" role="group" aria-label="زبان پیشنهاد">
             <button type="button" data-locale="fa" aria-pressed="true">فارسی</button>
@@ -53,17 +56,17 @@
             <div class="mock-landing"><span>پیشنهاد مطاف</span><h3 id="mock-title"></h3><p id="mock-description"></p><span class="mock-cta" id="mock-cta"></span></div>
           </div>
           <div class="editor-actions">
-            <button type="submit" class="btn yellow">ذخیره پیش‌نمایش</button>
+            <button type="submit" class="btn yellow">به‌روزرسانی پیش‌نمایش</button>
             <a class="btn" id="preview-link" href="/mataf-demo/?promo-preview=1" target="_blank" rel="noopener">پیش‌نمایش سایت</a>
             <a class="btn" id="landing-link" href="/mataf-demo/offers/?promo-preview=1" target="_blank" rel="noopener">پیش‌نمایش لندینگ</a>
           </div>
           <hr>
-          <h2>انتشار نسخه عمومی</h2>
-          <p>تغییرات پیش‌نمایش در همین مرورگر ذخیره می‌شوند. برای اعمال روی سایت عمومی، تنظیمات را کپی کن و در فایل انتشار گیت‌هاب جایگزین و ثبت کن.</p>
+          <h2>خروجی تنظیمات آزمایشی</h2>
+          <p>پیش‌نمایش تا وقتی این صفحه باز است در دسترس است. از تنظیمات آزمایشی می‌توانی فایل تحویل بگیری.</p>
           <div class="editor-actions">
-            <button type="button" id="copy-config" class="btn yellow">کپی تنظیمات انتشار</button>
+            <button type="button" id="copy-config" class="btn yellow">کپی تنظیمات</button>
             <button type="button" id="download-config" class="btn">دانلود فایل</button>
-            <a class="btn" href="https://github.com/thesouri/mataf-demo/edit/main/promotions.json" target="_blank" rel="noopener">انتشار در گیت‌هاب</a>
+            
           </div>
           <p id="editor-feedback" role="status" aria-live="polite"></p>
         </div>
