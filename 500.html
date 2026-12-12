@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090909">
 <title>در باز کردن صفحه مشکلی پیش آمد | مطاف</title>
 <link rel="icon" href="/mataf-demo/a/brand-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/mataf-demo/errors.css?v=simorgh-png-1">
+<link rel="stylesheet" href="/mataf-demo/errors.css?v=simorgh-final">
 </head>
 <body>
 <header class="wrap error-header">
@@ -16,12 +16,12 @@
 </header>
 <main class="wrap error-layout">
 <section class="error-story" aria-labelledby="heading">
-<p class="error-kicker"><span class="code" dir="ltr">500</span><span id="kicker">در مسیر سیمرغ</span></p>
+<p class="error-kicker" id="kicker">در مسیر سیمرغ</p>
+<p class="code" dir="ltr">500</p>
 <h1 id="heading">در باز کردن صفحه مشکلی پیش آمد</h1>
-<p id="message">صفحه را دوباره بارگذاری کن. اگر مشکل ادامه داشت، از راه‌های زیر با مطاف در تماس باش.</p>
+<p id="message">می‌توانی از صفحه اصلی مسیرت را ادامه بدهی یا از راه‌های زیر با مطاف در تماس باشی.</p>
 <div class="actions">
-<button id="back" class="primary" type="button">تلاش دوباره</button>
-<a id="home" href="/mataf-demo/">بازگشت به صفحه اصلی</a>
+<a id="home" class="primary" href="/mataf-demo/">بازگشت به صفحه اصلی</a>
 </div>
 <nav id="routes" class="routes" aria-label="مسیرهای پیشنهادی">
 <a id="services" href="/mataf-demo/services/">خدمات مطاف</a>
@@ -34,10 +34,10 @@
 <script>
 const base='/mataf-demo/';
 const words={
-fa:['مطاف','در باز کردن صفحه مشکلی پیش آمد','صفحه را دوباره بارگذاری کن. اگر مشکل ادامه داشت، از راه‌های زیر با مطاف در تماس باش.','بازگشت به صفحه اصلی','صفحهٔ قبل','خدمات مطاف','نمونه‌کارها','از مسئله‌ات بگو','زبان','مسیرهای پیشنهادی'],
-en:['Mataf','Something went wrong','Reload the page. If the problem persists, use the links below to reach Mataf.','Back to homepage','Previous page','Our services','Selected work','Tell us your challenge','Language','Suggested destinations'],
-ar:['مطاف','حدث خطأ أثناء فتح الصفحة','أعد تحميل الصفحة. إذا استمرت المشكلة، استخدم الروابط أدناه للتواصل معنا.','العودة إلى الرئيسية','الصفحة السابقة','خدمات مطاف','أعمالنا','أخبرنا عن تحديك','اللغة','المسارات المقترحة'],
-ru:['Mataf','Не удалось открыть страницу','Перезагрузите страницу. Если ошибка повторится, свяжитесь с Mataf.','На главную','Предыдущая страница','Услуги','Наши проекты','Расскажите о задаче','Язык','Рекомендуемые разделы']};
+fa:['مطاف','در باز کردن صفحه مشکلی پیش آمد','می‌توانی از صفحه اصلی مسیرت را ادامه بدهی یا از راه‌های زیر با مطاف در تماس باشی.','بازگشت به صفحه اصلی','صفحهٔ قبل','خدمات مطاف','نمونه‌کارها','از مسئله‌ات بگو','زبان','مسیرهای پیشنهادی'],
+en:['Mataf','Something went wrong','Return to the homepage or use the links below to reach Mataf.','Back to homepage','Previous page','Our services','Selected work','Tell us your challenge','Language','Suggested destinations'],
+ar:['مطاف','حدث خطأ أثناء فتح الصفحة','عُد إلى الرئيسية أو تواصل مع مطاف عبر الروابط أدناه.','العودة إلى الرئيسية','الصفحة السابقة','خدمات مطاف','أعمالنا','أخبرنا عن تحديك','اللغة','المسارات المقترحة'],
+ru:['Mataf','Не удалось открыть страницу','Вернитесь на главную или свяжитесь с Mataf по ссылкам ниже.','На главную','Предыдущая страница','Услуги','Наши проекты','Расскажите о задаче','Язык','Рекомендуемые разделы']};
 const byId=id=>document.getElementById(id);
 const locale=byId('locale');
 function render(lang){
@@ -47,9 +47,8 @@ function render(lang){
  document.documentElement.dir=(lang==='fa'||lang==='ar')?'rtl':'ltr';
  document.title=copy[1]+' | '+copy[0];
  byId('kicker').textContent=({fa:'در مسیر سیمرغ',en:'On the Simorgh’s path',ar:'على درب السيمرغ',ru:'На пути Симурга'})[lang];
- for(const [i,id] of ['brand-name','heading','message','home','back','services','work','contact'].entries())byId(id).textContent=copy[i];
+ for(const [i,id] of ['brand-name','heading','message','home',null,'services','work','contact'].entries())if(id)byId(id).textContent=copy[i];
  for(const [id,path] of [['brand',''],['home',''],['services','services/'],['work','work/'],['contact','contact/#project-form']])byId(id).href=prefix+path;
- byId('back').textContent=({fa:'تلاش دوباره',en:'Try again',ar:'حاول مجدداً',ru:'Повторить попытку'})[lang];
  locale.value=lang;
  locale.setAttribute('aria-label',copy[8]);
  byId('routes').setAttribute('aria-label',copy[9]);
@@ -57,7 +56,6 @@ function render(lang){
 const requested=location.pathname.slice(base.length).split('/')[0];
 render(['en','ar','ru'].includes(requested)?requested:'fa');
 locale.addEventListener('change',()=>render(locale.value));
-byId('back').onclick=()=>location.reload();
 </script>
 </body>
 </html>
