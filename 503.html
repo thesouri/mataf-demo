@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#090909">
+<title>صفحه موقتاً در دسترس نیست | مطاف</title>
+<link rel="icon" href="/mataf-demo/a/brand-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/mataf-demo/errors.css?v=simorgh-1">
+</head>
+<body>
+<header class="wrap error-header">
+<a class="brand" id="brand" href="/mataf-demo/"><img src="/mataf-demo/a/brand-icon.svg" alt="" width="32" height="32"><span id="brand-name">مطاف</span></a>
+<select id="locale" aria-label="زبان"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="ru">Русский</option></select>
+</header>
+<main class="wrap error-layout">
+<section class="error-story" aria-labelledby="heading">
+<p class="error-kicker" id="kicker">در مسیر سیمرغ</p>
+<h1 id="heading">صفحه موقتاً در دسترس نیست</h1>
+<p id="message">کمی بعد دوباره تلاش کن. برای گفت‌وگو با مطاف می‌توانی از مسیرهای زیر استفاده کنی.</p>
+<div class="actions">
+<a id="home" class="primary" href="/mataf-demo/">بازگشت به خانه</a>
+<button id="back" type="button">تلاش دوباره</button>
+</div>
+<nav id="routes" class="routes" aria-label="مسیرهای پیشنهادی">
+<a id="services" href="/mataf-demo/services/">خدمات مطاف</a>
+<a id="work" href="/mataf-demo/work/">نمونه‌کارها</a>
+<a id="contact" href="/mataf-demo/contact/">از مسئله‌ات بگو</a>
+</nav>
+</section>
+<div class="error-art" aria-hidden="true"><img src="/mataf-demo/a/error-simorgh.webp" alt="" width="640" height="800"><span class="code">503</span></div>
+</main>
+<script>
+const base='/mataf-demo/';
+const words={
+fa:['مطاف','صفحه موقتاً در دسترس نیست','کمی بعد دوباره تلاش کن. برای گفت‌وگو با مطاف می‌توانی از مسیرهای زیر استفاده کنی.','بازگشت به خانه','صفحهٔ قبل','خدمات مطاف','نمونه‌کارها','از مسئله‌ات بگو','زبان','مسیرهای پیشنهادی'],
+en:['Mataf','This page is temporarily unavailable','Try again in a little while, or use the links below to reach Mataf.','Back to homepage','Previous page','Our services','Selected work','Tell us your challenge','Language','Suggested destinations'],
+ar:['مطاف','الصفحة غير متاحة مؤقتاً','حاول مرة أخرى بعد قليل أو تواصل معنا عبر الروابط أدناه.','العودة إلى الرئيسية','الصفحة السابقة','خدمات مطاف','أعمالنا','أخبرنا عن تحديك','اللغة','المسارات المقترحة'],
+ru:['Mataf','Страница временно недоступна','Попробуйте чуть позже или свяжитесь с Mataf по ссылкам ниже.','На главную','Предыдущая страница','Услуги','Наши проекты','Расскажите о задаче','Язык','Рекомендуемые разделы']};
+const byId=id=>document.getElementById(id);
+const locale=byId('locale');
+function render(lang){
+ const copy=words[lang];
+ const prefix=base+(lang==='fa'?'':lang+'/');
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang==='fa'||lang==='ar')?'rtl':'ltr';
+ document.title=copy[1]+' | '+copy[0];
+ byId('kicker').textContent=({fa:'در مسیر سیمرغ',en:'On the Simorgh’s path',ar:'على درب السيمرغ',ru:'На пути Симурга'})[lang];
+ for(const [i,id] of ['brand-name','heading','message','home','back','services','work','contact'].entries())byId(id).textContent=copy[i];
+ for(const [id,path] of [['brand',''],['home',''],['services','services/'],['work','work/'],['contact','contact/#project-form']])byId(id).href=prefix+path;
+ byId('back').textContent=({fa:'تلاش دوباره',en:'Try again',ar:'حاول مجدداً',ru:'Повторить попытку'})[lang];
+ locale.value=lang;
+ locale.setAttribute('aria-label',copy[8]);
+ byId('routes').setAttribute('aria-label',copy[9]);
+}
+const requested=location.pathname.slice(base.length).split('/')[0];
+render(['en','ar','ru'].includes(requested)?requested:'fa');
+locale.addEventListener('change',()=>render(locale.value));
+byId('back').onclick=()=>location.reload();
+</script>
+</body>
+</html>

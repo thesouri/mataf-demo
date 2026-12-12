@@ -7,42 +7,18 @@
 <meta name="theme-color" content="#090909">
 <title>صفحه پیدا نشد | مطاف</title>
 <link rel="icon" href="/mataf-demo/a/brand-icon.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:Mataf;src:url('/mataf-demo/a/font') format('truetype');font-display:swap}
-:root{color-scheme:dark;--gold:#f5ce35;--muted:#c5c2b9}
-*{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f6f4ed;font:16px/1.8 Mataf,system-ui,sans-serif}
-.wrap{width:min(100% - 36px,1060px);margin-inline:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:20px;border-bottom:1px solid #ffffff24}
-.brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700}
-.brand img{width:32px;height:32px}
-select{font:inherit;background:#171717;color:#fff;border:1px solid #ffffff46;padding:6px 9px;border-radius:8px;min-height:44px}
-main{min-height:75svh;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:24px;padding-block:48px}
-h1{font-size:clamp(34px,6vw,65px);line-height:1.2;margin:8px 0 16px}
-p{max-width:49ch;margin:0;color:var(--muted)}
-.actions,.routes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.actions a,.actions button,.routes a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border-radius:9px;font:inherit;text-decoration:none;color:inherit;border:1px solid #ffffff35;background:#151515;cursor:pointer}
-.actions .primary{background:var(--gold);color:#17130a;border-color:var(--gold);font-weight:750}
-.actions [hidden]{display:none}
-.routes a{background:transparent}
-.actions a:hover,.actions button:hover,.routes a:hover{border-color:var(--gold)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.orbit{aspect-ratio:1.2;position:relative;display:grid;place-items:center;isolation:isolate;color:var(--gold)}
-.orbit::before,.orbit::after{content:"";position:absolute;inset:23% 4%;border:1px solid #f5ce3555;border-radius:50%;transform:rotate(-25deg);z-index:-1}
-.orbit::after{inset:27% 10%;transform:rotate(21deg);border-color:#f5ce3526}
-.code{font:750 clamp(76px,15vw,184px)/1 system-ui,sans-serif;letter-spacing:-.08em;direction:ltr}
-@media(max-width:680px){main{grid-template-columns:1fr;gap:20px;padding-block:26px 40px}.orbit{grid-row:1;aspect-ratio:auto;min-height:130px}.code{font-size:90px}}
-</style>
+<link rel="stylesheet" href="/mataf-demo/errors.css?v=simorgh-1">
 </head>
 <body>
-<header class="wrap">
+<header class="wrap error-header">
 <a class="brand" id="brand" href="/mataf-demo/"><img src="/mataf-demo/a/brand-icon.svg" alt="" width="32" height="32"><span id="brand-name">مطاف</span></a>
 <select id="locale" aria-label="زبان"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="ru">Русский</option></select>
 </header>
-<main class="wrap">
-<section aria-labelledby="heading">
+<main class="wrap error-layout">
+<section class="error-story" aria-labelledby="heading">
+<p class="error-kicker" id="kicker">در مسیر سیمرغ</p>
 <h1 id="heading">صفحه پیدا نشد</h1>
-<p id="message">ممکن است نشانی تغییر کرده باشد. از صفحهٔ اصلی یا یکی از مسیرهای زیر ادامه بده.</p>
+<p id="message">شاید نشانی تغییر کرده باشد. از صفحه اصلی، خدمات یا نمونه‌کارهای مطاف راهت را ادامه بده.</p>
 <div class="actions">
 <a id="home" class="primary" href="/mataf-demo/">بازگشت به خانه</a>
 <button id="back" type="button" hidden>صفحهٔ قبل</button>
@@ -50,18 +26,18 @@ p{max-width:49ch;margin:0;color:var(--muted)}
 <nav id="routes" class="routes" aria-label="مسیرهای پیشنهادی">
 <a id="services" href="/mataf-demo/services/">خدمات مطاف</a>
 <a id="work" href="/mataf-demo/work/">نمونه‌کارها</a>
-<a id="contact" href="/mataf-demo/contact/">تماس با مطاف</a>
+<a id="contact" href="/mataf-demo/contact/">از مسئله‌ات بگو</a>
 </nav>
 </section>
-<div class="orbit" aria-hidden="true"><span class="code">404</span></div>
+<div class="error-art" aria-hidden="true"><img src="/mataf-demo/a/error-simorgh.webp" alt="" width="640" height="800"><span class="code">404</span></div>
 </main>
 <script>
 const base='/mataf-demo/';
 const words={
-fa:['مطاف','صفحه پیدا نشد','ممکن است نشانی تغییر کرده باشد. از صفحهٔ اصلی یا یکی از مسیرهای زیر ادامه بده.','بازگشت به خانه','صفحهٔ قبل','خدمات مطاف','نمونه‌کارها','تماس با مطاف','زبان','مسیرهای پیشنهادی'],
-en:['Mataf','We couldn’t find that page','The address may have changed. Start from the homepage or choose a destination below.','Back to homepage','Previous page','Our services','Selected work','Contact Mataf','Language','Suggested destinations'],
-ar:['مطاف','لم نجد هذه الصفحة','ربما تغيّر عنوان الصفحة. يمكنك العودة إلى الرئيسية أو اختيار أحد المسارات أدناه.','العودة إلى الرئيسية','الصفحة السابقة','خدمات مطاف','أعمالنا','تواصل مع مطاف','اللغة','المسارات المقترحة'],
-ru:['Mataf','Страница не найдена','Возможно, адрес изменился. Вернитесь на главную или выберите раздел ниже.','На главную','Предыдущая страница','Услуги','Наши проекты','Связаться с Mataf','Язык','Рекомендуемые разделы']};
+fa:['مطاف','صفحه پیدا نشد','شاید نشانی تغییر کرده باشد. از صفحه اصلی، خدمات یا نمونه‌کارهای مطاف راهت را ادامه بده.','بازگشت به خانه','صفحهٔ قبل','خدمات مطاف','نمونه‌کارها','از مسئله‌ات بگو','زبان','مسیرهای پیشنهادی'],
+en:['Mataf','We couldn’t find that page','The address may have changed. Start from the homepage or choose a destination below.','Back to homepage','Previous page','Our services','Selected work','Tell us your challenge','Language','Suggested destinations'],
+ar:['مطاف','لم نجد هذه الصفحة','ربما تغيّر عنوان الصفحة. يمكنك العودة إلى الرئيسية أو اختيار أحد المسارات أدناه.','العودة إلى الرئيسية','الصفحة السابقة','خدمات مطاف','أعمالنا','أخبرنا عن تحديك','اللغة','المسارات المقترحة'],
+ru:['Mataf','Страница не найдена','Возможно, адрес изменился. Вернитесь на главную или выберите раздел ниже.','На главную','Предыдущая страница','Услуги','Наши проекты','Расскажите о задаче','Язык','Рекомендуемые разделы']};
 const byId=id=>document.getElementById(id);
 const locale=byId('locale');
 function render(lang){
@@ -70,8 +46,9 @@ function render(lang){
  document.documentElement.lang=lang;
  document.documentElement.dir=(lang==='fa'||lang==='ar')?'rtl':'ltr';
  document.title=copy[1]+' | '+copy[0];
+ byId('kicker').textContent=({fa:'در مسیر سیمرغ',en:'On the Simorgh’s path',ar:'على درب السيمرغ',ru:'На пути Симурга'})[lang];
  for(const [i,id] of ['brand-name','heading','message','home','back','services','work','contact'].entries())byId(id).textContent=copy[i];
- for(const [id,path] of [['brand',''],['home',''],['services','services/'],['work','work/'],['contact','contact/']])byId(id).href=prefix+path;
+ for(const [id,path] of [['brand',''],['home',''],['services','services/'],['work','work/'],['contact','contact/#project-form']])byId(id).href=prefix+path;
  locale.value=lang;
  locale.setAttribute('aria-label',copy[8]);
  byId('routes').setAttribute('aria-label',copy[9]);

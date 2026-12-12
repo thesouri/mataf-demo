@@ -55,6 +55,11 @@
     const description = campaignPage.querySelector('[data-promotion-description]');
     const action = campaignPage.querySelector('[data-promotion-action]');
     if (isCurrent) {
+      const customLanding = destination(entry.landingUrl);
+      if (!preview && customLanding && new URL(customLanding).pathname !== location.pathname) {
+        location.replace(customLanding);
+        return;
+      }
       campaignPage.querySelector('.offer-kicker').textContent = entry.prototypeLabel || copy[0];
       title.textContent = entry.title;
       description.textContent = entry.description || '';

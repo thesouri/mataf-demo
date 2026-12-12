@@ -562,9 +562,9 @@ if (/^\/mataf-demo\/(?:en\/|ar\/|ru\/)?services\/[^/]+\/(?:index\.html)?$/.test(
   if (!head) return;
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = '/mataf-demo/promotions.css?v=1';
+  style.href = '/mataf-demo/promotions.css?v=yalda-1';
   document.head.append(style);
   const script = document.createElement('script');
-  script.src = '/mataf-demo/promotions.js?v=1';
+  script.src = '/mataf-demo/promotions.js?v=yalda-1';
   document.head.append(script);
 })();

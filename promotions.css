@@ -24,3 +24,11 @@ html.has-promotion-header {scroll-padding-top:calc(var(--promotion-header-height
 }
 .offer-shell[hidden] {display:none}
 .offer-content [data-promotion-description][hidden] {display:none}
+
+.promotion-bar:has(.promotion-bar-action[href*="/offers/yalda/"]) {
+  background:#641f30;border-color:#a4505e;color:#ffe5a0;
+}
+.promotion-bar:has(.promotion-bar-action[href*="/offers/yalda/"]) p {color:#fff3e7}
+.promotion-bar:has(.promotion-bar-action[href*="/offers/yalda/"]) .promotion-bar-label {border-color:#f6d47855}
+.promotion-bar-action[href*="/offers/yalda/"] {background:#f8ce59;border-color:#f8ce59;color:#241317}
+.promotion-bar-action[href*="/offers/yalda/"]:hover {background:#ffe5a0;color:#241317}

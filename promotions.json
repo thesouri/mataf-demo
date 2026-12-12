@@ -1,51 +1,51 @@
 {
   "enabled": true,
   "landingEnabled": true,
-  "campaign": "expert-consultation",
+  "campaign": "yalda-1405",
   "locales": {
     "fa": {
-      "message": "برای حرکت بعدی کسب‌وکارت، مشاوره تخصصی رایگان مطاف",
-      "button": "مشاهده پیشنهاد",
-      "landingUrl": "",
-      "title": "حرکت بعدی کسب‌وکارت از یک گفت‌وگو شروع می‌شود.",
-      "description": "در یک جلسه تخصصی رایگان، مسئله کسب‌وکارت، فرصت‌های رشد و مسیر مناسب همکاری را بررسی می‌کنیم.",
-      "ctaLabel": "درخواست جلسهٔ آشنایی",
-      "ctaUrl": "/mataf-demo/contact/?mode=meeting#project-form",
-      "prototypeLabel": "پیشنهاد مطاف"
+      "message": "برای فروش یلدا برنامه داری؟ کمپین و پیشنهادت را با مطاف طراحی کن.",
+      "button": "همراهی در یلدا",
+      "landingUrl": "/mataf-demo/offers/yalda/",
+      "title": "یلدا را به شروع فروش فصل تبدیل کن",
+      "description": "مطاف برای یلدا، از انتخاب پیشنهاد و نوشتن پیام تا اجرای کمپین و سنجش فروش، کنار کسب‌وکارت می‌ماند.",
+      "ctaLabel": "از مسئله‌ات بگو",
+      "ctaUrl": "/mataf-demo/contact/?mode=meeting&from=yalda#project-form",
+      "prototypeLabel": "کمپین یلدای مطاف"
     },
     "en": {
-      "message": "Free expert consultation for your business’s next move",
-      "button": "Explore offer",
-      "landingUrl": "",
-      "title": "Your next move starts with a conversation.",
-      "description": "In a free expert consultation, we explore your business challenge, growth opportunities and the right path forward.",
-      "ctaLabel": "Request an introductory meeting",
-      "ctaUrl": "/mataf-demo/en/contact/?mode=meeting#project-form",
-      "prototypeLabel": "Mataf offer"
+      "message": "Planning a Yalda promotion? Shape your campaign with Mataf.",
+      "button": "Explore the Yalda campaign",
+      "landingUrl": "/mataf-demo/en/offers/yalda/",
+      "title": "Make Yalda the start of your next sales season",
+      "description": "Mataf helps you shape your Yalda offer, write the campaign message, launch it and measure sales.",
+      "ctaLabel": "Tell us your challenge",
+      "ctaUrl": "/mataf-demo/en/contact/?mode=meeting&from=yalda#project-form",
+      "prototypeLabel": "Mataf Yalda campaign"
     },
     "ar": {
-      "message": "استشارة تخصصية مجانية من مطاف لخطوة أعمالك التالية",
-      "button": "عرض العرض",
-      "landingUrl": "",
-      "title": "خطوتك التالية تبدأ بحوار.",
-      "description": "نناقش تحدي أعمالك وفرص النمو ومسار التعاون المناسب في استشارة تخصصية مجانية.",
-      "ctaLabel": "اطلب لقاءً تعارفياً",
-      "ctaUrl": "/mataf-demo/ar/contact/?mode=meeting#project-form",
-      "prototypeLabel": "عرض مطاف"
+      "message": "هل تخطط لعرض يلدا؟ صمّم حملتك مع مطاف.",
+      "button": "استكشف حملة يلدا",
+      "landingUrl": "/mataf-demo/ar/offers/yalda/",
+      "title": "اجعل يلدا بداية موسم مبيعات جديد",
+      "description": "ترافقك مطاف في حملة يلدا، من تصميم العرض وصياغة الرسالة إلى التنفيذ وقياس المبيعات.",
+      "ctaLabel": "أخبرنا عن تحديك",
+      "ctaUrl": "/mataf-demo/ar/contact/?mode=meeting&from=yalda#project-form",
+      "prototypeLabel": "حملة يلدا من مطاف"
     },
     "ru": {
-      "message": "Бесплатная консультация для следующего шага вашего бизнеса",
-      "button": "Посмотреть предложение",
-      "landingUrl": "",
-      "title": "Следующий шаг начинается с разговора.",
-      "description": "На бесплатной консультации мы обсудим вашу бизнес-задачу, возможности роста и подходящий путь развития.",
-      "ctaLabel": "Запросить ознакомительную встречу",
-      "ctaUrl": "/mataf-demo/ru/contact/?mode=meeting#project-form",
-      "prototypeLabel": "Предложение Mataf"
+      "message": "Готовите предложение к Ялде? Разработайте кампанию с Mataf.",
+      "button": "Кампания к Ялде",
+      "landingUrl": "/mataf-demo/ru/offers/yalda/",
+      "title": "Пусть Ялда станет началом нового сезона продаж",
+      "description": "Mataf поможет разработать предложение к Ялде, подготовить сообщение, запустить кампанию и оценить продажи.",
+      "ctaLabel": "Расскажите о задаче",
+      "ctaUrl": "/mataf-demo/ru/contact/?mode=meeting&from=yalda#project-form",
+      "prototypeLabel": "Кампания Mataf к Ялде"
     }
   },
   "startAt": "",
-  "endAt": "",
+  "endAt": "2026-12-22T00:00:00+03:30",
   "pages": [
     "/"
   ]
