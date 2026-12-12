@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090909">
 <title>صفحه موقتاً در دسترس نیست | مطاف</title>
 <link rel="icon" href="/mataf-demo/a/brand-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/mataf-demo/errors.css?v=simorgh-1">
+<link rel="stylesheet" href="/mataf-demo/errors.css?v=simorgh-png-1">
 </head>
 <body>
 <header class="wrap error-header">
@@ -16,12 +16,12 @@
 </header>
 <main class="wrap error-layout">
 <section class="error-story" aria-labelledby="heading">
-<p class="error-kicker" id="kicker">در مسیر سیمرغ</p>
+<p class="error-kicker"><span class="code" dir="ltr">503</span><span id="kicker">در مسیر سیمرغ</span></p>
 <h1 id="heading">صفحه موقتاً در دسترس نیست</h1>
 <p id="message">کمی بعد دوباره تلاش کن. برای گفت‌وگو با مطاف می‌توانی از مسیرهای زیر استفاده کنی.</p>
 <div class="actions">
-<a id="home" class="primary" href="/mataf-demo/">بازگشت به خانه</a>
-<button id="back" type="button">تلاش دوباره</button>
+<button id="back" class="primary" type="button">تلاش دوباره</button>
+<a id="home" href="/mataf-demo/">بازگشت به صفحه اصلی</a>
 </div>
 <nav id="routes" class="routes" aria-label="مسیرهای پیشنهادی">
 <a id="services" href="/mataf-demo/services/">خدمات مطاف</a>
@@ -29,12 +29,12 @@
 <a id="contact" href="/mataf-demo/contact/">از مسئله‌ات بگو</a>
 </nav>
 </section>
-<div class="error-art" aria-hidden="true"><img src="/mataf-demo/a/error-simorgh.webp" alt="" width="640" height="800"><span class="code">503</span></div>
+<div class="error-art" aria-hidden="true"><img src="/mataf-demo/a/error-simorgh-mark.png" alt="" width="560" height="560"></div>
 </main>
 <script>
 const base='/mataf-demo/';
 const words={
-fa:['مطاف','صفحه موقتاً در دسترس نیست','کمی بعد دوباره تلاش کن. برای گفت‌وگو با مطاف می‌توانی از مسیرهای زیر استفاده کنی.','بازگشت به خانه','صفحهٔ قبل','خدمات مطاف','نمونه‌کارها','از مسئله‌ات بگو','زبان','مسیرهای پیشنهادی'],
+fa:['مطاف','صفحه موقتاً در دسترس نیست','کمی بعد دوباره تلاش کن. برای گفت‌وگو با مطاف می‌توانی از مسیرهای زیر استفاده کنی.','بازگشت به صفحه اصلی','صفحهٔ قبل','خدمات مطاف','نمونه‌کارها','از مسئله‌ات بگو','زبان','مسیرهای پیشنهادی'],
 en:['Mataf','This page is temporarily unavailable','Try again in a little while, or use the links below to reach Mataf.','Back to homepage','Previous page','Our services','Selected work','Tell us your challenge','Language','Suggested destinations'],
 ar:['مطاف','الصفحة غير متاحة مؤقتاً','حاول مرة أخرى بعد قليل أو تواصل معنا عبر الروابط أدناه.','العودة إلى الرئيسية','الصفحة السابقة','خدمات مطاف','أعمالنا','أخبرنا عن تحديك','اللغة','المسارات المقترحة'],
 ru:['Mataf','Страница временно недоступна','Попробуйте чуть позже или свяжитесь с Mataf по ссылкам ниже.','На главную','Предыдущая страница','Услуги','Наши проекты','Расскажите о задаче','Язык','Рекомендуемые разделы']};

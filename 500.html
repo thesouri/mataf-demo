@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090909">
 <title>در باز کردن صفحه مشکلی پیش آمد | مطاف</title>
 <link rel="icon" href="/mataf-demo/a/brand-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/mataf-demo/errors.css?v=simorgh-1">
+<link rel="stylesheet" href="/mataf-demo/errors.css?v=simorgh-png-1">
 </head>
 <body>
 <header class="wrap error-header">
@@ -16,12 +16,12 @@
 </header>
 <main class="wrap error-layout">
 <section class="error-story" aria-labelledby="heading">
-<p class="error-kicker" id="kicker">در مسیر سیمرغ</p>
+<p class="error-kicker"><span class="code" dir="ltr">500</span><span id="kicker">در مسیر سیمرغ</span></p>
 <h1 id="heading">در باز کردن صفحه مشکلی پیش آمد</h1>
 <p id="message">صفحه را دوباره بارگذاری کن. اگر مشکل ادامه داشت، از راه‌های زیر با مطاف در تماس باش.</p>
 <div class="actions">
-<a id="home" class="primary" href="/mataf-demo/">بازگشت به خانه</a>
-<button id="back" type="button">تلاش دوباره</button>
+<button id="back" class="primary" type="button">تلاش دوباره</button>
+<a id="home" href="/mataf-demo/">بازگشت به صفحه اصلی</a>
 </div>
 <nav id="routes" class="routes" aria-label="مسیرهای پیشنهادی">
 <a id="services" href="/mataf-demo/services/">خدمات مطاف</a>
@@ -29,12 +29,12 @@
 <a id="contact" href="/mataf-demo/contact/">از مسئله‌ات بگو</a>
 </nav>
 </section>
-<div class="error-art" aria-hidden="true"><img src="/mataf-demo/a/error-simorgh.webp" alt="" width="640" height="800"><span class="code">500</span></div>
+<div class="error-art" aria-hidden="true"><img src="/mataf-demo/a/error-simorgh-mark.png" alt="" width="560" height="560"></div>
 </main>
 <script>
 const base='/mataf-demo/';
 const words={
-fa:['مطاف','در باز کردن صفحه مشکلی پیش آمد','صفحه را دوباره بارگذاری کن. اگر مشکل ادامه داشت، از راه‌های زیر با مطاف در تماس باش.','بازگشت به خانه','صفحهٔ قبل','خدمات مطاف','نمونه‌کارها','از مسئله‌ات بگو','زبان','مسیرهای پیشنهادی'],
+fa:['مطاف','در باز کردن صفحه مشکلی پیش آمد','صفحه را دوباره بارگذاری کن. اگر مشکل ادامه داشت، از راه‌های زیر با مطاف در تماس باش.','بازگشت به صفحه اصلی','صفحهٔ قبل','خدمات مطاف','نمونه‌کارها','از مسئله‌ات بگو','زبان','مسیرهای پیشنهادی'],
 en:['Mataf','Something went wrong','Reload the page. If the problem persists, use the links below to reach Mataf.','Back to homepage','Previous page','Our services','Selected work','Tell us your challenge','Language','Suggested destinations'],
 ar:['مطاف','حدث خطأ أثناء فتح الصفحة','أعد تحميل الصفحة. إذا استمرت المشكلة، استخدم الروابط أدناه للتواصل معنا.','العودة إلى الرئيسية','الصفحة السابقة','خدمات مطاف','أعمالنا','أخبرنا عن تحديك','اللغة','المسارات المقترحة'],
 ru:['Mataf','Не удалось открыть страницу','Перезагрузите страницу. Если ошибка повторится, свяжитесь с Mataf.','На главную','Предыдущая страница','Услуги','Наши проекты','Расскажите о задаче','Язык','Рекомендуемые разделы']};
