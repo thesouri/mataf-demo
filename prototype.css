@@ -70,3 +70,21 @@
 .prototype-project .prototype-service-options label {display:flex;align-items:center;gap:8px;margin:0;padding:8px 10px;min-height:44px;border:1px solid #ffffff24;border-radius:7px;cursor:pointer}
 .prototype-service-options label:has(input:checked) {background:#f8ce2014;border-color:#f8ce20}
 .prototype-service-options input {width:17px;height:17px;flex:none;accent-color:#f8ce20}
+.home-khan-grid .home-khan .home-khan-mark {
+  width:clamp(104px,11vw,136px);
+  height:clamp(104px,11vw,136px);
+}
+.home-khan-grid .home-khan .khan-title {
+  color:#ffe7a7;
+  font-size:clamp(25px,2.8vw,40px);
+  line-height:1.35;
+  font-weight:800;
+  margin:0;
+}
+.home-khan-grid .home-khan .khan-category {
+  color:#f5f2e9;
+  font-size:clamp(16px,1.35vw,19px);
+  font-weight:700;
+}
+.home-khan-grid .home-khan {padding-block:26px}
+.prototype-project [data-project-status] a,.form-aside .text-link {text-underline-offset:4px}

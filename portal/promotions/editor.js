@@ -72,7 +72,7 @@
     const json = prepare();
     if (!json) return null;
     draft = JSON.parse(json);
-    input('editor-feedback').textContent = 'پیش‌نمایش آماده است. با بستن پنل، تغییرات آزمایشی از بین می‌روند.';
+    input('editor-feedback').textContent = 'پیش‌نمایش آماده است. با بستن پنل، تغییرات ذخیره‌نشده از بین می‌روند.';
     return json;
   }
 
@@ -99,7 +99,7 @@
   input('copy-config').addEventListener('click',async () => {
     const json = save();
     if (!json) return;
-    try { await navigator.clipboard.writeText(json);input('editor-feedback').textContent = 'تنظیمات آزمایشی کپی شد.'; }
+    try { await navigator.clipboard.writeText(json);input('editor-feedback').textContent = 'تنظیمات کپی شد.'; }
     catch { input('editor-feedback').textContent = 'کپی ممکن نشد؛ از دکمه دانلود فایل استفاده کن.'; }
   });
   input('download-config').addEventListener('click',() => {
@@ -109,6 +109,6 @@
     const link = document.createElement('a');
     link.href=url;link.download='promotions.json';link.click();
     setTimeout(() => URL.revokeObjectURL(url),1000);
-    input('editor-feedback').textContent = 'فایل تنظیمات آزمایشی آماده شد.';
+    input('editor-feedback').textContent = 'فایل تنظیمات آماده شد.';
   });
 })();

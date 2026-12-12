@@ -11,7 +11,7 @@
       "description": "در یک جلسه تخصصی رایگان، مسئله کسب‌وکارت، فرصت‌های رشد و مسیر مناسب همکاری را بررسی می‌کنیم.",
       "ctaLabel": "درخواست جلسهٔ آشنایی",
       "ctaUrl": "/mataf-demo/contact/?mode=meeting#project-form",
-      "prototypeLabel": "پیشنهاد نمایشی"
+      "prototypeLabel": "پیشنهاد مطاف"
     },
     "en": {
       "message": "Free expert consultation for your business’s next move",
@@ -21,7 +21,7 @@
       "description": "In a free expert consultation, we explore your business challenge, growth opportunities and the right path forward.",
       "ctaLabel": "Request an introductory meeting",
       "ctaUrl": "/mataf-demo/en/contact/?mode=meeting#project-form",
-      "prototypeLabel": "Demo offer"
+      "prototypeLabel": "Mataf offer"
     },
     "ar": {
       "message": "استشارة تخصصية مجانية من مطاف لخطوة أعمالك التالية",
@@ -31,7 +31,7 @@
       "description": "نناقش تحدي أعمالك وفرص النمو ومسار التعاون المناسب في استشارة تخصصية مجانية.",
       "ctaLabel": "اطلب لقاءً تعارفياً",
       "ctaUrl": "/mataf-demo/ar/contact/?mode=meeting#project-form",
-      "prototypeLabel": "عرض تجريبي"
+      "prototypeLabel": "عرض مطاف"
     },
     "ru": {
       "message": "Бесплатная консультация для следующего шага вашего бизнеса",
@@ -41,7 +41,7 @@
       "description": "На бесплатной консультации мы обсудим вашу бизнес-задачу, возможности роста и подходящий путь развития.",
       "ctaLabel": "Запросить ознакомительную встречу",
       "ctaUrl": "/mataf-demo/ru/contact/?mode=meeting#project-form",
-      "prototypeLabel": "Демонстрационное предложение"
+      "prototypeLabel": "Предложение Mataf"
     }
   },
   "startAt": "",

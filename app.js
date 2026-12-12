@@ -18,7 +18,7 @@ if(menu && menuLabels){
   });
   $$('.links a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
 }
-const portalLabel=({en:'Client portal demo (Persian)',ar:'عرض بوابة العملاء (بالفارسية)',ru:'Демо кабинета (на персидском)'})[document.documentElement.lang];
+const portalLabel=({en:'Client portal (Persian)',ar:'بوابة العملاء (بالفارسية)',ru:'Кабинет клиента (на персидском)'})[document.documentElement.lang];
 if(portalLabel)$$('.head a[href="/mataf-demo/portal/"]').forEach(link=>{link.textContent=portalLabel;link.setAttribute('hreflang','fa');});
 
 const progress=$('#scroll-progress');document.addEventListener('scroll',()=>{let h=document.documentElement;if(progress)progress.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
@@ -87,7 +87,17 @@ const career=$('#career-form');
 if(career)career.addEventListener('submit', event => {
   event.preventDefault();
   const status = $('#career-status');
-  if (status) {status.setAttribute('role','status');status.textContent=career.dataset.demoMessage || 'این فرم نمایشی است و اطلاعات ارسال نمی‌شود.';}
+  if (status) {status.setAttribute('role','status');status.textContent = ({
+    fa:'ارسال آنلاین در حال حاضر در دسترس نیست. برای معرفی خودت و فرستادن نمونه‌کار ایمیل بزن.',
+    en:'Online submission is currently unavailable. Please send your introduction and portfolio by email.',
+    ar:'الإرسال عبر الموقع غير متاح حالياً. أرسل نبذة عنك وأعمالك عبر البريد الإلكتروني.',
+    ru:'Отправка через сайт пока недоступна. Пришлите информацию о себе и портфолио по электронной почте.'
+  })[document.documentElement.lang] + ' ';
+  const email = document.createElement('a');
+  email.href = 'mailto:info@marcommataf.com';
+  email.textContent = 'info@marcommataf.com';
+  email.dir = 'ltr';
+  status.append(email);}
 });
 
 })();
@@ -110,7 +120,7 @@ if(career)career.addEventListener('submit', event => {
       media: 'پژواک مطاف', contactLabels: ['ایمیل','تلفن'], iran: 'ایران', uae: 'امارات', whatsapp: 'پیام در واتس‌اپ',
       addressTitle: 'نشانی', address: 'تهران، تجریش، فرمانیه، خیابان پاسداران، کوچهٔ نهال، پلاک ۴۹۷، طبقهٔ همکف', postal: 'کدپستی ۱۹۵۷۹۱۳۳۱۱',
 
-      newsletter: ["خبرنامهٔ مطاف", "تحلیل‌های رصدخانه، مطالب خردنامه و تجربه‌های بازاریابی ساحل و دریا.", "نشانی ایمیل", "عضویت", "پیش‌نمایش خبرنامه: ایمیل ثبت یا ارسال نمی‌شود."], talk: "هم‌صحبتی مطاف",
+      newsletter: ["خبرنامهٔ مطاف", "تحلیل‌های رصدخانه، مطالب خردنامه و تجربه‌های بازاریابی ساحل و دریا.", "نشانی ایمیل", "عضویت", "عضویت آنلاین در حال حاضر در دسترس نیست."], talk: "هم‌صحبتی مطاف",
     },
     en: {
       titles: ['Services', 'Insights & learning', 'About Mataf', 'Get in touch'],
@@ -120,7 +130,7 @@ if(career)career.addEventListener('submit', event => {
       media: 'Mataf Echo', contactLabels: ['Email','Phone'], iran: 'Iran', uae: 'UAE', whatsapp: 'Message on WhatsApp',
       addressTitle: 'Address', address: 'Ground floor, No. 497, Nahal Alley, Pasdaran Street, Farmanieh, Tajrish, Tehran', postal: 'Postal code 1957913311',
 
-      newsletter: ["Mataf newsletter", "Market analysis, practical resources, and lessons from marine and coastal marketing.", "Email address", "Subscribe", "Newsletter preview: your email is not stored or sent."], talk: "Talk to Mataf",
+      newsletter: ["Mataf newsletter", "Market analysis, practical resources, and lessons from marine and coastal marketing.", "Email address", "Subscribe", "Online subscription is currently unavailable."], talk: "Talk to Mataf",
     },
     ar: {
       titles: ['الخدمات', 'المعرفة والتعلّم', 'عن مطاف', 'تواصل معنا'],
@@ -130,7 +140,7 @@ if(career)career.addEventListener('submit', event => {
       media: 'صدى مطاف', contactLabels: ['البريد الإلكتروني','الهاتف'], iran: 'إيران', uae: 'الإمارات', whatsapp: 'راسلنا عبر واتساب',
       addressTitle: 'العنوان', address: 'طهران، تجريش، فرمانية، شارع باسداران، زقاق نهال، رقم ٤٩٧، الطابق الأرضي', postal: 'الرمز البريدي ١٩٥٧٩١٣٣١١',
 
-      newsletter: ["نشرة مطاف", "تحليلات السوق وموارد عملية ودروس من التسويق البحري والساحلي.", "البريد الإلكتروني", "اشتراك", "هذه معاينة للنشرة؛ لن يُحفظ بريدك الإلكتروني أو يُرسل."], talk: "تحدّث مع مطاف",
+      newsletter: ["نشرة مطاف", "تحليلات السوق وموارد عملية ودروس من التسويق البحري والساحلي.", "البريد الإلكتروني", "اشتراك", "الاشتراك عبر الموقع غير متاح حالياً."], talk: "تحدّث مع مطاف",
     },
     ru: {
       titles: ['Услуги', 'Аналитика и обучение', 'О Mataf', 'Связаться с нами'],
@@ -140,7 +150,7 @@ if(career)career.addEventListener('submit', event => {
       media: 'Эхо Mataf', contactLabels: ['Электронная почта','Телефон'], iran: 'Иран', uae: 'ОАЭ', whatsapp: 'Написать в WhatsApp',
       addressTitle: 'Адрес', address: 'Тегеран, Таджриш, Фармание, ул. Пасдаран, пер. Нахаль, дом 497, первый этаж', postal: 'Почтовый индекс 1957913311',
 
-      newsletter: ["Рассылка Mataf", "Аналитика рынка, практические материалы и опыт морского и прибрежного маркетинга.", "Адрес электронной почты", "Подписаться", "Демонстрация рассылки: адрес не сохраняется и не отправляется."], talk: "Связаться с Mataf",
+      newsletter: ["Рассылка Mataf", "Аналитика рынка, практические материалы и опыт морского и прибрежного маркетинга.", "Адрес электронной почты", "Подписаться", "Подписка на сайте пока недоступна."], talk: "Связаться с Mataf",
     },
   };
   const labels = translations[lang] || translations.fa;
@@ -326,23 +336,21 @@ if(career)career.addEventListener('submit', event => {
   top.replaceChildren(brand, ...columns);
 
 
-  const [newsTitle, newsDescription, emailLabel, subscribe, preview] = labels.newsletter;
+  const [newsTitle, newsDescription, emailLabel, subscribe, unavailable] = labels.newsletter;
   const newsletter = document.createElement('section');
   newsletter.className = 'footer-newsletter';
   newsletter.setAttribute('aria-labelledby', 'footer-newsletter-title');
-  newsletter.innerHTML = '<div><h3 id="footer-newsletter-title"></h3><p></p></div><form><label for="footer-newsletter-email"></label><div class="newsletter-fields"><input id="footer-newsletter-email" name="email" type="email" maxlength="254" required autocomplete="email" dir="ltr" aria-describedby="footer-newsletter-note"><button type="submit" class="btn yellow"></button></div><small id="footer-newsletter-note"></small><p class="newsletter-status" role="status"></p></form>';
+  newsletter.innerHTML = '<div><h3 id="footer-newsletter-title"></h3><p></p></div><form><label for="footer-newsletter-email"></label><div class="newsletter-fields"><input id="footer-newsletter-email" name="email" type="email" maxlength="254" required autocomplete="email" dir="ltr"><button type="submit" class="btn yellow"></button></div><p class="newsletter-status" role="status"></p></form>';
   newsletter.querySelector('h3').textContent = newsTitle;
   newsletter.querySelector('div > p').textContent = newsDescription;
   newsletter.querySelector('label').textContent = emailLabel;
   newsletter.querySelector('button').textContent = subscribe;
-  newsletter.querySelector('small').textContent = preview;
   const newsletterForm = newsletter.querySelector('form');
   window.addEventListener('submit', event => {
     if (event.target !== newsletterForm) return;
     event.preventDefault();
     event.stopPropagation();
-    newsletterForm.reset();
-    newsletter.querySelector('.newsletter-status').textContent = preview;
+    newsletter.querySelector('.newsletter-status').textContent = unavailable;
   }, true);
   bottom.before(newsletter);
   footer.classList.add('mataf-footer');
