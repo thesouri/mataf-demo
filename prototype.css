@@ -88,3 +88,59 @@
 }
 .home-khan-grid .home-khan {padding-block:26px}
 .prototype-project [data-project-status] a,.form-aside .text-link {text-underline-offset:4px}
+.prototype-project .project-route-panel {
+  background:linear-gradient(145deg,#242015,#141310 56%);
+  border:1px solid #8a703a;
+  border-radius:18px;
+  padding:clamp(16px,3vw,30px);
+}
+.prototype-project .project-route-panel legend {padding:0 10px;margin-inline-start:-4px}
+.project-route-panel legend span {
+  color:#ffe197;
+  font-size:clamp(23px,3vw,34px);
+  font-weight:800;
+  line-height:1.35;
+}
+.project-route-panel .project-route-intro {color:#ebdfc4;margin-block:0 18px;font-size:15px}
+.project-route-panel .prototype-choice {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));
+  gap:12px;
+  margin-block-start:0;
+}
+.project-route-card {
+  display:grid;
+  grid-template-rows:auto auto 1fr;
+  align-content:start;
+  justify-items:start;
+  gap:10px;
+  min-height:158px;
+  padding:16px;
+  border:1px solid #ad8b48;
+  border-radius:12px;
+  background:#1b1812;
+  color:#fff5da;
+  font:inherit;
+  text-align:start;
+  cursor:pointer;
+  transition:background-color .2s,border-color .2s;
+}
+.project-route-card:is(:hover,:focus-visible) {background:#302713;border-color:#ffe197}
+.project-route-card strong {font-size:clamp(16px,1.35vw,19px);line-height:1.5}
+.project-route-card>span:last-child {color:#ded1b5;font-size:14px;line-height:1.65}
+.project-route-mark {
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:8px;
+  background:#f7d568;
+  color:#21190c;
+}
+.project-route-mark svg {width:23px;height:23px}
+@media (max-width:620px) {
+  .project-route-card {min-height:0;padding:14px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .project-route-card {transition:none}
+}
