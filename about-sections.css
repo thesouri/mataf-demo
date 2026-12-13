@@ -1,0 +1,30 @@
+.page-inner #about-marcom,.page-inner #about-goals {
+    padding-block: clamp(42px, 7vw, 92px);
+    border-block-start: 1px solid #edcb7640;
+}
+.page-inner #about-marcom {
+    background: radial-gradient(ellipse at 75% 0%, #312516, transparent 70%), #191610;
+}
+.page-inner #about-goals {
+    background: #10191a;
+}
+#about-marcom h2,#about-goals h2 {
+    color: #fff1ce;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.35;
+}
+#about-goals .about-section-head {
+    margin-block-end: 28px;
+}
+#about-goals .about-goal-grid {
+    gap: 14px;
+}
+#about-goals .about-goal-grid article {
+    padding: clamp(14px, 2.4vw, 24px);
+    border: 1px solid #d5bd7538;
+    border-radius: 12px;
+    background: #182122;
+}
+#about-goals .about-goal-grid p {
+    color: #d3d9d4;
+}
