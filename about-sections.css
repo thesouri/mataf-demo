@@ -81,3 +81,54 @@
     }
     #about-marcom .mataf-section-head::before { display: none; }
 }
+.page-inner #about-goals {
+    background: #e9bd42;
+    background: radial-gradient(ellipse at 82% 0%, #f6d86e 0%, transparent 64%), #e9bd42;
+    --about-stroke: #9c710c;
+}
+#about-goals .about-goal-grid article { border-color: #bf972e; }
+#about-goals .about-development { border-color: #a77c19; }
+#about-marcom .mataf-section-head .text-link,
+#about-marcom .mataf-market-shortcut .btn.yellow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: 44px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: 750;
+    text-decoration: none;
+    text-align: center;
+}
+#about-marcom .mataf-section-head .text-link {
+    background: #fff;
+    border: 1px solid #8a671b;
+    color: #4a3404;
+}
+#about-marcom .mataf-section-head .text-link:hover { background: #fff2bd; }
+#about-marcom .mataf-market-shortcut .btn.yellow {
+    border: 1px solid #9a7413;
+    background: #f5ce35;
+    color: #241b00;
+}
+#about-marcom .mataf-market-shortcut .btn.yellow:hover { background: #ffe079; }
+#about-marcom :is(.text-link,.btn):focus-visible {
+    outline: 2px solid #5e4600;
+    outline-offset: 3px;
+}
+body main .intro-art.about-brand-art img {
+    display: block;
+    width: min(100%,520px);
+    height: auto;
+    max-height: 340px;
+    margin-inline: auto;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    mix-blend-mode: normal !important;
+    filter: none !important;
+    object-fit: contain !important;
+}
+@media (max-width: 700px) {
+    body main .intro-art.about-brand-art img { max-height: 205px; }
+}
