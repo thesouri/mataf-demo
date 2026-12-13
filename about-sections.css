@@ -1,30 +1,45 @@
-.page-inner #about-marcom,.page-inner #about-goals {
-    padding-block: clamp(42px, 7vw, 92px);
-    border-block-start: 1px solid #edcb7640;
+.page-inner #about-marcom,
+.page-inner #about-goals {
+    padding-block: clamp(24px, 4vw, 48px);
+    border-block-start: 1px solid #ffffff24;
 }
 .page-inner #about-marcom {
-    background: radial-gradient(ellipse at 75% 0%, #312516, transparent 70%), #191610;
+    background: #141414;
 }
 .page-inner #about-goals {
-    background: #10191a;
+    background: #0c0c0c;
 }
-#about-marcom h2,#about-goals h2 {
-    color: #fff1ce;
-    font-size: clamp(28px, 4vw, 48px);
+#about-marcom h2,
+#about-goals h2 {
+    color: #fff;
+    font-size: clamp(24px, 3.2vw, 40px);
     line-height: 1.35;
 }
+#about-goals .eyebrow,
+#about-goals .goal-number {
+    color: var(--gold);
+}
+#about-marcom .mataf-section-head,
 #about-goals .about-section-head {
-    margin-block-end: 28px;
+    margin-block-end: 16px;
+}
+#about-marcom .mataf-insight {
+    margin-block-start: 20px;
+    gap: clamp(14px, 3vw, 28px);
 }
 #about-goals .about-goal-grid {
-    gap: 14px;
+    gap: 12px;
 }
 #about-goals .about-goal-grid article {
-    padding: clamp(14px, 2.4vw, 24px);
-    border: 1px solid #d5bd7538;
+    padding: clamp(12px, 2vw, 18px);
+    border: 1px solid #ffffff26;
     border-radius: 12px;
-    background: #182122;
+    background: #161616;
 }
 #about-goals .about-goal-grid p {
-    color: #d3d9d4;
+    color: #dedede;
+}
+#about-goals .about-development {
+    margin-block-start: 20px;
+    padding-block-start: 16px;
 }
