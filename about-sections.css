@@ -1,45 +1,66 @@
 .page-inner #about-marcom,
 .page-inner #about-goals {
+    color: #24211a;
     padding-block: clamp(24px, 4vw, 48px);
-    border-block-start: 1px solid #ffffff24;
+    border-block-start: 1px solid #e8dfc7;
 }
-.page-inner #about-marcom {
-    background: #141414;
-}
-.page-inner #about-goals {
-    background: #0c0c0c;
-}
+.page-inner #about-marcom { background: #fff; }
+.page-inner #about-goals { background: #fff3c2; }
 #about-marcom h2,
 #about-goals h2 {
-    color: #fff;
-    font-size: clamp(24px, 3.2vw, 40px);
+    color: #24211a;
+    font-size: clamp(26px, 3.2vw, 40px);
     line-height: 1.35;
 }
-#about-goals .eyebrow,
-#about-goals .goal-number {
-    color: var(--gold);
-}
+#about-marcom h3,
+#about-goals h3 { color: #24211a; }
+#about-marcom p,
+#about-goals p { color: #494237; }
 #about-marcom .mataf-section-head,
-#about-goals .about-section-head {
-    margin-block-end: 16px;
+#about-goals .about-section-head { margin-block-end: 16px; }
+#about-goals .eyebrow {
+    color: #594200;
+    margin-block-end: 6px;
+}
+#about-marcom .mataf-topic-grid,
+#about-goals .about-goal-grid { gap: 12px; }
+#about-marcom .mataf-topic-copy,
+#about-goals .about-goal-grid article {
+    padding: clamp(14px, 2vw, 20px);
+    border: 1px solid #e0d6b8;
+    border-radius: 12px;
+}
+#about-marcom .mataf-topic-copy { background: #fffbef; }
+#about-goals .about-goal-grid article { background: #fff; }
+#about-marcom .mataf-topic-copy p,
+#about-goals .about-goal-grid p { margin-block-end: 0; }
+#about-marcom .mataf-topic-copy svg { filter: brightness(.48) saturate(1.6); }
+#about-goals .goal-number {
+    color: #302500;
+    background: var(--gold);
+    border-color: var(--gold);
 }
 #about-marcom .mataf-insight {
     margin-block-start: 20px;
     gap: clamp(14px, 3vw, 28px);
 }
-#about-goals .about-goal-grid {
-    gap: 12px;
+#about-marcom .mataf-section-head .text-link {
+    color: #5e4600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
-#about-goals .about-goal-grid article {
-    padding: clamp(12px, 2vw, 18px);
-    border: 1px solid #ffffff26;
-    border-radius: 12px;
-    background: #161616;
+#about-marcom .mataf-market-shortcut {
+    background: #fff3c2;
+    border-color: #e2d096;
+    margin-block-start: 20px;
+    padding: clamp(14px, 2vw, 20px);
 }
-#about-goals .about-goal-grid p {
-    color: #dedede;
+#about-marcom .mataf-market-shortcut .btn.yellow {
+    background: var(--gold);
+    color: #241b00;
 }
 #about-goals .about-development {
     margin-block-start: 20px;
     padding-block-start: 16px;
+    border-color: #d3bb6d;
 }
