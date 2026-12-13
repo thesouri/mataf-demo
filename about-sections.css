@@ -202,14 +202,16 @@ body main .intro-art.about-brand-art img {
 .page-inner .about-project-cta .btn:hover { background: #423311; }
 .page-inner .about-project-cta .btn:focus-visible { outline: 2px solid #211806; outline-offset: 4px; }
 body main .intro-art.about-brand-art img {
-    width: min(108%, 670px);
+    width: min(105%, 650px);
     max-width: none;
-    max-height: 405px;
-    margin-inline-start: -4%;
+    max-height: 390px;
+    margin-inline-start: -2.5%;
 }
 @media (max-width: 700px) {
     .page-inner #about-goals .about-development,
     .about-project-cta > .wrap { grid-template-columns: minmax(0, 1fr); }
     .about-project-cta .btn { justify-self: start; }
-    body main .intro-art.about-brand-art img { width: 100%; max-height: 248px; margin-inline-start: 0; }
+    body main .intro-art.about-brand-art img { width: 100%; max-height: 245px; margin-inline-start: 0; }
 }
+.page-inner .about-origin .about-method { grid-template-columns: minmax(0, 1fr); }
+.page-inner .about-origin .about-method p { max-inline-size: 70ch; }
