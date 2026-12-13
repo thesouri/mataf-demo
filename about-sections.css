@@ -213,8 +213,32 @@ body main .intro-art.about-brand-art img {
     .about-project-cta .btn { justify-self: start; }
     body main .intro-art.about-brand-art img { width: 100%; max-height: 245px; margin-inline-start: 0; }
 }
-.page-inner .about-origin .about-method { grid-template-columns: minmax(0, 1fr); }
-.page-inner .about-origin .about-method p { max-inline-size: 70ch; }
+.page-inner #about-origin {
+    padding-block: clamp(24px, 4vw, 46px);
+    background: #0c0c0c;
+}
+#about-origin .about-method {
+    display: block;
+    box-sizing: border-box;
+    padding: clamp(18px, 3vw, 34px);
+    background: #181610;
+    border: 1px solid #f5ce3545;
+    border-inline-start: 4px solid var(--gold);
+    border-radius: 12px;
+}
+#about-origin .about-method h2 {
+    color: #fff4d2;
+    font-size: clamp(23px, 3vw, 37px);
+    line-height: 1.4;
+    margin: 0;
+}
+#about-origin .about-method p {
+    max-inline-size: none;
+    color: #eee5cf;
+    font-size: clamp(15px, 1.35vw, 17px);
+    line-height: 1.9;
+    margin-block: 10px 0;
+}
 /* Align the opening paragraphs with the mission and vision columns below. */
 @media (min-width: 760px) {
     #about-purpose .about-section-head:has(> p + p) {
