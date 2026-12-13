@@ -132,3 +132,82 @@ body main .intro-art.about-brand-art img {
 @media (max-width: 700px) {
     body main .intro-art.about-brand-art img { max-height: 205px; }
 }
+.page-inner #about-goals .about-development {
+    position: relative;
+    align-items: start;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr);
+    gap: 12px 24px;
+    margin-block-start: 16px;
+    padding: clamp(16px, 3vw, 25px);
+    background: #fffaf0;
+    border: 1px solid #b78b23;
+    border-inline-start: 5px solid #805b0f;
+    border-radius: 12px;
+}
+#about-goals .about-development h3 {
+    margin: 0;
+    font-size: clamp(20px, 2.4vw, 28px);
+}
+#about-goals .about-development p { margin: 0; }
+
+.page-inner .about-project-cta {
+    padding-block: clamp(24px, 4vw, 42px);
+    background: #0c0c0c;
+}
+.about-project-cta > .wrap {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px 28px;
+    padding: clamp(20px, 4vw, 42px);
+    border-radius: 16px;
+    background: #f5ce35;
+    color: #221a08;
+}
+.about-project-cta > .wrap::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block-start: -100px;
+    inset-inline-end: -75px;
+    width: 300px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid #66501045;
+    box-shadow: 0 0 0 24px #66501016, 0 0 0 48px #66501010;
+    pointer-events: none;
+}
+.page-inner .about-project-cta h2 {
+    margin: 0 0 6px;
+    color: #221a08;
+    font-size: clamp(23px, 3.4vw, 40px);
+    line-height: 1.4;
+    text-wrap: balance;
+}
+.page-inner .about-project-cta p { margin: 0; color: #493811; line-height: 1.8; }
+.page-inner .about-project-cta .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    white-space: normal;
+    text-align: center;
+    background: #1d180d;
+    color: #fff;
+    border: 1px solid #1d180d;
+}
+.page-inner .about-project-cta .btn:hover { background: #423311; }
+.page-inner .about-project-cta .btn:focus-visible { outline: 2px solid #211806; outline-offset: 4px; }
+body main .intro-art.about-brand-art img {
+    width: min(100%, 620px);
+    max-height: 375px;
+}
+@media (max-width: 700px) {
+    .page-inner #about-goals .about-development,
+    .about-project-cta > .wrap { grid-template-columns: minmax(0, 1fr); }
+    .about-project-cta .btn { justify-self: start; }
+    body main .intro-art.about-brand-art img { max-height: 230px; }
+}
