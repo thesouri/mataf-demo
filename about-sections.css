@@ -1,66 +1,115 @@
-.page-inner #about-marcom,
-.page-inner #about-goals {
-    color: #24211a;
-    padding-block: clamp(24px, 4vw, 48px);
-    border-block-start: 1px solid #e8dfc7;
+.page-inner .about-redesign {
+    --about-paper: #fff;
+    --about-wash: #fff9e6;
+    --about-ink: #262113;
+    --about-copy: #4a4337;
+    --about-line: #e9dfc5;
+    background: var(--about-paper);
+    color: var(--about-ink);
 }
-.page-inner #about-marcom { background: #fff; }
-.page-inner #about-goals { background: #fff3c2; }
-#about-marcom h2,
-#about-goals h2 {
-    color: #24211a;
-    font-size: clamp(26px, 3.2vw, 40px);
-    line-height: 1.35;
+.page-inner .about-redesign .wrap { width: min(91%, 1140px); }
+.page-inner .about-redesign section:is(.section,.page-intro,.cta-band) {
+    padding-block: clamp(26px, 4vw, 52px);
+    border-block-start: 1px solid var(--about-line);
+    background: var(--about-paper);
+    color: var(--about-ink);
 }
-#about-marcom h3,
-#about-goals h3 { color: #24211a; }
-#about-marcom p,
-#about-goals p { color: #494237; }
-#about-marcom .mataf-section-head,
-#about-goals .about-section-head { margin-block-end: 16px; }
-#about-goals .eyebrow {
-    color: #594200;
-    margin-block-end: 6px;
+.page-inner .about-redesign section:is(.page-intro,.about-purpose,.about-goals,.about-values,.related-learning) {
+    background: var(--about-wash);
 }
-#about-marcom .mataf-topic-grid,
-#about-goals .about-goal-grid { gap: 12px; }
-#about-marcom .mataf-topic-copy,
-#about-goals .about-goal-grid article {
-    padding: clamp(14px, 2vw, 20px);
-    border: 1px solid #e0d6b8;
+.page-inner .about-redesign section.cta-band { background: var(--gold); }
+.about-redesign :is(.marine-dark,.cta-band)::before { display: none; }
+.page-inner .about-redesign :is(h1,h2,h3) {
+    color: var(--about-ink);
+    line-height: 1.4;
+    text-wrap: balance;
+}
+.page-inner .about-redesign h2 { font-size: clamp(24px, 3.2vw, 40px); }
+.page-inner .about-redesign :is(p,.breadcrumb,.breadcrumb a) { color: var(--about-copy); }
+.page-inner .about-redesign p { line-height: 1.85; }
+.about-redesign :is(.intro-copy,.about-section-head,.mataf-section-head,.about-marine-layout) p { max-inline-size: 67ch; }
+.page-inner .about-redesign :is(.eyebrow,.text-link,.orbit-link) { color: #614900; }
+.about-redesign :is(.text-link,.orbit-link) { text-underline-offset: 4px; }
+.about-redesign a:focus-visible { outline: 2px solid #705400; outline-offset: 3px; }
+
+.about-redesign .intro-layout { gap: clamp(15px, 5vw, 58px); }
+.page-inner .about-redesign .intro-copy { min-width: 0; }
+body .about-redesign :is(.intro-art,.about-marine-layout figure,.mataf-insight) img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+    mask-image: none !important;
+    object-fit: cover;
+}
+body .about-redesign :is(.intro-art,.about-marine-layout figure) img {
+    aspect-ratio: 8 / 5;
+    max-height: 295px;
+}
+.about-redesign .mataf-insight img { aspect-ratio: 8 / 5; max-height: 245px; }
+.about-redesign #collaboration-models { padding-block: 24px 12px; }
+.about-redesign #collaboration-models > h2 { margin-block: 0 12px; }
+
+.about-redesign .about-nav {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-block: 0 24px;
+    padding-block: 10px 0;
+}
+.about-redesign .about-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 5px 12px;
+    border: 1px solid var(--about-line);
+    border-radius: 8px;
+    color: var(--about-ink);
+}
+.about-redesign .about-nav a:hover { background: var(--about-wash); border-color: var(--gold); }
+
+.about-redesign :is(.about-section-head,.mataf-section-head,.academy-heading) { margin-block-end: 16px; }
+.about-redesign :is(.about-section-head,.mataf-section-head) > p { margin-block-start: 8px; }
+.about-redesign :is(.prototype-evidence-grid,.mataf-topic-grid,.about-purpose-grid,.about-advantage-grid,.about-goal-grid,.about-marine-notes,.about-value-grid,.about-process-grid) { gap: 12px; }
+.about-redesign :is(.prototype-evidence-grid > section,.mataf-topic-copy,.about-purpose-grid article,.about-advantage-grid article,.about-goal-grid article,.about-marine-notes article,.about-value-grid article,.about-process-grid article) {
+    min-width: 0;
+    padding: clamp(14px, 2vw, 22px);
+    background: var(--about-paper);
+    border: 1px solid var(--about-line);
     border-radius: 12px;
 }
-#about-marcom .mataf-topic-copy { background: #fffbef; }
-#about-goals .about-goal-grid article { background: #fff; }
-#about-marcom .mataf-topic-copy p,
-#about-goals .about-goal-grid p { margin-block-end: 0; }
-#about-marcom .mataf-topic-copy svg { filter: brightness(.48) saturate(1.6); }
-#about-goals .goal-number {
-    color: #302500;
+.about-redesign #collaboration-models h2:not(:first-child),
+.about-redesign #collaboration-models .prototype-evidence-grid h2 { font-size: clamp(16px, 1.7vw, 20px); }
+.about-redesign :is(.about-advantages,.about-process-grid,.about-marine-notes) article { border-inline-start: 3px solid var(--gold); }
+.about-redesign :is(.mataf-topic-copy,.about-process-grid,.about-advantage-grid,.orbit-control) svg { filter: brightness(.52) saturate(1.45); }
+.about-redesign .goal-number {
+    color: var(--about-ink);
     background: var(--gold);
     border-color: var(--gold);
 }
-#about-marcom .mataf-insight {
-    margin-block-start: 20px;
-    gap: clamp(14px, 3vw, 28px);
+.about-redesign :is(.about-development,.about-statement,.mataf-insight,.about-marine-notes) {
+    margin-block-start: 18px;
 }
-#about-marcom .mataf-section-head .text-link {
-    color: #5e4600;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.about-redesign :is(.about-development,.about-statement,.mataf-market-shortcut) { border-color: var(--about-line); }
+.about-redesign .mataf-market-shortcut {
+    background: var(--about-wash);
+    margin-block-start: 18px;
+    padding: 16px;
 }
-#about-marcom .mataf-market-shortcut {
-    background: #fff3c2;
-    border-color: #e2d096;
-    margin-block-start: 20px;
-    padding: clamp(14px, 2vw, 20px);
+.about-redesign .related-learning .article-row {
+    background: var(--about-paper);
+    color: var(--about-ink);
+    border-color: var(--about-line);
 }
-#about-marcom .mataf-market-shortcut .btn.yellow {
-    background: var(--gold);
-    color: #241b00;
+.about-redesign .related-learning .article-row * { color: var(--about-ink); }
+.about-redesign .cta-band .btn.yellow {
+    background: var(--about-paper);
+    color: var(--about-ink);
+    border-color: var(--about-ink);
 }
-#about-goals .about-development {
-    margin-block-start: 20px;
-    padding-block-start: 16px;
-    border-color: #d3bb6d;
+@media (max-width: 700px) {
+    .about-redesign .about-nav { flex-wrap: nowrap; overflow-x: auto; }
+    .about-redesign .about-nav a { flex: 0 0 auto; }
+    .about-redesign :is(.about-advantage-grid,.about-process-grid,.about-value-grid) article { padding: 14px; }
 }
