@@ -326,3 +326,6 @@ body main :is(.editorial-hero-art img,.market-hero figure img){
  .final-route:has(.service-emblem){padding-inline:82px 0}
  .final-route .service-emblem{left:auto;inset-inline-start:0}
 }
+@media (prefers-reduced-motion: reduce) {
+  .prism-orbit-motion { display: none; }
+}
