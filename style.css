@@ -329,3 +329,14 @@ body main :is(.editorial-hero-art img,.market-hero figure img){
 @media (prefers-reduced-motion: reduce) {
   .prism-orbit-motion { display: none; }
 }
+.culture.culture--capabilities {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 36px);
+  scroll-margin-block-start: 112px;
+}
+@media (max-width: 1000px) {
+  .culture.culture--capabilities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 550px) {
+  .culture.culture--capabilities { grid-template-columns: 1fr; }
+}
