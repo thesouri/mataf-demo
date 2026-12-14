@@ -355,3 +355,14 @@ body main :is(.editorial-hero-art img,.market-hero figure img){
   inline-size: 36px;
   block-size: 36px;
 }
+body main .ham-madar-hero .intro-art img {
+  width: 100%;
+  max-height: 370px;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  mix-blend-mode: normal !important;
+  object-fit: contain !important;
+}
+@media (max-width: 700px) {
+  body main .ham-madar-hero .intro-art img { max-height: 235px; }
+}
