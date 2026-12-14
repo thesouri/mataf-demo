@@ -3,7 +3,9 @@
   <div class="prism-halo"></div>
   <svg class="prism-drawing" viewbox="0 0 760 510" fill="none" focusable="false">
    <defs>
-    <lineargradient id="prism-gold"><stop stop-color="#f9bf5b" stop-opacity="0"></stop><stop offset=".7" stop-color="#fac879"></stop><stop offset="1" stop-color="#fff3cd"></stop></lineargradient>
+    <linearGradient id="prism-gold" gradientUnits="userSpaceOnUse" x1="25" y1="264" x2="380" y2="265"><stop stop-color="#f9bf5b" stop-opacity="0"/><stop offset=".72" stop-color="#fac879"/><stop offset="1" stop-color="#fff3cd"/></linearGradient>
+    <linearGradient id="prism-in-high" gradientUnits="userSpaceOnUse" x1="305" y1="32" x2="380" y2="265"><stop stop-color="#f9bf5b" stop-opacity="0"/><stop offset=".70" stop-color="#eec184"/><stop offset="1" stop-color="#fff3cd"/></linearGradient>
+    <linearGradient id="prism-in-low" gradientUnits="userSpaceOnUse" x1="310" y1="474" x2="380" y2="265"><stop stop-color="#f9bf5b" stop-opacity="0"/><stop offset=".70" stop-color="#edbc76"/><stop offset="1" stop-color="#fff3cd"/></linearGradient>
     <lineargradient id="prism-out" x1="0" x2="1"><stop stop-color="#fff5d5"></stop><stop offset=".48" stop-color="#f8c56d"></stop><stop offset="1" stop-color="#f8c56d" stop-opacity="0"></stop></lineargradient>
     <linearGradient id="prism-top" x2="1" y2="1"><stop stop-color="#fce4ad" stop-opacity=".48"/><stop offset="1" stop-color="#9c652a" stop-opacity=".16"/></linearGradient>
     <linearGradient id="prism-front" x2="1" y2="1"><stop stop-color="#ba813e" stop-opacity=".28"/><stop offset=".7" stop-color="#64411d" stop-opacity=".15"/><stop offset="1" stop-color="#eab36b" stop-opacity=".30"/></linearGradient>
@@ -21,6 +23,15 @@
      <path d="M92 262H666M379 44V478" stroke-dasharray="2 8"/>
      <path d="M195 154v-28h29m312 0h29v28m0 216v28h-29m-312 0h-29v-28"/>
     </g>
+    <ellipse cx="379" cy="261" rx="227" ry="207" stroke="#eac383" stroke-width=".8" stroke-opacity=".14"/>
+    <g transform="rotate(74 379 261)">
+     <ellipse cx="379" cy="261" rx="207" ry="65" stroke="#eac383" stroke-width=".85" stroke-opacity=".24"/>
+     <path d="M172 261A207 65 0 0 1 270 206" stroke="#eac383" stroke-opacity=".36"/>
+     <circle cx="270" cy="206" r="2" fill="#d9b477"/>
+    </g>
+    <g transform="rotate(-54 379 261)">
+     <ellipse cx="379" cy="261" rx="210" ry="109" stroke="#eac383" stroke-width=".8" stroke-opacity=".20" stroke-dasharray="2 6"/>
+    </g>
     <g transform="rotate(-27 379 261)">
      <ellipse cx="379" cy="261" rx="225" ry="83" stroke="#eac383" stroke-opacity=".27"/>
      <path d="M154 261A225 83 0 0 0 379 344" stroke="#f3cc89" stroke-opacity=".46"/>
@@ -34,12 +45,14 @@
     </g>
    </g>
    <g class="prism-optics">
-    <g class="prism-input" stroke="url(#prism-gold)" stroke-linecap="round">
-     <path d="M2 122 345 239 380 265"></path>
-     <path d="M0 257 326 257 380 265"></path>
-     <path d="M2 386 345 290 380 265"></path>
+    <g class="prism-input" stroke-linecap="round">
+     <path d="M92 88 380 265" stroke="url(#prism-in-high)"/>
+     <path d="M297 24 380 265" stroke="url(#prism-in-high)" opacity=".75"/>
+     <path d="M20 251 380 265" stroke="url(#prism-gold)"/>
+     <path d="M86 437 380 265" stroke="url(#prism-in-low)"/>
+     <path d="M307 493 380 265" stroke="url(#prism-in-low)" opacity=".76"/>
     </g>
-    <path class="prism-output" d="M380 265H756" stroke="url(#prism-out)" stroke-linecap="round"></path>
+    <path class="prism-output" d="M380 265 756 265" stroke="url(#prism-out)" stroke-linecap="round"></path>
     <g class="prism-object" stroke-linejoin="round">
      <path d="M340 144 460 196 380 265 260 213Z" fill="url(#prism-top)" stroke="#ffe0a2"/>
      <path d="M260 213 380 265 380 405 260 353Z" fill="url(#prism-front)" stroke="#e0b176"/>
@@ -50,9 +63,9 @@
     </g>
     <circle class="prism-focus" cx="380" cy="265" r="34" fill="url(#prism-core)"></circle>
     <g class="prism-signals" stroke="#fff1ca" stroke-linecap="round">
-     <path d="M2 122 345 239 380 265" pathlength="100"></path>
-     <path d="M0 257 326 257 380 265" pathlength="100"></path>
-     <path d="M2 386 345 290 380 265" pathlength="100"></path>
+     <path d="M92 88 380 265" pathlength="100"></path>
+     <path d="M20 251 380 265" pathlength="100"></path>
+     <path d="M86 437 380 265" pathlength="100"></path>
      <path d="M380 265H756" pathlength="100"></path>
     </g>
    </g>
