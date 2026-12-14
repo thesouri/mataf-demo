@@ -340,3 +340,18 @@ body main :is(.editorial-hero-art img,.market-hero figure img){
 @media (max-width: 550px) {
   .culture.culture--capabilities { grid-template-columns: 1fr; }
 }
+.culture--capabilities .capability-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  margin-block-end: 14px;
+  color: var(--gold);
+  border: 1px solid #f5ce3545;
+  border-radius: 12px;
+  background: #211b0d;
+}
+.culture--capabilities .capability-icon svg {
+  inline-size: 36px;
+  block-size: 36px;
+}
