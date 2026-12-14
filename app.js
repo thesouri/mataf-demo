@@ -11,6 +11,32 @@
     ar: ['إرسال تجريبي','تبقى المعلومات في جلسة المتصفح ولا تُرسل إلى مطاف. لا تُحفظ المرفقات.','تعذّر حفظ الطلب التجريبي. حاول مجدداً.','تم تسجيل طلب المشروع','تم تسجيل طلب التعاون','تم تسجيل الاشتراك في النشرة','الرقم المرجعي التجريبي','لم يتم العثور على الإيصال التجريبي','أرسل النموذج في هذا المتصفح للحصول على إيصال.','العودة إلى النموذج','الصفحة الرئيسية'],
     ru: ['Демонстрационная отправка','Данные остаются в текущей сессии браузера и не отправляются в Mataf. Вложения не сохраняются.','Не удалось сохранить демозапись. Попробуйте ещё раз.','Заявка на проект записана','Заявка на сотрудничество записана','Подписка на рассылку записана','Демонстрационный номер','Демонстрационная квитанция не найдена','Отправьте форму в этом браузере, чтобы получить квитанцию.','Вернуться к форме','Главная'],
   };
+  const confirmation = {
+    fa: {
+      project: 'از اینکه مسئله کسب‌وکارت را با مطاف در میان گذاشتی، ممنونیم. همکاران ما ظرف یک روز کاری با تو تماس می‌گیرند تا درباره مسئله و قدم بعدی گفت‌وگو کنیم.',
+      career: 'ممنونیم که برای هم‌مدار شدن با مطاف درخواست دادی. رزومه‌ات را بررسی می‌کنیم و در بانک رزومه مطاف نگه می‌داریم. اگر فرصتی متناسب با تخصص و تجربه‌ات پیش بیاید، برای گفت‌وگو با تو تماس می‌گیریم.',
+      newsletter: 'خوشحالیم که به جمع خوانندگان مطاف پیوستی. در خبرنامه، تازه‌های مطاف و مطالبی درباره بازاریابی و رشد برند را با تو به اشتراک می‌گذاریم.',
+      demo: 'این پیام، نمونه نسخه عملیاتی است. ثبت فعلی فقط در همین نشست مرورگر انجام شده است.',
+    },
+    en: {
+      project: 'Thanks for sharing your business challenge with Mataf. Our team will contact you within one business day to discuss your challenge and the next step.',
+      career: 'Thanks for your interest in working with Mataf. We’ll review your résumé and keep it in our talent pool. If an opportunity matches your skills and experience, we’ll reach out for a conversation.',
+      newsletter: 'Welcome to the Mataf newsletter. We’ll share news from Mataf and reading on marketing and brand growth.',
+      demo: 'This is a preview of the production message. This submission was saved in the current browser session only.',
+    },
+    ar: {
+      project: 'شكراً لمشاركة تحدّي أعمالك مع مطاف. سيتواصل معك فريقنا خلال يوم عمل واحد لمناقشة التحدّي والخطوة التالية.',
+      career: 'شكراً لاهتمامك بالعمل مع مطاف. سنراجع سيرتك الذاتية ونحتفظ بها في قاعدة بيانات المرشحين. إذا توفرت فرصة تناسب مهاراتك وخبرتك، سنتواصل معك للحديث عنها.',
+      newsletter: 'أهلاً بك في نشرة مطاف. سنشارك معك أخبارنا ومواد عن التسويق ونمو العلامات التجارية.',
+      demo: 'هذا نموذج للرسالة في النسخة التشغيلية. حُفظ هذا الطلب في جلسة المتصفح الحالية فقط.',
+    },
+    ru: {
+      project: 'Спасибо, что рассказали Mataf о задаче вашего бизнеса. Наша команда свяжется с вами в течение одного рабочего дня, чтобы обсудить задачу и следующий шаг.',
+      career: 'Спасибо за интерес к сотрудничеству с Mataf. Мы рассмотрим ваше резюме и сохраним его в базе кандидатов. Если появится возможность, подходящая вашему опыту и навыкам, мы свяжемся с вами.',
+      newsletter: 'Добро пожаловать в рассылку Mataf. Мы поделимся новостями агентства и материалами о маркетинге и росте брендов.',
+      demo: 'Это пример сообщения для рабочей версии. Текущая запись сохранена только в этой сессии браузера.',
+    },
+  };
   const keyFor = type => 'mataf.demo.receipt.' + type;
   const formCopy = labels[language] || labels.fa;
 
@@ -61,7 +87,12 @@
   document.title = heading + ' | Mataf';
   receipt.querySelector('.receipt-kicker').textContent = copy[0];
   receipt.querySelector('h1').textContent = heading;
-  receipt.querySelector('.receipt-description').textContent = confirmed ? copy[1] : copy[8];
+  receipt.querySelector('.receipt-description').textContent = confirmed ? confirmation[lang][type] : copy[8];
+  const demoNotice = receipt.querySelector('.receipt-demo-notice');
+  if (confirmed) {
+    demoNotice.textContent = confirmation[lang].demo;
+    demoNotice.hidden = false;
+  }
   const referenceBlock = receipt.querySelector('.receipt-reference');
   if (confirmed) {
     referenceBlock.hidden = false;
