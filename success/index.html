@@ -12,27 +12,34 @@
 .receipt-shell{display:grid;place-items:center;min-height:100svh;padding:24px}
 .receipt-card{width:min(100%,620px);padding:clamp(22px,6vw,48px);background:#17150f;border:1px solid #f5ce3560;border-radius:20px}
 .receipt-card[hidden],.receipt-card [hidden]{display:none}
-.receipt-card img{display:block;width:46px;height:46px;margin-block-end:20px}
+.receipt-brand{display:block;width:46px;height:46px;margin-block-end:20px}
 .receipt-kicker{color:#f5ce35;margin:0 0 8px;font-weight:700}
 .receipt-card h1{font-size:clamp(27px,5vw,45px);line-height:1.35;margin:0}
 .receipt-description{color:#ded7c3;margin:14px 0 0}
 .receipt-reference{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:12px 0;border-block:1px solid #f5ce353a;margin:22px 0}
 .receipt-demo-notice{margin:0 0 16px;color:#c1b892;font-size:.875rem;line-height:1.75}
 .receipt-reference bdi{color:#f5ce35}
+.receipt-card:has(.receipt-art:not([hidden])){width:min(100%,930px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,36px)}
+.receipt-art{margin:0;min-width:0}
+.receipt-art img{display:block;width:100%;height:auto;object-fit:contain;mask-image:radial-gradient(ellipse 75% 72% at 50% 50%,#000 38%,transparent 93%)}
+@media (max-width:680px){.receipt-card:has(.receipt-art:not([hidden])){grid-template-columns:1fr}.receipt-art img{max-height:210px}}
 .receipt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:20px}
 </style>
-<script src="/mataf-demo/app.js?v=demo-receipt-2" defer></script>
+<script src="/mataf-demo/app.js?v=demo-receipt-3" defer></script>
 </head>
 <body>
 <main class="receipt-shell">
 <section class="receipt-card" data-demo-receipt aria-labelledby="receipt-title" hidden>
-<img src="/mataf-demo/a/brand-icon.svg" alt="" width="46" height="46">
+<div class="receipt-copy">
+<img class="receipt-brand" src="/mataf-demo/a/brand-icon.svg" alt="" width="46" height="46">
 <p class="receipt-kicker"></p>
 <h1 id="receipt-title"></h1>
 <p class="receipt-description"></p>
 <p class="receipt-reference" hidden><span></span><bdi></bdi></p>
 <p class="receipt-demo-notice" hidden></p>
 <div class="receipt-actions"><a class="btn yellow receipt-back" href="/mataf-demo/"></a><a class="btn receipt-home" href="/mataf-demo/"></a></div>
+</div>
+<figure class="receipt-art" aria-hidden="true" hidden><img alt="" width="420" height="280" decoding="async"></figure>
 </section>
 <noscript><a class="btn yellow" href="/mataf-demo/">صفحه اصلی مطاف</a></noscript>
 </main>

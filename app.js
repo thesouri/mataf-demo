@@ -83,7 +83,15 @@
     try { record = JSON.parse(sessionStorage.getItem(keyFor(type))); } catch {}
   }
   const confirmed = Boolean(record?.reference && '#' + record.reference === location.hash);
-  const heading = confirmed ? copy[3 + Object.keys(types).indexOf(type)] : copy[7];
+  const meeting = confirmed && type === 'project' && record.extra?.mode === 'meeting';
+  const meetingTitles = {
+    fa: 'درخواست مشاوره ثبت شد',
+    en: 'Consultation request recorded',
+    ar: 'تم تسجيل طلب الاستشارة',
+    ru: 'Заявка на консультацию записана',
+  };
+  const heading = meeting ? meetingTitles[lang] :
+    confirmed ? copy[3 + Object.keys(types).indexOf(type)] : copy[7];
   document.title = heading + ' | Mataf';
   receipt.querySelector('.receipt-kicker').textContent = copy[0];
   receipt.querySelector('h1').textContent = heading;
@@ -92,9 +100,16 @@
   if (confirmed) {
     demoNotice.textContent = confirmation[lang].demo;
     demoNotice.hidden = false;
+    const art = receipt.querySelector('.receipt-art');
+    art.querySelector('img').src = '/mataf-demo/a/' + {
+      project: 'collaboration-final-noir.webp',
+      career: 'careers-noir.webp',
+      newsletter: 'academy-campus-v2-noir.webp',
+    }[type];
+    art.hidden = false;
   }
   const referenceBlock = receipt.querySelector('.receipt-reference');
-  if (confirmed) {
+  if (confirmed && type === 'project') {
     referenceBlock.hidden = false;
     referenceBlock.querySelector('span').textContent = copy[6];
     referenceBlock.querySelector('bdi').textContent = record.reference;
