@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0c0c">
+<title>رسید نمایشی | مطاف</title>
+<link rel="icon" href="/mataf-demo/a/brand-icon.svg">
+<link rel="stylesheet" href="/mataf-demo/style.css">
+<style>
+.receipt-shell{display:grid;place-items:center;min-height:100svh;padding:24px}
+.receipt-card{width:min(100%,620px);padding:clamp(22px,6vw,48px);background:#17150f;border:1px solid #f5ce3560;border-radius:20px}
+.receipt-card[hidden],.receipt-card [hidden]{display:none}
+.receipt-card img{display:block;width:46px;height:46px;margin-block-end:20px}
+.receipt-kicker{color:#f5ce35;margin:0 0 8px;font-weight:700}
+.receipt-card h1{font-size:clamp(27px,5vw,45px);line-height:1.35;margin:0}
+.receipt-description{color:#ded7c3;margin:14px 0 0}
+.receipt-reference{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:12px 0;border-block:1px solid #f5ce353a;margin:22px 0}
+.receipt-reference bdi{color:#f5ce35}
+.receipt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:20px}
+</style>
+<script src="/mataf-demo/app.js?v=demo-receipt-1" defer></script>
+</head>
+<body>
+<main class="receipt-shell">
+<section class="receipt-card" data-demo-receipt aria-labelledby="receipt-title" hidden>
+<img src="/mataf-demo/a/brand-icon.svg" alt="" width="46" height="46">
+<p class="receipt-kicker"></p>
+<h1 id="receipt-title"></h1>
+<p class="receipt-description"></p>
+<p class="receipt-reference" hidden><span></span><bdi></bdi></p>
+<div class="receipt-actions"><a class="btn yellow receipt-back" href="/mataf-demo/"></a><a class="btn receipt-home" href="/mataf-demo/"></a></div>
+</section>
+<noscript><a class="btn yellow" href="/mataf-demo/">صفحه اصلی مطاف</a></noscript>
+</main>
+</body>
+</html>

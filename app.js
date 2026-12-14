@@ -1,3 +1,83 @@
+(() => {
+  const language = document.documentElement.lang;
+  const types = {
+    project: 'contact/#project-form',
+    career: 'ham-madar/#career-form',
+    newsletter: '',
+  };
+  const labels = {
+    fa: ['ثبت نمایشی','اطلاعات فقط در همین نشست مرورگر ثبت می‌شود و به مطاف ارسال نمی‌شود. فایل پیوست ذخیره نمی‌شود.','ثبت نمایشی انجام نشد. دوباره تلاش کن.','درخواست پروژه ثبت شد','درخواست همکاری ثبت شد','عضویت در خبرنامه ثبت شد','کد پیگیری نمایشی','رسید نمایشی پیدا نشد','برای دریافت رسید، فرم را در همین مرورگر تکمیل کن.','بازگشت به فرم','صفحه اصلی'],
+    en: ['Demo submission','Data stays in this browser session and is not sent to Mataf. Attachments are not saved.','The demo submission could not be saved. Try again.','Project request recorded','Collaboration request recorded','Newsletter signup recorded','Demo reference','Demo receipt not found','Submit the form in this browser to receive a receipt.','Back to the form','Homepage'],
+    ar: ['إرسال تجريبي','تبقى المعلومات في جلسة المتصفح ولا تُرسل إلى مطاف. لا تُحفظ المرفقات.','تعذّر حفظ الطلب التجريبي. حاول مجدداً.','تم تسجيل طلب المشروع','تم تسجيل طلب التعاون','تم تسجيل الاشتراك في النشرة','الرقم المرجعي التجريبي','لم يتم العثور على الإيصال التجريبي','أرسل النموذج في هذا المتصفح للحصول على إيصال.','العودة إلى النموذج','الصفحة الرئيسية'],
+    ru: ['Демонстрационная отправка','Данные остаются в текущей сессии браузера и не отправляются в Mataf. Вложения не сохраняются.','Не удалось сохранить демозапись. Попробуйте ещё раз.','Заявка на проект записана','Заявка на сотрудничество записана','Подписка на рассылку записана','Демонстрационный номер','Демонстрационная квитанция не найдена','Отправьте форму в этом браузере, чтобы получить квитанцию.','Вернуться к форме','Главная'],
+  };
+  const keyFor = type => 'mataf.demo.receipt.' + type;
+  const formCopy = labels[language] || labels.fa;
+
+  function notice(form) {
+    const note = document.createElement('p');
+    note.className = 'form-note';
+    note.textContent = formCopy[1];
+    form.prepend(note);
+  }
+
+  function submit(type, form, status, extra = {}) {
+    try {
+      const fields = [...new FormData(form)].filter(([name, value]) =>
+        typeof value === 'string' && !(type === 'project' && extra.route !== 'service' && name === 'services'));
+      const reference = 'MTF-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+      sessionStorage.setItem(keyFor(type), JSON.stringify({
+        reference, fields, extra, submittedAt: new Date().toISOString(),
+      }));
+      const params = new URLSearchParams({form: type, lang: language});
+      location.assign('/mataf-demo/success/?' + params + '#' + reference);
+    } catch {
+      if (status) {
+        status.textContent = formCopy[2];
+        status.tabIndex = -1;
+        status.focus();
+      }
+    }
+  }
+
+  window.MatafDemoForms = {notice, submit};
+
+  const receipt = document.querySelector('[data-demo-receipt]');
+  if (!receipt) return;
+  const params = new URLSearchParams(location.search);
+  const preferred = params.get('lang');
+  const lang = Object.hasOwn(labels, preferred) ? preferred : 'fa';
+  const copy = labels[lang];
+  const type = params.get('form');
+  const prefix = '/mataf-demo/' + (lang === 'fa' ? '' : lang + '/');
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' || lang === 'ar' ? 'rtl' : 'ltr';
+  let record;
+  if (Object.hasOwn(types, type)) {
+    try { record = JSON.parse(sessionStorage.getItem(keyFor(type))); } catch {}
+  }
+  const confirmed = Boolean(record?.reference && '#' + record.reference === location.hash);
+  const heading = confirmed ? copy[3 + Object.keys(types).indexOf(type)] : copy[7];
+  document.title = heading + ' | Mataf';
+  receipt.querySelector('.receipt-kicker').textContent = copy[0];
+  receipt.querySelector('h1').textContent = heading;
+  receipt.querySelector('.receipt-description').textContent = confirmed ? copy[1] : copy[8];
+  const referenceBlock = receipt.querySelector('.receipt-reference');
+  if (confirmed) {
+    referenceBlock.hidden = false;
+    referenceBlock.querySelector('span').textContent = copy[6];
+    referenceBlock.querySelector('bdi').textContent = record.reference;
+  }
+  const back = receipt.querySelector('.receipt-back');
+  back.href = prefix + (Object.hasOwn(types, type) ? types[type] : '');
+  back.textContent = type === 'newsletter' ? copy[10] : copy[9];
+  const home = receipt.querySelector('.receipt-home');
+  home.href = prefix;
+  home.textContent = copy[10];
+  home.hidden = type === 'newsletter';
+  receipt.hidden = false;
+})();
+
 (()=>{
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const menu=$('.menu-btn');
@@ -84,20 +164,11 @@ if (prismScene && matchMedia('(hover: hover) and (pointer: fine) and (prefers-re
   });
 }
 const career=$('#career-form');
+if(career) window.MatafDemoForms.notice(career);
 if(career)career.addEventListener('submit', event => {
   event.preventDefault();
   const status = $('#career-status');
-  if (status) {status.setAttribute('role','status');status.textContent = ({
-    fa:'ارسال آنلاین در حال حاضر در دسترس نیست. برای معرفی خودت و فرستادن نمونه‌کار ایمیل بزن.',
-    en:'Online submission is currently unavailable. Please send your introduction and portfolio by email.',
-    ar:'الإرسال عبر الموقع غير متاح حالياً. أرسل نبذة عنك وأعمالك عبر البريد الإلكتروني.',
-    ru:'Отправка через сайт пока недоступна. Пришлите информацию о себе и портфолио по электронной почте.'
-  })[document.documentElement.lang] + ' ';
-  const email = document.createElement('a');
-  email.href = 'mailto:info@marcommataf.com';
-  email.textContent = 'info@marcommataf.com';
-  email.dir = 'ltr';
-  status.append(email);}
+  window.MatafDemoForms.submit('career', career, status);
 });
 
 })();
@@ -336,22 +407,21 @@ if(career)career.addEventListener('submit', event => {
   top.replaceChildren(brand, ...columns);
 
 
-  const [newsTitle, newsDescription, emailLabel, subscribe, unavailable] = labels.newsletter;
+  const [newsTitle, newsDescription, emailLabel, subscribe] = labels.newsletter;
   const newsletter = document.createElement('section');
   newsletter.className = 'footer-newsletter';
   newsletter.setAttribute('aria-labelledby', 'footer-newsletter-title');
-  newsletter.innerHTML = '<div><h3 id="footer-newsletter-title"></h3><p></p></div><form><label for="footer-newsletter-email"></label><div class="newsletter-fields"><input id="footer-newsletter-email" name="email" type="email" maxlength="254" required autocomplete="email" dir="ltr"><button type="submit" class="btn yellow"></button></div><p class="newsletter-status" role="status"></p></form>';
+  newsletter.innerHTML = '<div><h3 id="footer-newsletter-title"></h3><p></p></div><form method="post"><label for="footer-newsletter-email"></label><div class="newsletter-fields"><input id="footer-newsletter-email" name="email" type="email" maxlength="254" required autocomplete="email" dir="ltr"><button type="submit" class="btn yellow"></button></div><p class="newsletter-status" role="status"></p></form>';
   newsletter.querySelector('h3').textContent = newsTitle;
   newsletter.querySelector('div > p').textContent = newsDescription;
   newsletter.querySelector('label').textContent = emailLabel;
   newsletter.querySelector('button').textContent = subscribe;
   const newsletterForm = newsletter.querySelector('form');
-  window.addEventListener('submit', event => {
-    if (event.target !== newsletterForm) return;
+  window.MatafDemoForms.notice(newsletterForm);
+  newsletterForm.addEventListener('submit', event => {
     event.preventDefault();
-    event.stopPropagation();
-    newsletter.querySelector('.newsletter-status').textContent = unavailable;
-  }, true);
+    window.MatafDemoForms.submit('newsletter', newsletterForm, newsletter.querySelector('.newsletter-status'));
+  });
   bottom.before(newsletter);
   footer.classList.add('mataf-footer');
 })();

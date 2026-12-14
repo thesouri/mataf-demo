@@ -1,6 +1,7 @@
 (() => {
   const form = document.getElementById('project-form');
   if (!form) return;
+  window.MatafDemoForms.notice(form);
   const copy = window.MATAF_PROTOTYPE_FORM[document.documentElement.lang];
   const params = new URLSearchParams(location.search);
   const fields = [...form.querySelectorAll('input[required], textarea[required]')];
@@ -83,12 +84,6 @@
     event.preventDefault();
     if (stage==='service') {nextFromServices();return;}
     if (stage !== 'details' || !fields.every(valid)) return;
-    status.textContent = copy.unavailable + ' ';
-    const email = document.createElement('a');
-    email.href = 'mailto:info@marcommataf.com';
-    email.textContent = 'info@marcommataf.com';
-    email.dir = 'ltr';
-    status.append(email);
-    status.focus();
+    window.MatafDemoForms.submit('project', form, status, {route, mode: params.get('mode')});
   });
 })();
