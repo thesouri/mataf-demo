@@ -1,30 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <symbol id="humility" viewBox="0 0 48 48">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M7 25h5l7-5h7a3 3 0 0 1 0 6h-6m-13-1v9h5m0-9v9l9 4a5 5 0 0 0 5 0l11-7a3 3 0 0 0-3-5l-6 3H21"/>
-      <path d="m24 7 6 6-6 6-6-6z"/>
-      <path d="M24 10v6m-3-3h6"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="13" cy="16" r="4.5"/><circle cx="35" cy="16" r="4.5"/>
+      <path d="M5 36v-4a8 8 0 0 1 16 0v4m6 0v-4a8 8 0 0 1 16 0v4"/>
+      <path d="M19 11c0-3.4 4.1-4.1 5-.9.9-3.2 5-2.5 5 .9 0 2.4-2.8 4.2-5 5.7-2.2-1.5-5-3.3-5-5.7z"/>
+      <path d="m18 27 6 5 6-5"/>
     </g>
   </symbol>
   <symbol id="drive" viewBox="0 0 48 48">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m24 5 7 11 11 8-11 7-7 12-7-12-11-7 11-8z"/>
-      <path d="m26 16-8 9h6l-2 7 8-9h-6z"/>
-      <path d="M8 11h6m-3-3v6m23 23h6m-3-3v6"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="20" r="4.5"/>
+      <path d="M17 40v-9L9 22m22 18v-9l8-9M17 31c2-2 4.4-3 7-3s5 1 7 3M24 33v7"/>
+      <path d="M24 4v6m-3-3h6M10 10v5m-2.5-2.5h5m25.5-2.5v5m-2.5-2.5h5"/>
+      <path d="M22.2 20.6a2.1 2.1 0 0 0 3.6 0"/>
     </g>
   </symbol>
   <symbol id="interaction" viewBox="0 0 48 48">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 9h22a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H18l-7 5v-5H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z"/>
-      <path d="M38 20h1a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-3v5l-7-5h-6a4 4 0 0 1-4-4v-2"/>
-      <circle cx="12" cy="19" r="1"/><circle cx="19" cy="19" r="1"/><circle cx="26" cy="19" r="1"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="24" r="4.5"/><circle cx="37" cy="24" r="4.5"/>
+      <path d="M4 40v-3a7 7 0 0 1 14 0v3m12 0v-3a7 7 0 0 1 14 0v3"/>
+      <path d="M17 7h14a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-7l-4 4v-4h-3a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z"/>
+      <path d="M20 13h8"/>
     </g>
   </symbol>
   <symbol id="sales" viewBox="0 0 48 48">
-    <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M7 9h34v23H7zM4 9h40M24 32v9m-8 1 8-5 8 5"/>
-      <path d="m12 26 7-6 5 3 10-9m-6 0h6v6"/>
-      <circle cx="12" cy="26" r="1.5"/><circle cx="19" cy="20" r="1.5"/><circle cx="24" cy="23" r="1.5"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="16" r="4.5"/>
+      <path d="M4 39v-7a7 7 0 0 1 14 0v7m-5-11 13-7M9 33v6"/>
+      <path d="M20 8h23v21H23m10 0v10m-5 0h10"/>
+      <path d="m28 19 4-4 3 2 4-5m-4 0h4v4"/>
     </g>
   </symbol>
 </svg>
